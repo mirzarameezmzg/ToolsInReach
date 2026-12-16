@@ -1,0 +1,13 @@
+# Runtime state, credentials and local dependencies
+.env
+.env.*
+!.env.example
+private/settings.json
+private/data/*
+!private/data/.gitkeep
+__pycache__/
+*.py[cod]
+node_modules/
+mobile/toolsinreach-app/
+*.log
+.DS_Store
