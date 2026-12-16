@@ -1,0 +1,9 @@
+{
+  "dom": "pass",
+  "checks": [
+    "216 listings",
+    "word counter",
+    "percentage"
+  ],
+  "service_worker_navigation": "blocked: Chromium ERR_BLOCKED_BY_ADMINISTRATOR on localhost; rerun offline.py on host"
+}

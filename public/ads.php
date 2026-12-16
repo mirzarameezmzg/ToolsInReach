@@ -1,0 +1,1 @@
+<?php require __DIR__.'/../private/common.php';require PRIVATE_DIR.'/store.php';header('Content-Type: text/plain; charset=utf-8');$id=transaction(fn($s)=>$s['ad']['publisher'],false);if($id)echo 'google.com, '.substr($id,3).', DIRECT, f08c47fec0942fa0'."\n";

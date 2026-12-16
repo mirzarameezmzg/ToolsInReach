@@ -1,0 +1,6329 @@
+[
+  {
+    "id": "word-counter",
+    "name": "Word Counter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "word-counter",
+    "description": "Use word counter with the inputs below."
+  },
+  {
+    "id": "character-counter",
+    "name": "Character Counter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "character-counter",
+    "description": "Use character counter with the inputs below."
+  },
+  {
+    "id": "line-counter",
+    "name": "Line Counter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "line-counter",
+    "description": "Use line counter with the inputs below."
+  },
+  {
+    "id": "sentence-counter",
+    "name": "Sentence Counter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sentence-counter",
+    "description": "Use sentence counter with the inputs below."
+  },
+  {
+    "id": "uppercase",
+    "name": "Uppercase Converter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "uppercase",
+    "description": "Use uppercase converter with the inputs below."
+  },
+  {
+    "id": "lowercase",
+    "name": "Lowercase Converter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "lowercase",
+    "description": "Use lowercase converter with the inputs below."
+  },
+  {
+    "id": "title-case",
+    "name": "Title Case",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "title-case",
+    "description": "Use title case with the inputs below."
+  },
+  {
+    "id": "sentence-case",
+    "name": "Sentence Case",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sentence-case",
+    "description": "Use sentence case with the inputs below."
+  },
+  {
+    "id": "camel-case",
+    "name": "camelCase Converter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "camel-case",
+    "description": "Use camelcase converter with the inputs below."
+  },
+  {
+    "id": "snake-case",
+    "name": "snake_case Converter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "snake-case",
+    "description": "Use snake_case converter with the inputs below."
+  },
+  {
+    "id": "kebab-case",
+    "name": "kebab-case Converter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "kebab-case",
+    "description": "Use kebab-case converter with the inputs below."
+  },
+  {
+    "id": "duplicate-lines",
+    "name": "Remove Duplicate Lines",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "duplicate-lines",
+    "description": "Use remove duplicate lines with the inputs below."
+  },
+  {
+    "id": "remove-spaces",
+    "name": "Normalize Spaces",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "remove-spaces",
+    "description": "Use normalize spaces with the inputs below."
+  },
+  {
+    "id": "reverse-text",
+    "name": "Reverse Text",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "reverse-text",
+    "description": "Use reverse text with the inputs below."
+  },
+  {
+    "id": "reverse-words",
+    "name": "Reverse Words",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "reverse-words",
+    "description": "Use reverse words with the inputs below."
+  },
+  {
+    "id": "sort-lines",
+    "name": "Sort Lines",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sort-lines",
+    "description": "Use sort lines with the inputs below."
+  },
+  {
+    "id": "sort-desc",
+    "name": "Sort Lines Descending",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sort-desc",
+    "description": "Use sort lines descending with the inputs below."
+  },
+  {
+    "id": "shuffle-lines",
+    "name": "Shuffle Lines",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "shuffle-lines",
+    "description": "Use shuffle lines with the inputs below."
+  },
+  {
+    "id": "remove-empty",
+    "name": "Remove Empty Lines",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "remove-empty",
+    "description": "Use remove empty lines with the inputs below."
+  },
+  {
+    "id": "trim-lines",
+    "name": "Trim Lines",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "trim-lines",
+    "description": "Use trim lines with the inputs below."
+  },
+  {
+    "id": "slug",
+    "name": "URL Slug Generator",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "slug",
+    "description": "Use url slug generator with the inputs below."
+  },
+  {
+    "id": "reading-time",
+    "name": "Reading Time",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "reading-time",
+    "description": "Use reading time with the inputs below."
+  },
+  {
+    "id": "speaking-time",
+    "name": "Speaking Time",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "speaking-time",
+    "description": "Use speaking time with the inputs below."
+  },
+  {
+    "id": "word-frequency",
+    "name": "Word Frequency",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "word-frequency",
+    "description": "Use word frequency with the inputs below."
+  },
+  {
+    "id": "paragraph-counter",
+    "name": "Paragraph Counter",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "paragraph-counter",
+    "description": "Use paragraph counter with the inputs below."
+  },
+  {
+    "id": "ascii-strip",
+    "name": "Remove Non-ASCII Characters",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "ascii-strip",
+    "description": "Use remove non-ascii characters with the inputs below."
+  },
+  {
+    "id": "strip-accents",
+    "name": "Remove Diacritics",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "strip-accents",
+    "description": "Use remove diacritics with the inputs below."
+  },
+  {
+    "id": "find-replace",
+    "name": "Find and Replace",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "Find",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Replacement",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "find-replace",
+    "description": "Use find and replace with the inputs below."
+  },
+  {
+    "id": "text-diff",
+    "name": "Line Difference",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Comparison text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "text-diff",
+    "description": "Use line difference with the inputs below."
+  },
+  {
+    "id": "lorem",
+    "name": "Lorem Ipsum Generator",
+    "category": "Text",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Paragraphs",
+        "type": "number",
+        "default": 3
+      }
+    ],
+    "engine": "browser",
+    "op": "lorem",
+    "description": "Use lorem ipsum generator with the inputs below."
+  },
+  {
+    "id": "meta-analyzer",
+    "name": "HTML Metadata Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "meta-analyzer",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "heading-checker",
+    "name": "Heading Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "heading-checker",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "link-extractor",
+    "name": "Link Extractor",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "link-extractor",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "image-alt",
+    "name": "Image Alt Audit",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "image-alt",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "canonical-check",
+    "name": "Canonical Tag Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "canonical-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "og-check",
+    "name": "Open Graph Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "og-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "twitter-check",
+    "name": "Social Card Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "twitter-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "schema-check",
+    "name": "JSON-LD Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "schema-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "noindex-check",
+    "name": "Robots Meta Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "noindex-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "hreflang-check",
+    "name": "Hreflang Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "hreflang-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "html-lang",
+    "name": "HTML Language Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "html-lang",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "viewport-check",
+    "name": "Viewport Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "viewport-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "external-links",
+    "name": "External Link Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "Site base URL",
+        "type": "url",
+        "default": "https://example.com/"
+      }
+    ],
+    "engine": "browser",
+    "op": "external-links",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "internal-links",
+    "name": "Internal Link Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "Site base URL",
+        "type": "url",
+        "default": "https://example.com/"
+      }
+    ],
+    "engine": "browser",
+    "op": "internal-links",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "nofollow-check",
+    "name": "Nofollow Link Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "nofollow-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "title-check",
+    "name": "Title Length Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "title-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "description-check",
+    "name": "Meta Description Length Inspector",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Paste HTML source",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "description-check",
+    "description": "Analyze pasted HTML locally; this does not crawl a live website."
+  },
+  {
+    "id": "meta-generator",
+    "name": "Meta Tag Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Page title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Description",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "meta-generator",
+    "description": "Use meta tag generator with the inputs below."
+  },
+  {
+    "id": "og-generator",
+    "name": "Open Graph Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Page title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Description",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Page URL",
+        "type": "url",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Image URL",
+        "type": "url",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "og-generator",
+    "description": "Use open graph generator with the inputs below."
+  },
+  {
+    "id": "robots-generator",
+    "name": "Robots.txt Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Disallowed paths (one per line)",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Sitemap URL",
+        "type": "url",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "robots-generator",
+    "description": "Use robots.txt generator with the inputs below."
+  },
+  {
+    "id": "sitemap-generator",
+    "name": "XML Sitemap Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Page URLs (one per line)",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sitemap-generator",
+    "description": "Use xml sitemap generator with the inputs below."
+  },
+  {
+    "id": "serp-preview",
+    "name": "SERP Snippet Text Preview",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Page title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Description",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Page URL",
+        "type": "url",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "serp-preview",
+    "description": "Use serp snippet text preview with the inputs below."
+  },
+  {
+    "id": "keyword-density",
+    "name": "Keyword Density",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "Keyword or phrase",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "keyword-density",
+    "description": "Use keyword density with the inputs below."
+  },
+  {
+    "id": "schema-generator",
+    "name": "Article JSON-LD Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Page title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Description",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Author",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Page URL",
+        "type": "url",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "schema-generator",
+    "description": "Use article json-ld generator with the inputs below."
+  },
+  {
+    "id": "canonical-generator",
+    "name": "Canonical Tag Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Page URL",
+        "type": "url",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "canonical-generator",
+    "description": "Use canonical tag generator with the inputs below."
+  },
+  {
+    "id": "redirect-generator",
+    "name": "Apache Redirect Rule Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Old path",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Destination URL",
+        "type": "url",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "redirect-generator",
+    "description": "Use apache redirect rule generator with the inputs below."
+  },
+  {
+    "id": "utm-builder",
+    "name": "UTM Campaign Builder",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Page URL",
+        "type": "url",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Source",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Medium",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Campaign",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "utm-builder",
+    "description": "Use utm campaign builder with the inputs below."
+  },
+  {
+    "id": "keyword-combinations",
+    "name": "Keyword Combination Generator",
+    "category": "SEO",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Prefixes (one per line)",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Suffixes (one per line)",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "keyword-combinations",
+    "description": "Use keyword combination generator with the inputs below."
+  },
+  {
+    "id": "json-format",
+    "name": "JSON Formatter",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-format",
+    "description": "Use json formatter with the inputs below."
+  },
+  {
+    "id": "json-minify",
+    "name": "JSON Minifier",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-minify",
+    "description": "Use json minifier with the inputs below."
+  },
+  {
+    "id": "json-validate",
+    "name": "JSON Validator",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-validate",
+    "description": "Use json validator with the inputs below."
+  },
+  {
+    "id": "json-sort",
+    "name": "JSON Key Sorter",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-sort",
+    "description": "Use json key sorter with the inputs below."
+  },
+  {
+    "id": "json-keys",
+    "name": "JSON Top-Level Keys",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-keys",
+    "description": "Use json top-level keys with the inputs below."
+  },
+  {
+    "id": "json-to-csv",
+    "name": "JSON to CSV",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-to-csv",
+    "description": "Use json to csv with the inputs below."
+  },
+  {
+    "id": "csv-to-json",
+    "name": "CSV to JSON",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "csv-to-json",
+    "description": "Use csv to json with the inputs below."
+  },
+  {
+    "id": "csv-to-tsv",
+    "name": "CSV to TSV",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "csv-to-tsv",
+    "description": "Use csv to tsv with the inputs below."
+  },
+  {
+    "id": "tsv-to-csv",
+    "name": "TSV to CSV",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "tsv-to-csv",
+    "description": "Use tsv to csv with the inputs below."
+  },
+  {
+    "id": "base64-encode",
+    "name": "Base64 Encode",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "base64-encode",
+    "description": "Use base64 encode with the inputs below."
+  },
+  {
+    "id": "base64-decode",
+    "name": "Base64 Decode",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "base64-decode",
+    "description": "Use base64 decode with the inputs below."
+  },
+  {
+    "id": "base64url-encode",
+    "name": "Base64URL Encode",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "base64url-encode",
+    "description": "Use base64url encode with the inputs below."
+  },
+  {
+    "id": "base64url-decode",
+    "name": "Base64URL Decode",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "base64url-decode",
+    "description": "Use base64url decode with the inputs below."
+  },
+  {
+    "id": "url-encode",
+    "name": "URL Component Encoder",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "url-encode",
+    "description": "Use url component encoder with the inputs below."
+  },
+  {
+    "id": "url-decode",
+    "name": "URL Component Decoder",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "url-decode",
+    "description": "Use url component decoder with the inputs below."
+  },
+  {
+    "id": "html-encode",
+    "name": "HTML Escape",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "html-encode",
+    "description": "Use html escape with the inputs below."
+  },
+  {
+    "id": "html-decode",
+    "name": "HTML Entity Decoder",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "html-decode",
+    "description": "Use html entity decoder with the inputs below."
+  },
+  {
+    "id": "xml-validate",
+    "name": "XML Validator",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "xml-validate",
+    "description": "Use xml validator with the inputs below."
+  },
+  {
+    "id": "xml-format",
+    "name": "XML Formatter",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "xml-format",
+    "description": "Use xml formatter with the inputs below."
+  },
+  {
+    "id": "jwt-decode",
+    "name": "JWT Payload Decoder (unverified)",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "jwt-decode",
+    "description": "Use jwt payload decoder (unverified) with the inputs below."
+  },
+  {
+    "id": "sha1",
+    "name": "SHA-1 Hash",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sha1",
+    "description": "Use sha-1 hash with the inputs below."
+  },
+  {
+    "id": "sha256",
+    "name": "SHA-256 Hash",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sha256",
+    "description": "Use sha-256 hash with the inputs below."
+  },
+  {
+    "id": "sha384",
+    "name": "SHA-384 Hash",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sha384",
+    "description": "Use sha-384 hash with the inputs below."
+  },
+  {
+    "id": "sha512",
+    "name": "SHA-512 Hash",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sha512",
+    "description": "Use sha-512 hash with the inputs below."
+  },
+  {
+    "id": "hex-encode",
+    "name": "UTF-8 to Hex",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "hex-encode",
+    "description": "Use utf-8 to hex with the inputs below."
+  },
+  {
+    "id": "hex-decode",
+    "name": "Hex to UTF-8",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "hex-decode",
+    "description": "Use hex to utf-8 with the inputs below."
+  },
+  {
+    "id": "binary-encode",
+    "name": "UTF-8 to Binary",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "binary-encode",
+    "description": "Use utf-8 to binary with the inputs below."
+  },
+  {
+    "id": "binary-decode",
+    "name": "Binary to UTF-8",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "binary-decode",
+    "description": "Use binary to utf-8 with the inputs below."
+  },
+  {
+    "id": "unicode-encode",
+    "name": "Unicode Code Points",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "unicode-encode",
+    "description": "Use unicode code points with the inputs below."
+  },
+  {
+    "id": "unicode-decode",
+    "name": "Code Points to Text",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "unicode-decode",
+    "description": "Use code points to text with the inputs below."
+  },
+  {
+    "id": "url-parse",
+    "name": "URL Parser",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "url-parse",
+    "description": "Use url parser with the inputs below."
+  },
+  {
+    "id": "query-parse",
+    "name": "Query String Parser",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "query-parse",
+    "description": "Use query string parser with the inputs below."
+  },
+  {
+    "id": "css-minify",
+    "name": "CSS Whitespace Compactor",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "css-minify",
+    "description": "Use css whitespace compactor with the inputs below."
+  },
+  {
+    "id": "html-text",
+    "name": "HTML to Plain Text",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "html-text",
+    "description": "Use html to plain text with the inputs below."
+  },
+  {
+    "id": "markdown-escape",
+    "name": "Markdown Escaper",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "markdown-escape",
+    "description": "Use markdown escaper with the inputs below."
+  },
+  {
+    "id": "regex-escape",
+    "name": "Regex Escaper",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "regex-escape",
+    "description": "Use regex escaper with the inputs below."
+  },
+  {
+    "id": "json-stringify",
+    "name": "JSON String Escaper",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-stringify",
+    "description": "Use json string escaper with the inputs below."
+  },
+  {
+    "id": "json-unescape",
+    "name": "JSON String Unescaper",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "json-unescape",
+    "description": "Use json string unescaper with the inputs below."
+  },
+  {
+    "id": "sort-json-array",
+    "name": "Sort JSON String Array",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "sort-json-array",
+    "description": "Use sort json string array with the inputs below."
+  },
+  {
+    "id": "array-dedupe",
+    "name": "Deduplicate JSON Array",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "array-dedupe",
+    "description": "Use deduplicate json array with the inputs below."
+  },
+  {
+    "id": "html-tags",
+    "name": "HTML Tag Inventory",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "html-tags",
+    "description": "Use html tag inventory with the inputs below."
+  },
+  {
+    "id": "mime-lookup",
+    "name": "Common MIME Type Lookup",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "mime-lookup",
+    "description": "Use common mime type lookup with the inputs below."
+  },
+  {
+    "id": "rot13",
+    "name": "ROT13 Encoder",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "rot13",
+    "description": "Use rot13 encoder with the inputs below."
+  },
+  {
+    "id": "base32-encode",
+    "name": "Base32 Encoder",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "base32-encode",
+    "description": "Use base32 encoder with the inputs below."
+  },
+  {
+    "id": "base32-decode",
+    "name": "Base32 Decoder",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "base32-decode",
+    "description": "Use base32 decoder with the inputs below."
+  },
+  {
+    "id": "newline-lf",
+    "name": "Normalize Line Endings to LF",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "newline-lf",
+    "description": "Use normalize line endings to lf with the inputs below."
+  },
+  {
+    "id": "newline-crlf",
+    "name": "Normalize Line Endings to CRLF",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "newline-crlf",
+    "description": "Use normalize line endings to crlf with the inputs below."
+  },
+  {
+    "id": "regex-test",
+    "name": "Regular Expression Tester",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "Pattern",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Flags",
+        "type": "text",
+        "default": "g"
+      }
+    ],
+    "engine": "browser",
+    "op": "regex-test",
+    "description": "Use regular expression tester with the inputs below."
+  },
+  {
+    "id": "uuid",
+    "name": "UUID v4 Generator",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Quantity",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "uuid",
+    "description": "Use uuid v4 generator with the inputs below."
+  },
+  {
+    "id": "timestamp",
+    "name": "Unix Timestamp Converter",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Unix seconds or ISO date",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "timestamp",
+    "description": "Use unix timestamp converter with the inputs below."
+  },
+  {
+    "id": "number-base",
+    "name": "Number Base Converter",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Integer digits",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Input base",
+        "type": "number",
+        "default": 10
+      },
+      {
+        "name": "c",
+        "label": "Output base",
+        "type": "number",
+        "default": 16
+      }
+    ],
+    "engine": "browser",
+    "op": "number-base",
+    "description": "Use number base converter with the inputs below."
+  },
+  {
+    "id": "hex-rgb",
+    "name": "HEX to RGB",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Hex color",
+        "type": "text",
+        "default": "#336699"
+      }
+    ],
+    "engine": "browser",
+    "op": "hex-rgb",
+    "description": "Use hex to rgb with the inputs below."
+  },
+  {
+    "id": "rgb-hex",
+    "name": "RGB to HEX",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Red",
+        "type": "number",
+        "default": 51
+      },
+      {
+        "name": "b",
+        "label": "Green",
+        "type": "number",
+        "default": 102
+      },
+      {
+        "name": "c",
+        "label": "Blue",
+        "type": "number",
+        "default": 153
+      }
+    ],
+    "engine": "browser",
+    "op": "rgb-hex",
+    "description": "Use rgb to hex with the inputs below."
+  },
+  {
+    "id": "hmac",
+    "name": "HMAC SHA-256",
+    "category": "Developer",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "Secret key",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "hmac",
+    "description": "Use hmac sha-256 with the inputs below."
+  },
+  {
+    "id": "percentage",
+    "name": "Percentage",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Amount",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Percent",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "percentage",
+    "description": "Use percentage with the inputs below."
+  },
+  {
+    "id": "percent-change",
+    "name": "Percentage Change",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Old value",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "New value",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "percent-change",
+    "description": "Use percentage change with the inputs below."
+  },
+  {
+    "id": "discount",
+    "name": "Discount Price",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Original price",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Discount %",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "discount",
+    "description": "Use discount price with the inputs below."
+  },
+  {
+    "id": "tax-add",
+    "name": "Add Sales Tax",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Net amount",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Tax %",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "tax-add",
+    "description": "Use add sales tax with the inputs below."
+  },
+  {
+    "id": "tax-remove",
+    "name": "Remove Included Tax",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Gross amount",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Tax %",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "tax-remove",
+    "description": "Use remove included tax with the inputs below."
+  },
+  {
+    "id": "bmi",
+    "name": "Adult BMI",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Weight kg",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Height cm",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "bmi",
+    "description": "Use adult bmi with the inputs below."
+  },
+  {
+    "id": "simple-interest",
+    "name": "Simple Interest",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Principal",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Annual rate %",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Years",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "simple-interest",
+    "description": "Use simple interest with the inputs below."
+  },
+  {
+    "id": "compound-interest",
+    "name": "Compound Interest (annual)",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Principal",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Annual rate %",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Years",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "compound-interest",
+    "description": "Use compound interest (annual) with the inputs below."
+  },
+  {
+    "id": "loan",
+    "name": "Loan EMI",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Principal",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Annual rate %",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Months",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "loan",
+    "description": "Use loan emi with the inputs below."
+  },
+  {
+    "id": "profit-margin",
+    "name": "Profit Margin",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Revenue",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Cost",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "profit-margin",
+    "description": "Use profit margin with the inputs below."
+  },
+  {
+    "id": "markup",
+    "name": "Markup",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Cost",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Markup %",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "markup",
+    "description": "Use markup with the inputs below."
+  },
+  {
+    "id": "roi",
+    "name": "Return on Investment",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Investment",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Final value",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "roi",
+    "description": "Use return on investment with the inputs below."
+  },
+  {
+    "id": "tip",
+    "name": "Tip Calculator",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Bill",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Tip %",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "tip",
+    "description": "Use tip calculator with the inputs below."
+  },
+  {
+    "id": "split-bill",
+    "name": "Split Bill",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Bill",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "People",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "split-bill",
+    "description": "Use split bill with the inputs below."
+  },
+  {
+    "id": "fuel-cost",
+    "name": "Fuel Cost",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Distance km",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "km per litre",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Cost per litre",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "fuel-cost",
+    "description": "Use fuel cost with the inputs below."
+  },
+  {
+    "id": "pace",
+    "name": "Running Pace",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Distance km",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Time minutes",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "pace",
+    "description": "Use running pace with the inputs below."
+  },
+  {
+    "id": "speed",
+    "name": "Average Speed",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Distance km",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Time hours",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "speed",
+    "description": "Use average speed with the inputs below."
+  },
+  {
+    "id": "rectangle",
+    "name": "Rectangle Area",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Width",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Height",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "rectangle",
+    "description": "Use rectangle area with the inputs below."
+  },
+  {
+    "id": "triangle",
+    "name": "Triangle Area",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Base",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Height",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "triangle",
+    "description": "Use triangle area with the inputs below."
+  },
+  {
+    "id": "circle",
+    "name": "Circle Area",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Radius",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "circle",
+    "description": "Use circle area with the inputs below."
+  },
+  {
+    "id": "cylinder",
+    "name": "Cylinder Volume",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Radius",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Height",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "cylinder",
+    "description": "Use cylinder volume with the inputs below."
+  },
+  {
+    "id": "sphere",
+    "name": "Sphere Volume",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Radius",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "sphere",
+    "description": "Use sphere volume with the inputs below."
+  },
+  {
+    "id": "pythagoras",
+    "name": "Hypotenuse",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Side A",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Side B",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "pythagoras",
+    "description": "Use hypotenuse with the inputs below."
+  },
+  {
+    "id": "ratio",
+    "name": "Simplify Integer Ratio",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "A",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "B",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "ratio",
+    "description": "Use simplify integer ratio with the inputs below."
+  },
+  {
+    "id": "gcd",
+    "name": "Greatest Common Divisor",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "A",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "B",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "gcd",
+    "description": "Use greatest common divisor with the inputs below."
+  },
+  {
+    "id": "lcm",
+    "name": "Least Common Multiple",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "A",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "B",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "lcm",
+    "description": "Use least common multiple with the inputs below."
+  },
+  {
+    "id": "power",
+    "name": "Power Calculator",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Base",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Exponent",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "power",
+    "description": "Use power calculator with the inputs below."
+  },
+  {
+    "id": "sqrt",
+    "name": "Square Root",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Number",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "sqrt",
+    "description": "Use square root with the inputs below."
+  },
+  {
+    "id": "celsius",
+    "name": "Celsius to Fahrenheit",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Celsius",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "celsius",
+    "description": "Use celsius to fahrenheit with the inputs below."
+  },
+  {
+    "id": "fahrenheit",
+    "name": "Fahrenheit to Celsius",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Fahrenheit",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "fahrenheit",
+    "description": "Use fahrenheit to celsius with the inputs below."
+  },
+  {
+    "id": "bmr",
+    "name": "BMR (Mifflin-St Jeor, male)",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Weight kg",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Height cm",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Age years",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "bmr",
+    "description": "Use bmr (mifflin-st jeor, male) with the inputs below."
+  },
+  {
+    "id": "bmr-f",
+    "name": "BMR (Mifflin-St Jeor, female)",
+    "category": "Calculators",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Weight kg",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Height cm",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Age years",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "bmr-f",
+    "description": "Use bmr (mifflin-st jeor, female) with the inputs below."
+  },
+  {
+    "id": "gpa",
+    "name": "Weighted GPA",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Grade points, credits (one pair per line)",
+        "type": "textarea",
+        "default": "3.5,3\n4,2"
+      }
+    ],
+    "engine": "browser",
+    "op": "gpa",
+    "description": "Use weighted gpa with the inputs below."
+  },
+  {
+    "id": "grade",
+    "name": "Weighted Grade",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Score %, weight (one pair per line)",
+        "type": "textarea",
+        "default": "80,40\n95,60"
+      }
+    ],
+    "engine": "browser",
+    "op": "grade",
+    "description": "Use weighted grade with the inputs below."
+  },
+  {
+    "id": "apa",
+    "name": "APA Book Citation",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Author (Last, I.)",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Year",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Book title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Publisher",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "apa",
+    "description": "Use apa book citation with the inputs below."
+  },
+  {
+    "id": "mla",
+    "name": "MLA Book Citation",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Author",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Book title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Publisher",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Year",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "mla",
+    "description": "Use mla book citation with the inputs below."
+  },
+  {
+    "id": "chicago",
+    "name": "Chicago Book Bibliography",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Author",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Book title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Publisher",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Year",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "chicago",
+    "description": "Use chicago book bibliography with the inputs below."
+  },
+  {
+    "id": "quadratic",
+    "name": "Quadratic Equation Solver",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "a",
+        "label": "a",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "b",
+        "type": "number",
+        "default": -3
+      },
+      {
+        "name": "c",
+        "label": "c",
+        "type": "number",
+        "default": 2
+      }
+    ],
+    "engine": "browser",
+    "op": "quadratic",
+    "description": "Use quadratic equation solver with the inputs below."
+  },
+  {
+    "id": "linear",
+    "name": "Linear Equation ax + b = c",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "a",
+        "label": "a",
+        "type": "number",
+        "default": 2
+      },
+      {
+        "name": "b",
+        "label": "b",
+        "type": "number",
+        "default": 3
+      },
+      {
+        "name": "c",
+        "label": "c",
+        "type": "number",
+        "default": 9
+      }
+    ],
+    "engine": "browser",
+    "op": "linear",
+    "description": "Use linear equation ax + b = c with the inputs below."
+  },
+  {
+    "id": "study-plan",
+    "name": "Study Session Planner",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Topics (one per line)",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "Minutes available",
+        "type": "number",
+        "default": 60
+      }
+    ],
+    "engine": "browser",
+    "op": "study-plan",
+    "description": "Use study session planner with the inputs below."
+  },
+  {
+    "id": "flashcards",
+    "name": "Flashcard Sheet Generator",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Question | Answer per line",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "flashcards",
+    "description": "Use flashcard sheet generator with the inputs below."
+  },
+  {
+    "id": "multiplication",
+    "name": "Multiplication Table",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Number",
+        "type": "number",
+        "default": 7
+      },
+      {
+        "name": "b",
+        "label": "Up to",
+        "type": "number",
+        "default": 12
+      }
+    ],
+    "engine": "browser",
+    "op": "multiplication",
+    "description": "Use multiplication table with the inputs below."
+  },
+  {
+    "id": "fraction",
+    "name": "Fraction Simplifier",
+    "category": "Student",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Numerator",
+        "type": "number",
+        "default": 12
+      },
+      {
+        "name": "b",
+        "label": "Denominator",
+        "type": "number",
+        "default": 18
+      }
+    ],
+    "engine": "browser",
+    "op": "fraction",
+    "description": "Use fraction simplifier with the inputs below."
+  },
+  {
+    "id": "break-even",
+    "name": "Break-even Units",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Fixed costs",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Price per unit",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Variable cost per unit",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "break-even",
+    "description": "Use break-even units with the inputs below."
+  },
+  {
+    "id": "runway",
+    "name": "Startup Runway",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Cash balance",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Monthly burn",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "runway",
+    "description": "Use startup runway with the inputs below."
+  },
+  {
+    "id": "net-profit",
+    "name": "Net Profit",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Revenue",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Total expenses",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "net-profit",
+    "description": "Use net profit with the inputs below."
+  },
+  {
+    "id": "gross-margin",
+    "name": "Gross Margin",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Revenue",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Cost of goods",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "gross-margin",
+    "description": "Use gross margin with the inputs below."
+  },
+  {
+    "id": "cac",
+    "name": "Customer Acquisition Cost",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Acquisition spend",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "New customers",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "cac",
+    "description": "Use customer acquisition cost with the inputs below."
+  },
+  {
+    "id": "ltv",
+    "name": "Simple Customer Lifetime Value",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Average order value",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Orders per year",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "c",
+        "label": "Years",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "ltv",
+    "description": "Use simple customer lifetime value with the inputs below."
+  },
+  {
+    "id": "roas",
+    "name": "Return on Ad Spend",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Ad revenue",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Ad spend",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "roas",
+    "description": "Use return on ad spend with the inputs below."
+  },
+  {
+    "id": "conversion-rate",
+    "name": "Conversion Rate",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Conversions",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Visitors",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "conversion-rate",
+    "description": "Use conversion rate with the inputs below."
+  },
+  {
+    "id": "inventory-turnover",
+    "name": "Inventory Turnover",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Cost of goods",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Average inventory",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "inventory-turnover",
+    "description": "Use inventory turnover with the inputs below."
+  },
+  {
+    "id": "hourly-rate",
+    "name": "Hourly Rate",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Target earnings",
+        "type": "number",
+        "default": 1
+      },
+      {
+        "name": "b",
+        "label": "Billable hours",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "hourly-rate",
+    "description": "Use hourly rate with the inputs below."
+  },
+  {
+    "id": "invoice",
+    "name": "Invoice Text Generator",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Business name",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Customer",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Document number",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "text",
+        "label": "Items: description | quantity | unit price (per line)",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Currency code",
+        "type": "text",
+        "default": "USD"
+      }
+    ],
+    "engine": "browser",
+    "op": "invoice",
+    "description": "Use invoice text generator with the inputs below."
+  },
+  {
+    "id": "quotation",
+    "name": "Quotation Text Generator",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Business name",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Customer",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Document number",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "text",
+        "label": "Items: description | quantity | unit price (per line)",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Currency code",
+        "type": "text",
+        "default": "USD"
+      }
+    ],
+    "engine": "browser",
+    "op": "quotation",
+    "description": "Use quotation text generator with the inputs below."
+  },
+  {
+    "id": "receipt",
+    "name": "Receipt Text Generator",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Business name",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Customer",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Document number",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "text",
+        "label": "Items: description | quantity | unit price (per line)",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Currency code",
+        "type": "text",
+        "default": "USD"
+      }
+    ],
+    "engine": "browser",
+    "op": "receipt",
+    "description": "Use receipt text generator with the inputs below."
+  },
+  {
+    "id": "about-us",
+    "name": "About Us Template",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Business name",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Products/services",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Mission",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "about-us",
+    "description": "Use about us template with the inputs below."
+  },
+  {
+    "id": "email-signature",
+    "name": "Email Signature Text",
+    "category": "Business",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Name",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Role",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Company",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Contact",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "email-signature",
+    "description": "Use email signature text with the inputs below."
+  },
+  {
+    "id": "youtube-thumbnail",
+    "name": "YouTube Thumbnail Links",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "YouTube video URL or ID",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "youtube-thumbnail",
+    "description": "Use youtube thumbnail links with the inputs below."
+  },
+  {
+    "id": "youtube-embed",
+    "name": "YouTube Embed Code",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "YouTube video URL or ID",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "youtube-embed",
+    "description": "Use youtube embed code with the inputs below."
+  },
+  {
+    "id": "youtube-id",
+    "name": "YouTube Video ID",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "YouTube video URL or ID",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "youtube-id",
+    "description": "Use youtube video id with the inputs below."
+  },
+  {
+    "id": "youtube-short",
+    "name": "YouTube Short Link",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "YouTube video URL or ID",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "youtube-short",
+    "description": "Use youtube short link with the inputs below."
+  },
+  {
+    "id": "hashtags",
+    "name": "Hashtag Formatter",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "hashtags",
+    "description": "Use hashtag formatter with the inputs below."
+  },
+  {
+    "id": "social-count",
+    "name": "Social Post Character Count",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "social-count",
+    "description": "Use social post character count with the inputs below."
+  },
+  {
+    "id": "youtube-title",
+    "name": "YouTube Title Templates",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Topic",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "youtube-title",
+    "description": "Use youtube title templates with the inputs below."
+  },
+  {
+    "id": "youtube-description",
+    "name": "Video Description Template",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Summary",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Call to action",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "youtube-description",
+    "description": "Use video description template with the inputs below."
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp Link Builder",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "International phone number",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Message",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "whatsapp",
+    "description": "Use whatsapp link builder with the inputs below."
+  },
+  {
+    "id": "tweet-link",
+    "name": "X Share Link Builder",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      },
+      {
+        "name": "a",
+        "label": "URL",
+        "type": "url",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "tweet-link",
+    "description": "Use x share link builder with the inputs below."
+  },
+  {
+    "id": "email-share",
+    "name": "Email Share Link",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Subject",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "email-share",
+    "description": "Use email share link with the inputs below."
+  },
+  {
+    "id": "rpm",
+    "name": "Estimated Video Revenue",
+    "category": "Social Media",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Views",
+        "type": "number",
+        "default": 1000
+      },
+      {
+        "name": "b",
+        "label": "Estimated RPM",
+        "type": "number",
+        "default": 2
+      }
+    ],
+    "engine": "browser",
+    "op": "rpm",
+    "description": "Arithmetic estimate only; actual earnings vary."
+  },
+  {
+    "id": "random-number",
+    "name": "Secure Random Integer",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Minimum",
+        "type": "number",
+        "default": 8
+      },
+      {
+        "name": "b",
+        "label": "Maximum",
+        "type": "number",
+        "default": 12
+      }
+    ],
+    "engine": "browser",
+    "op": "random-number",
+    "description": "Use secure random integer with the inputs below."
+  },
+  {
+    "id": "random-password",
+    "name": "Secure Password Generator",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Length",
+        "type": "number",
+        "default": 8
+      },
+      {
+        "name": "b",
+        "label": "Count",
+        "type": "number",
+        "default": 12
+      }
+    ],
+    "engine": "browser",
+    "op": "random-password",
+    "description": "Use secure password generator with the inputs below."
+  },
+  {
+    "id": "random-hex",
+    "name": "Random Hex Bytes",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Bytes",
+        "type": "number",
+        "default": 8
+      }
+    ],
+    "engine": "browser",
+    "op": "random-hex",
+    "description": "Use random hex bytes with the inputs below."
+  },
+  {
+    "id": "random-pin",
+    "name": "Random Numeric PIN",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Digits",
+        "type": "number",
+        "default": 8
+      }
+    ],
+    "engine": "browser",
+    "op": "random-pin",
+    "description": "Use random numeric pin with the inputs below."
+  },
+  {
+    "id": "random-color",
+    "name": "Random HEX Colors",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Count",
+        "type": "number",
+        "default": 8
+      }
+    ],
+    "engine": "browser",
+    "op": "random-color",
+    "description": "Use random hex colors with the inputs below."
+  },
+  {
+    "id": "date-diff",
+    "name": "Date Difference",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Start date",
+        "type": "date",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "End date",
+        "type": "date",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "date-diff",
+    "description": "Use date difference with the inputs below."
+  },
+  {
+    "id": "date-add",
+    "name": "Add Days to Date",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Date",
+        "type": "date",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Days",
+        "type": "number",
+        "default": 7
+      }
+    ],
+    "engine": "browser",
+    "op": "date-add",
+    "description": "Use add days to date with the inputs below."
+  },
+  {
+    "id": "age",
+    "name": "Age in Completed Years",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Birth date",
+        "type": "date",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "As of date (optional)",
+        "type": "date",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "age",
+    "description": "Use age in completed years with the inputs below."
+  },
+  {
+    "id": "leap",
+    "name": "Leap Year Checker",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Year",
+        "type": "number",
+        "default": 2028
+      }
+    ],
+    "engine": "browser",
+    "op": "leap",
+    "description": "Use leap year checker with the inputs below."
+  },
+  {
+    "id": "weekday",
+    "name": "Day of Week",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Date",
+        "type": "date",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "weekday",
+    "description": "Use day of week with the inputs below."
+  },
+  {
+    "id": "timezone",
+    "name": "Time Zone Converter",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "ISO date/time with offset",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "IANA timezone",
+        "type": "text",
+        "default": "Asia/Karachi"
+      }
+    ],
+    "engine": "browser",
+    "op": "timezone",
+    "description": "Use time zone converter with the inputs below."
+  },
+  {
+    "id": "browser-info",
+    "name": "Browser Information",
+    "category": "Utility",
+    "fields": [],
+    "engine": "browser",
+    "op": "browser-info",
+    "description": "Use browser information with the inputs below."
+  },
+  {
+    "id": "screen-info",
+    "name": "Screen Information",
+    "category": "Utility",
+    "fields": [],
+    "engine": "browser",
+    "op": "screen-info",
+    "description": "Use screen information with the inputs below."
+  },
+  {
+    "id": "pick-line",
+    "name": "Random Line Picker",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "pick-line",
+    "description": "Use random line picker with the inputs below."
+  },
+  {
+    "id": "dice",
+    "name": "Dice Roller",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Sides",
+        "type": "number",
+        "default": 6
+      },
+      {
+        "name": "b",
+        "label": "Dice",
+        "type": "number",
+        "default": 2
+      }
+    ],
+    "engine": "browser",
+    "op": "dice",
+    "description": "Use dice roller with the inputs below."
+  },
+  {
+    "id": "coin",
+    "name": "Coin Flipper",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "Flips",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "coin",
+    "description": "Use coin flipper with the inputs below."
+  },
+  {
+    "id": "list-number",
+    "name": "Number a List",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "list-number",
+    "description": "Use number a list with the inputs below."
+  },
+  {
+    "id": "list-bullet",
+    "name": "Bullet List",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "list-bullet",
+    "description": "Use bullet list with the inputs below."
+  },
+  {
+    "id": "morse-encode",
+    "name": "Morse Code Encoder",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "morse-encode",
+    "description": "Use morse code encoder with the inputs below."
+  },
+  {
+    "id": "morse-decode",
+    "name": "Morse Code Decoder",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "morse-decode",
+    "description": "Use morse code decoder with the inputs below."
+  },
+  {
+    "id": "file-hash",
+    "name": "File SHA-256",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "*/*",
+        "multiple": false
+      }
+    ],
+    "engine": "browser",
+    "op": "file-hash",
+    "description": "Use file sha-256 with the inputs below."
+  },
+  {
+    "id": "file-size",
+    "name": "File Size Inspector",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "*/*",
+        "multiple": true
+      }
+    ],
+    "engine": "browser",
+    "op": "file-size",
+    "description": "Use file size inspector with the inputs below."
+  },
+  {
+    "id": "data-url",
+    "name": "File to Data URL",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "*/*",
+        "multiple": false
+      }
+    ],
+    "engine": "browser",
+    "op": "data-url",
+    "description": "Use file to data url with the inputs below."
+  },
+  {
+    "id": "data-url-decode",
+    "name": "Data URL to File",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "browser",
+    "op": "data-url-decode",
+    "description": "Use data url to file with the inputs below."
+  },
+  {
+    "id": "km-mi",
+    "name": "Kilometres to Miles",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "km",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use kilometres to miles with the inputs below.",
+    "factor": 0.621371192237334
+  },
+  {
+    "id": "mi-km",
+    "name": "Miles to Kilometres",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "mi",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use miles to kilometres with the inputs below.",
+    "factor": 1.609344
+  },
+  {
+    "id": "kg-lb",
+    "name": "Kilograms to Pounds",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "kg",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use kilograms to pounds with the inputs below.",
+    "factor": 2.2046226218487757
+  },
+  {
+    "id": "lb-kg",
+    "name": "Pounds to Kilograms",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "lb",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use pounds to kilograms with the inputs below.",
+    "factor": 0.45359237
+  },
+  {
+    "id": "cm-inch",
+    "name": "Centimetres to Inches",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "cm",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use centimetres to inches with the inputs below.",
+    "factor": 0.39370078740157477
+  },
+  {
+    "id": "inch-cm",
+    "name": "Inches to Centimetres",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "in",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use inches to centimetres with the inputs below.",
+    "factor": 2.54
+  },
+  {
+    "id": "litre-gallon",
+    "name": "Litres to US Gallons",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "L",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use litres to us gallons with the inputs below.",
+    "factor": 0.26417205235814845
+  },
+  {
+    "id": "gallon-litre",
+    "name": "US Gallons to Litres",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "US gal",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use us gallons to litres with the inputs below.",
+    "factor": 3.785411784
+  },
+  {
+    "id": "mb-gb",
+    "name": "MB to GB (decimal)",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "MB",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use mb to gb (decimal) with the inputs below.",
+    "factor": 0.001
+  },
+  {
+    "id": "mib-gib",
+    "name": "MiB to GiB",
+    "category": "Utility",
+    "fields": [
+      {
+        "name": "a",
+        "label": "MiB",
+        "type": "number",
+        "default": 1
+      }
+    ],
+    "engine": "browser",
+    "op": "unit",
+    "description": "Use mib to gib with the inputs below.",
+    "factor": 0.0009765625
+  },
+  {
+    "id": "image-to-png",
+    "name": "Image to PNG",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to png with the inputs below.",
+    "format": "png",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-jpg",
+    "name": "Image to JPG",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to jpg with the inputs below.",
+    "format": "jpg",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-webp",
+    "name": "Image to WEBP",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to webp with the inputs below.",
+    "format": "webp",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-gif",
+    "name": "Image to GIF",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to gif with the inputs below.",
+    "format": "gif",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-bmp",
+    "name": "Image to BMP",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to bmp with the inputs below.",
+    "format": "bmp",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-tiff",
+    "name": "Image to TIFF",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to tiff with the inputs below.",
+    "format": "tiff",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-ico",
+    "name": "Image to ICO",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to ico with the inputs below.",
+    "format": "ico",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-ppm",
+    "name": "Image to PPM",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to ppm with the inputs below.",
+    "format": "ppm",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-pdf",
+    "name": "Image to PDF",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to pdf with the inputs below.",
+    "format": "pdf",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-to-avif",
+    "name": "Image to AVIF",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-convert",
+    "description": "Use image to avif with the inputs below.",
+    "format": "avif",
+    "requires": "Pillow (AVIF codec required for AVIF)"
+  },
+  {
+    "id": "grayscale",
+    "name": "Grayscale Image",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "grayscale",
+    "description": "Use grayscale image with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "invert",
+    "name": "Invert Image Colors",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "invert",
+    "description": "Use invert image colors with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "sepia",
+    "name": "Sepia Image",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "sepia",
+    "description": "Use sepia image with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "autocontrast",
+    "name": "Auto Contrast",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "autocontrast",
+    "description": "Use auto contrast with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "equalize",
+    "name": "Equalize Histogram",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "equalize",
+    "description": "Use equalize histogram with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "mirror",
+    "name": "Flip Horizontally",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "mirror",
+    "description": "Use flip horizontally with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "flip",
+    "name": "Flip Vertically",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "flip",
+    "description": "Use flip vertically with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "rotate90",
+    "name": "Rotate 90°",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "rotate90",
+    "description": "Use rotate 90° with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "rotate180",
+    "name": "Rotate 180°",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "rotate180",
+    "description": "Use rotate 180° with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "rotate270",
+    "name": "Rotate 270°",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "rotate270",
+    "description": "Use rotate 270° with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "edge",
+    "name": "Edge Detection",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "edge",
+    "description": "Use edge detection with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "emboss",
+    "name": "Emboss Image",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "emboss",
+    "description": "Use emboss image with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "sharpen",
+    "name": "Sharpen Image",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "sharpen",
+    "description": "Use sharpen image with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "smooth",
+    "name": "Smooth Image",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "smooth",
+    "description": "Use smooth image with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "contour",
+    "name": "Contour Filter",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "contour",
+    "description": "Use contour filter with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "detail",
+    "name": "Detail Filter",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "detail",
+    "description": "Use detail filter with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "strip-metadata",
+    "name": "Remove Image Metadata",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "strip-metadata",
+    "description": "Use remove image metadata with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "thumbnail",
+    "name": "Create 256px Thumbnail",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "thumbnail",
+    "description": "Use create 256px thumbnail with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "favicon",
+    "name": "Create 32px Favicon",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "favicon",
+    "description": "Use create 32px favicon with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-info",
+    "name": "Image Dimensions & Format",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-info",
+    "description": "Use image dimensions & format with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "exif",
+    "name": "EXIF Metadata Viewer",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "exif",
+    "description": "Use exif metadata viewer with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "palette",
+    "name": "Dominant Color Palette",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "palette",
+    "description": "Use dominant color palette with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-ocr",
+    "name": "Image OCR",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-ocr",
+    "description": "Use image ocr with the inputs below.",
+    "requires": "Pillow + Tesseract OCR"
+  },
+  {
+    "id": "image-base64",
+    "name": "Image to Base64",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "image-base64",
+    "description": "Use image to base64 with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-resize",
+    "name": "Resize Image",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Width",
+        "type": "number",
+        "default": 800
+      },
+      {
+        "name": "b",
+        "label": "Height",
+        "type": "number",
+        "default": 600
+      }
+    ],
+    "engine": "server",
+    "op": "image-resize",
+    "description": "Use resize image with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-crop",
+    "name": "Crop Image",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Left",
+        "type": "number",
+        "default": 0
+      },
+      {
+        "name": "b",
+        "label": "Top",
+        "type": "number",
+        "default": 0
+      },
+      {
+        "name": "c",
+        "label": "Width",
+        "type": "number",
+        "default": 100
+      },
+      {
+        "name": "d",
+        "label": "Height",
+        "type": "number",
+        "default": 100
+      }
+    ],
+    "engine": "server",
+    "op": "image-crop",
+    "description": "Use crop image with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-compress",
+    "name": "Compress JPEG",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Quality (1–95)",
+        "type": "number",
+        "default": 75
+      }
+    ],
+    "engine": "server",
+    "op": "image-compress",
+    "description": "Use compress jpeg with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "brightness",
+    "name": "Adjust Brightness",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Factor",
+        "type": "number",
+        "default": 1.2
+      }
+    ],
+    "engine": "server",
+    "op": "brightness",
+    "description": "Use adjust brightness with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "contrast",
+    "name": "Adjust Contrast",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Factor",
+        "type": "number",
+        "default": 1.2
+      }
+    ],
+    "engine": "server",
+    "op": "contrast",
+    "description": "Use adjust contrast with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "saturation",
+    "name": "Adjust Saturation",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Factor",
+        "type": "number",
+        "default": 1.2
+      }
+    ],
+    "engine": "server",
+    "op": "saturation",
+    "description": "Use adjust saturation with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "blur",
+    "name": "Gaussian Blur",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Radius",
+        "type": "number",
+        "default": 3
+      }
+    ],
+    "engine": "server",
+    "op": "blur",
+    "description": "Use gaussian blur with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "rotate-custom",
+    "name": "Rotate by Angle",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Degrees",
+        "type": "number",
+        "default": 45
+      }
+    ],
+    "engine": "server",
+    "op": "rotate-custom",
+    "description": "Use rotate by angle with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "image-watermark",
+    "name": "Image Text Watermark",
+    "category": "Image",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Watermark text",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "image-watermark",
+    "description": "Use image text watermark with the inputs below.",
+    "requires": "Pillow"
+  },
+  {
+    "id": "pdf-merge",
+    "name": "Merge PDFs",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": true
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-merge",
+    "description": "Use merge pdfs with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-split",
+    "name": "Split PDF into Individual Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-split",
+    "description": "Use split pdf into individual pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-extract",
+    "name": "Extract PDF Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Pages (1-based, e.g. 1,3-5)",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-extract",
+    "description": "Use extract pdf pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-delete",
+    "name": "Delete PDF Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Pages (1-based, e.g. 1,3-5)",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-delete",
+    "description": "Use delete pdf pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-reorder",
+    "name": "Reorder PDF Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Pages (1-based, e.g. 1,3-5)",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-reorder",
+    "description": "Use reorder pdf pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-reverse",
+    "name": "Reverse PDF Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-reverse",
+    "description": "Use reverse pdf pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-rotate90",
+    "name": "Rotate PDF 90°",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-rotate90",
+    "description": "Use rotate pdf 90° with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-rotate180",
+    "name": "Rotate PDF 180°",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-rotate180",
+    "description": "Use rotate pdf 180° with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-rotate270",
+    "name": "Rotate PDF 270°",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-rotate270",
+    "description": "Use rotate pdf 270° with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-watermark",
+    "name": "PDF Text Watermark",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Watermark",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-watermark",
+    "description": "Use pdf text watermark with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-number",
+    "name": "Add Page Numbers",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-number",
+    "description": "Use add page numbers with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-header",
+    "name": "Add PDF Header",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Header text",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-header",
+    "description": "Use add pdf header with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-footer",
+    "name": "Add PDF Footer",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Footer text",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-footer",
+    "description": "Use add pdf footer with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-text",
+    "name": "PDF to Text",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-text",
+    "description": "Use pdf to text with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-info",
+    "name": "PDF Information",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-info",
+    "description": "Use pdf information with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-metadata",
+    "name": "PDF Metadata Viewer",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-metadata",
+    "description": "Use pdf metadata viewer with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-edit-meta",
+    "name": "Edit PDF Metadata",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "b",
+        "label": "Author",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "c",
+        "label": "Subject",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "d",
+        "label": "Keywords",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-edit-meta",
+    "description": "Use edit pdf metadata with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-clear-meta",
+    "name": "Clear PDF Metadata",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-clear-meta",
+    "description": "Use clear pdf metadata with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-compress",
+    "name": "Lossless PDF Cleanup",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-compress",
+    "description": "Use lossless pdf cleanup with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-protect",
+    "name": "Password Protect PDF",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "New password",
+        "type": "password",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-protect",
+    "description": "Use password protect pdf with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-unlock",
+    "name": "Unlock PDF with Password",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Current password",
+        "type": "password",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-unlock",
+    "description": "Use unlock pdf with password with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-jpg",
+    "name": "PDF to JPEG ZIP",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-jpg",
+    "description": "Use pdf to jpeg zip with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-png",
+    "name": "PDF to PNG ZIP",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-png",
+    "description": "Use pdf to png zip with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-webp",
+    "name": "PDF to WebP ZIP",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-webp",
+    "description": "Use pdf to webp zip with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-thumb",
+    "name": "PDF First Page Thumbnail",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-thumb",
+    "description": "Use pdf first page thumbnail with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-images",
+    "name": "Extract Embedded Images",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-images",
+    "description": "Use extract embedded images with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-links",
+    "name": "Extract PDF Links",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-links",
+    "description": "Use extract pdf links with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-toc",
+    "name": "Extract PDF Bookmarks",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-toc",
+    "description": "Use extract pdf bookmarks with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-word",
+    "name": "PDF Text to Editable DOCX",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-word",
+    "description": "Use pdf text to editable docx with the inputs below.",
+    "requires": "PyMuPDF + python-docx (text only)"
+  },
+  {
+    "id": "pdf-excel",
+    "name": "PDF Tables to XLSX",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-excel",
+    "description": "Use pdf tables to xlsx with the inputs below.",
+    "requires": "PyMuPDF + openpyxl (detectable tables only)"
+  },
+  {
+    "id": "pdf-ocr",
+    "name": "PDF OCR to Text",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-ocr",
+    "description": "Use pdf ocr to text with the inputs below.",
+    "requires": "PyMuPDF + Pillow + Tesseract OCR"
+  },
+  {
+    "id": "pdf-a4",
+    "name": "Fit PDF Pages to A4",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-a4",
+    "description": "Use fit pdf pages to a4 with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-letter",
+    "name": "Fit PDF Pages to Letter",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-letter",
+    "description": "Use fit pdf pages to letter with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-even",
+    "name": "Extract Even Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-even",
+    "description": "Use extract even pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-odd",
+    "name": "Extract Odd Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-odd",
+    "description": "Use extract odd pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-blank",
+    "name": "Insert Blank Page at End",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-blank",
+    "description": "Use insert blank page at end with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-duplicate",
+    "name": "Duplicate Selected PDF Pages",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Pages (1-based, e.g. 1,3-5)",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-duplicate",
+    "description": "Use duplicate selected pdf pages with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "pdf-crop",
+    "name": "Crop PDF Margins",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "application/pdf",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Margin in points",
+        "type": "number",
+        "default": 20
+      }
+    ],
+    "engine": "server",
+    "op": "pdf-crop",
+    "description": "Use crop pdf margins with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "images-pdf",
+    "name": "Images to PDF",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "image/*",
+        "multiple": true
+      }
+    ],
+    "engine": "server",
+    "op": "images-pdf",
+    "description": "Use images to pdf with the inputs below.",
+    "requires": "Pillow + PyMuPDF"
+  },
+  {
+    "id": "text-pdf",
+    "name": "Text to PDF",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "text",
+        "label": "Input text",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "engine": "server",
+    "op": "text-pdf",
+    "description": "Use text to pdf with the inputs below.",
+    "requires": "PyMuPDF + Pillow"
+  },
+  {
+    "id": "word-pdf",
+    "name": "Word to PDF",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": ".doc,.docx,.odt",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "word-pdf",
+    "description": "Use word to pdf with the inputs below.",
+    "requires": "LibreOffice"
+  },
+  {
+    "id": "excel-pdf",
+    "name": "Spreadsheet to PDF",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": ".xls,.xlsx,.ods",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "excel-pdf",
+    "description": "Use spreadsheet to pdf with the inputs below.",
+    "requires": "LibreOffice"
+  },
+  {
+    "id": "ppt-pdf",
+    "name": "Presentation to PDF",
+    "category": "PDF",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": ".ppt,.pptx,.odp",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "ppt-pdf",
+    "description": "Use presentation to pdf with the inputs below.",
+    "requires": "LibreOffice"
+  },
+  {
+    "id": "video-mp4",
+    "name": "Video to MP4",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-mp4",
+    "description": "Use video to mp4 with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-webm",
+    "name": "Video to WebM",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-webm",
+    "description": "Use video to webm with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-mp3",
+    "name": "Video to MP3",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-mp3",
+    "description": "Use video to mp3 with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-wav",
+    "name": "Video to WAV",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-wav",
+    "description": "Use video to wav with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-gif",
+    "name": "Video to GIF (first 10 seconds)",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-gif",
+    "description": "Use video to gif (first 10 seconds) with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-compress",
+    "name": "Compress Video",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "CRF (18–35)",
+        "type": "number",
+        "default": 28
+      }
+    ],
+    "engine": "server",
+    "op": "video-compress",
+    "description": "Use compress video with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-trim",
+    "name": "Trim Video",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Start seconds",
+        "type": "number",
+        "default": 0
+      },
+      {
+        "name": "b",
+        "label": "Duration seconds",
+        "type": "number",
+        "default": 5
+      }
+    ],
+    "engine": "server",
+    "op": "video-trim",
+    "description": "Use trim video with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-resize",
+    "name": "Resize Video",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Width",
+        "type": "number",
+        "default": 640
+      },
+      {
+        "name": "b",
+        "label": "Height",
+        "type": "number",
+        "default": 360
+      }
+    ],
+    "engine": "server",
+    "op": "video-resize",
+    "description": "Use resize video with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-crop",
+    "name": "Crop Video",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Left",
+        "type": "number",
+        "default": 0
+      },
+      {
+        "name": "b",
+        "label": "Top",
+        "type": "number",
+        "default": 0
+      },
+      {
+        "name": "c",
+        "label": "Width",
+        "type": "number",
+        "default": 320
+      },
+      {
+        "name": "d",
+        "label": "Height",
+        "type": "number",
+        "default": 240
+      }
+    ],
+    "engine": "server",
+    "op": "video-crop",
+    "description": "Use crop video with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-rotate",
+    "name": "Rotate Video 90°",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-rotate",
+    "description": "Use rotate video 90° with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-mute",
+    "name": "Remove Video Audio",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-mute",
+    "description": "Use remove video audio with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-thumbnail",
+    "name": "Extract Video Thumbnail",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Seconds",
+        "type": "number",
+        "default": 0
+      }
+    ],
+    "engine": "server",
+    "op": "video-thumbnail",
+    "description": "Use extract video thumbnail with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-info",
+    "name": "Video Metadata Inspector",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-info",
+    "description": "Use video metadata inspector with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-flip",
+    "name": "Flip Video Horizontally",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      }
+    ],
+    "engine": "server",
+    "op": "video-flip",
+    "description": "Use flip video horizontally with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  },
+  {
+    "id": "video-speed",
+    "name": "Video Speed (0.5–2x)",
+    "category": "Video",
+    "fields": [
+      {
+        "name": "files",
+        "label": "Select files",
+        "type": "file",
+        "default": "",
+        "accept": "video/*",
+        "multiple": false
+      },
+      {
+        "name": "a",
+        "label": "Speed factor",
+        "type": "number",
+        "default": 2
+      }
+    ],
+    "engine": "server",
+    "op": "video-speed",
+    "description": "Use video speed (0.5–2x) with the inputs below.",
+    "requires": "FFmpeg + FFprobe"
+  }
+]

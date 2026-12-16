@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin.php
+Disallow: /process.php
+
+Disallow: /manage.php
+Disallow: /account.php
+Disallow: /activity.php
+Disallow: /webhook.php
+Disallow: /shop.php
