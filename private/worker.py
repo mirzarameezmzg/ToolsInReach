@@ -22,10 +22,23 @@ def validate_office(path):
         need(len(members) <= 4096, 'Document contains too many entries')
         need(sum(member.file_size for member in members) <= 128 * 1024**2,
              'Expanded document exceeds 128 MiB')
+        names = set()
         for member in members:
             entry = pathlib.PurePosixPath(member.filename)
             need(not entry.is_absolute() and '..' not in entry.parts and '\\' not in member.filename,
                  'Invalid document entry')
+            need(not (member.flag_bits & 1) and member.filename not in names, 'Invalid document entry')
+            names.add(member.filename)
+        ooxml = {'.docx': 'word/document.xml', '.xlsx': 'xl/workbook.xml',
+                 '.pptx': 'ppt/presentation.xml'}
+        if path.suffix in ooxml:
+            need({'[Content_Types].xml', ooxml[path.suffix]} <= names, 'Incorrect document format')
+        else:
+            odf = {'.odt': b'text', '.ods': b'spreadsheet', '.odp': b'presentation'}
+            need({'mimetype', 'content.xml'} <= names, 'Incorrect document format')
+            with archive.open('mimetype') as mime:
+                need(mime.read(256) == b'application/vnd.oasis.opendocument.' + odf[path.suffix],
+                     'Incorrect document format')
 
 
 def process(job):

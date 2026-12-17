@@ -35,6 +35,7 @@ jobs:
           find public tests -name '*.js' -print0 | xargs -0 -n1 node --check
           .venv/bin/python -m compileall -q private tests
           node tests/pwa-worker.js
+          .venv/bin/python tests/worker_limits.py
       - name: Check HTTPS-independent application behavior
         run: |
           .venv/bin/python tests/http_smoke.py
@@ -71,7 +72,7 @@ jobs:
       - run: docker compose config --quiet
       - run: docker build --build-arg WITH_SERVER_TOOLS=${{ matrix.with-server-tools }} -t toolsinreach-check .
       - name: Scan native dependencies
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: toolsinreach-check
           format: json
