@@ -1,7 +1,0 @@
-import React from 'react';
-import {SafeAreaView, Text, View, Linking, ActivityIndicator, StyleSheet} from 'react-native';
-import {WebView} from 'react-native-webview';
-const site=process.env.EXPO_PUBLIC_TOOLSHUB_URL || '';
-export default function App(){let origin;try{const url=new URL(site);if(url.protocol!=='https:'||url.username||url.password)throw Error();origin=url.origin}catch{return <SafeAreaView style={styles.screen}><Text style={styles.text}>Set EXPO_PUBLIC_TOOLSHUB_URL to your deployed HTTPS website before building the app.</Text></SafeAreaView>}
-return <SafeAreaView style={styles.screen}><WebView source={{uri:site}} originWhitelist={['https://*']} javaScriptEnabled domStorageEnabled allowFileAccess={false} mixedContentMode="never" startInLoadingState renderLoading={()=> <ActivityIndicator size="large"/>} onShouldStartLoadWithRequest={r=>{try{const u=new URL(r.url);if(u.protocol==='https:'&&u.origin===origin)return true;if(u.protocol==='https:')Linking.openURL(u.href).catch(()=>{});return false}catch{return false}}} onFileDownload={({nativeEvent})=>{if(nativeEvent.downloadUrl?.startsWith('https://'))Linking.openURL(nativeEvent.downloadUrl).catch(()=>{})}} renderError={()=> <View style={styles.screen}><Text style={styles.text}>Unable to connect. Open the website in your browser or check your connection.</Text><Text accessibilityRole="link" onPress={()=>Linking.openURL(site)}>Open website</Text></View>}/></SafeAreaView>}
-const styles=StyleSheet.create({screen:{flex:1,backgroundColor:'#f5f7f5'},text:{padding:24,fontSize:18,color:'#172033'}});

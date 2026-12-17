@@ -19,7 +19,7 @@
   make('h2', 'Install ToolsInReach', dialog, {id:'pwa-heading'});
   make('p', 'Open your tools from your home screen or desktop, in a standalone app window.', dialog);
   const instructions = make('p', '', dialog, {id:'pwa-instructions', role:'status'});
-  make('p', '216 local browser tools are available offline after the app has downloaded its offline resources. Server tools, accounts and live services need internet access.', dialog);
+  make('p', '216 local browser tools are available offline after the app has downloaded its offline resources. Server tools, accounts and live services are not available in this static preview.', dialog);
   const close = make('button','Close',dialog,{type:'button',class:'secondary'});
   close.addEventListener('click', () => dialog.close());
   const status = make('span','',nav,{class:'sr-only',role:'status',id:'pwa-status'});

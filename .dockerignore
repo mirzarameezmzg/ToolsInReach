@@ -1,7 +1,0 @@
-.git
-.github
-.env*
-private/data/*
-!private/data/.gitkeep
-private/settings.json
-tests
