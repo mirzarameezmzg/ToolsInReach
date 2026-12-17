@@ -5,7 +5,7 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends apache2 libapache2-mod-php php-cli php-mysql ca-certificates; \
     a2enmod headers rewrite; \
     if [ "$WITH_SERVER_TOOLS" = 1 ]; then \
-        apt-get install -y --no-install-recommends python3 python3-venv ffmpeg tesseract-ocr tesseract-ocr-eng libreoffice-core-nogui libreoffice-writer libreoffice-calc libreoffice-impress fonts-dejavu-core; \
+        apt-get install -y --no-install-recommends python3 python3-venv ffmpeg tesseract-ocr tesseract-ocr-eng libreoffice-core-nogui libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui fonts-dejavu-core; \
     fi; \
     rm -rf /var/lib/apt/lists/*
 WORKDIR /var/www/html

@@ -14,7 +14,7 @@ Use PHP 8.2 or later with sessions and ctype. Enable PDO MySQL when using a MySQ
 
 Run `docker compose config --quiet`, then `docker compose up -d --build`. The default image provides browser tools and the PHP application. Compose publishes the app on loopback port 8080 for a TLS reverse proxy. For loopback HTTP development, set `TOOLSHUB_SECURE_COOKIES=0`. Store the project environment file outside any document root and use mode 0600. The named volume contains writable application state. Preserve it through deployments and back it up before replacing the application image.
 
-The optional `WITH_SERVER_TOOLS=1` build includes Python, FFmpeg, Tesseract and LibreOffice. Budget disk space for package downloads and image layers. Confirm the image rebuilds and test the server tool suite with the deployed engine versions. For native hosting, install the same packages and `requirements.txt` in a private virtual environment, then set `TOOLSHUB_PYTHON`.
+The optional `WITH_SERVER_TOOLS=1` build includes Python, FFmpeg, Tesseract and LibreOffice. Budget disk space for package downloads and image layers. Confirm the image rebuilds and test the server tool suite with the deployed engine versions. For native hosting, use Python 3.11 or newer, install the same packages and `requirements.txt` in a private virtual environment, then set `TOOLSHUB_PYTHON`.
 
 ## Public uploads
 

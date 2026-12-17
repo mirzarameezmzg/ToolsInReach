@@ -32,7 +32,7 @@ The export works for the local process only; on a hosted site configure the vari
 
 ## Enable server-based tools (VPS recommended)
 
-The worker uses Python 3.10+, Pillow, PyMuPDF, python-docx, openpyxl and ReportLab. FFmpeg/FFprobe, Tesseract (English) and LibreOffice are external executables. Debian/Ubuntu example (adjust for your host):
+The worker uses Python 3.11+, Pillow, PyMuPDF, python-docx, openpyxl and ReportLab. FFmpeg/FFprobe, Tesseract (English) and LibreOffice are external executables. Debian/Ubuntu example (adjust for your host):
 
 ```sh
 sudo apt update
