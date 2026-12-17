@@ -29,23 +29,67 @@ def browser_tests():
   load();assert page.locator('.tool-card').count()==317
   page.fill('#search','word counter');assert page.locator('.tool-card:visible').count()==1
   load('word-counter');page.fill('#f-text','hello world');page.click('button[type=submit]');page.wait_for_function('document.getElementById("result").value === "2"');
-  load();page.screenshot(path=str(ROOT.parent/'tools-hub-preview.png'),full_page=False)
-  page.set_viewport_size({'width':390,'height':844});load();assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');load('percentage');page.fill('#f-a','200');page.fill('#f-b','10');page.click('button[type=submit]');page.wait_for_function('document.getElementById("result").value === "20"');
-  rows=[]
-  for t in T:
-   if t['engine']!='browser':continue
+  page.set_viewport_size({'width':390,'height':844})
+  load()
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+  load('percentage')
+  page.fill('#f-a','200')
+  page.fill('#f-b','10')
+  page.click('button[type=submit]')
+  page.wait_for_function('document.getElementById("result").value === "20"')
+  browser.close()
+ return offline_browser_tests()
+
+def offline_browser_tests():
+ from playwright.sync_api import sync_playwright
+ from socket import socket
+ with socket() as sock:
+  sock.bind(('127.0.0.1', 0))
+  port = sock.getsockname()[1]
+ base = f'http://127.0.0.1:{port}/'
+ server = subprocess.Popen(['php','-S',f'127.0.0.1:{port}','-t',str(ROOT/'public')],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+ rows = []
+ try:
+  for _ in range(50):
    try:
-    if t['id'] in ['sha1','sha256','sha384','sha512','hmac','uuid','file-hash']:
-     js="const {runTool}=require('./public/assets/engine.js'); const x=JSON.parse(process.argv[1]); runTool(x.t,x.v,[new File(['hello'],'sample.txt')]).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.message);process.exit(1)});"
-     r=json.loads(subprocess.check_output(['node','-e',js,json.dumps({'t':t,'v':values(t)})],cwd=ROOT,text=True))
-    else:r=page.evaluate('''async ({t,v})=>{let x=await runTool(t,v,[new File(['hello'],'sample.txt',{type:'text/plain'})]);return typeof x==='string'?x:{blob:x.blob?.size}}''',{'t':t,'v':values(t)})
-    rows.append({'id':t['id'],'status':'pass','sample':str(r)[:150]})
-   except Exception as e:rows.append({'id':t['id'],'status':'fail','error':str(e)[:400]})
-  browser.close();return rows
+    with urllib.request.urlopen(base+'health.php', timeout=1):
+     break
+   except OSError:
+    time.sleep(.1)
+  with sync_playwright() as pw:
+   browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--no-proxy-server'])
+   context = browser.new_context()
+   page = context.new_page()
+   page.goto(base+'offline.html')
+   page.wait_for_function('!!navigator.serviceWorker.controller',timeout=12000)
+   context.set_offline(True)
+   page.reload()
+   entries = page.evaluate('offlineCatalog.map(tool => tool.id)')
+   assert sorted(entries) == sorted(t['id'] for t in T if t['engine']=='browser')
+   for t in (t for t in T if t['engine']=='browser'):
+    try:
+     result = page.evaluate("""async ({t,v}) => {
+       const input = new File(['hello'], 'sample.txt', {type:'text/plain'});
+       const result = await runTool(t, v, [input]);
+       if (typeof result === 'string') return result;
+       if (!(result?.blob instanceof Blob) || !result.blob.size || !result.name) {
+         throw Error('Missing downloadable output');
+       }
+       return {name:result.name, bytes:result.blob.size};
+     }""", {'t':t,'v':values(t)})
+     rows.append({'id':t['id'],'status':'pass','sample':str(result)[:150]})
+    except Exception as error:
+     rows.append({'id':t['id'],'status':'fail','error':str(error)[:400]})
+   browser.close()
+ finally:
+  server.terminate()
+  server.wait(timeout=5)
+ return rows
 
 def server_tests():
  from PIL import Image,ImageDraw
- import fitz
+ import pymupdf as fitz
  from docx import Document
  from openpyxl import Workbook
  from pptx import Presentation
@@ -76,7 +120,20 @@ def server_tests():
       import zipfile
       with zipfile.ZipFile(q) as z:assert z.testzip() is None
      return {'id':op,'status':'pass','sample':q.suffix+' '+str(q.stat().st_size)+' bytes'}
-    except Exception as e:return {'id':op,'status':'fail','error':str(e)[:400]}
+    except Exception as e:return {'id':op,'status':'blocked' if str(e).startswith('Missing engine: ') else 'fail','error':str(e)[:400]}
   with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:return list(pool.map(one,[t for t in T if t['engine']=='server']))
 if __name__=='__main__':
- rows=browser_tests()+server_tests();(ROOT/'tests/report.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False));print('PASS',sum(x['status']=='pass' for x in rows),'TOTAL',len(rows));print(json.dumps([x for x in rows if x['status']!='pass'],indent=2));
+ import argparse
+ parser = argparse.ArgumentParser()
+ parser.add_argument('--output', type=pathlib.Path, default=ROOT/'TOOL_TEST_RESULTS.json')
+ parser.add_argument('--engine', choices=['all','browser','server'], default='all')
+ args = parser.parse_args()
+ rows = []
+ if args.engine != 'server':
+  rows.extend(browser_tests())
+ if args.engine != 'browser':
+  rows.extend(server_tests())
+ args.output.write_text(json.dumps(rows, indent=2, ensure_ascii=False)+'\n')
+ print('PASS', sum(x['status']=='pass' for x in rows), 'TOTAL', len(rows))
+ print(json.dumps([x for x in rows if x['status']!='pass'], indent=2))
+ sys.exit(any(x['status']!='pass' for x in rows))

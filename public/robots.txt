@@ -7,3 +7,5 @@ Disallow: /account.php
 Disallow: /activity.php
 Disallow: /webhook.php
 Disallow: /shop.php
+
+Sitemap: https://toolsinreach.online/sitemap.php
