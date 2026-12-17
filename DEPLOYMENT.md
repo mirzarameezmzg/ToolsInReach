@@ -52,3 +52,5 @@ Run `docker compose -f compose.yaml -f compose.worker.yaml up -d --build` to pro
 The default web container refuses uploads when the worker socket is unconfigured. A native operator using an independently managed sandbox can explicitly set `TOOLSHUB_ALLOW_LOCAL_WORKER=1` after checking that all parser subprocesses run inside that sandbox. Set ingress limits and use a dedicated worker host for workloads that require isolation across mutually untrusted jobs.
 
 The GitHub staging job uses a throwaway MySQL database and a locally trusted TLS certificate to test database setup, schema reapplication, backup restoration, rollback, secure cookies, quotas and HTTPS upload handling. It exercises test infrastructure only.
+
+When running behind a reverse proxy, configure Apache `mod_remoteip` or the equivalent trusted proxy facility to resolve the client peer address. Have the proxy replace the forwarding header with its verified client address and trust only the proxy's controlled address or network. The app's quota uses PHP's `REMOTE_ADDR`. Before opening traffic, exercise quotas from distinct clients and check that a caller cannot supply its own forwarding address.

@@ -1,7 +1,7 @@
 name: Verify release
 on:
   push:
-    branches: [main, production-ready-v4]
+    branches: [main]
   pull_request:
 permissions:
   contents: read

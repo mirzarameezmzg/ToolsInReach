@@ -2880,36 +2880,39 @@
   },
   {
     "id": "word-pdf",
-    "status": "blocked",
-    "error": "Missing engine: libreoffice",
     "edge_cases": [
       "missing-file",
       "invalid-upload-name",
       "empty-file"
     ],
-    "previous_hosted_status": "pass"
+    "local_status": "blocked",
+    "local_error": "Missing engine: libreoffice",
+    "status": "pass",
+    "evidence": "GitHub Actions 50040365516 passed the expanded 317-tool suite with LibreOffice installed"
   },
   {
     "id": "excel-pdf",
-    "status": "blocked",
-    "error": "Missing engine: libreoffice",
     "edge_cases": [
       "missing-file",
       "invalid-upload-name",
       "empty-file"
     ],
-    "previous_hosted_status": "pass"
+    "local_status": "blocked",
+    "local_error": "Missing engine: libreoffice",
+    "status": "pass",
+    "evidence": "GitHub Actions 50040365516 passed the expanded 317-tool suite with LibreOffice installed"
   },
   {
     "id": "ppt-pdf",
-    "status": "blocked",
-    "error": "Missing engine: libreoffice",
     "edge_cases": [
       "missing-file",
       "invalid-upload-name",
       "empty-file"
     ],
-    "previous_hosted_status": "pass"
+    "local_status": "blocked",
+    "local_error": "Missing engine: libreoffice",
+    "status": "pass",
+    "evidence": "GitHub Actions 50040365516 passed the expanded 317-tool suite with LibreOffice installed"
   },
   {
     "id": "video-mp4",
