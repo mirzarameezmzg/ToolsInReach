@@ -1,0 +1,73 @@
+name: Verify release
+on:
+  push:
+    branches: [main, production-ready-v4]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan repository for exposed credentials
+        run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.3 dir --redact /repo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install runtime and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli ffmpeg tesseract-ocr tesseract-ocr-eng libreoffice-writer libreoffice-calc libreoffice-impress fonts-dejavu-core
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements-dev.txt pip-audit
+          .venv/bin/playwright install --with-deps chromium
+          echo "CHROMIUM=$(.venv/bin/python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path)')" >> "$GITHUB_ENV"
+          echo "TOOLSHUB_PYTHON=$PWD/.venv/bin/python" >> "$GITHUB_ENV"
+      - name: Check syntax and service-worker behavior
+        run: |
+          find public private deploy -name '*.php' -print0 | xargs -0 -n1 php -l
+          find public tests -name '*.js' -print0 | xargs -0 -n1 node --check
+          .venv/bin/python -m compileall -q private tests
+          node tests/pwa-worker.js
+      - name: Check HTTPS-independent application behavior
+        run: |
+          .venv/bin/python tests/http_smoke.py
+          .venv/bin/python tests/v2_http.py
+          .venv/bin/python tests/offline.py
+          .venv/bin/python tests/pwa.py
+          .venv/bin/python tests/offline_dom.py
+          .venv/bin/python tests/pwa-dom.py
+      - name: Check accessibility
+        run: |
+          npm install --no-save --no-package-lock axe-core@4
+          AXE_SCRIPT="$PWD/node_modules/axe-core/axe.min.js" .venv/bin/python tests/accessibility.py
+      - name: Scan Python dependencies
+        run: .venv/bin/pip-audit --local
+      - name: Verify every catalog entry
+        run: .venv/bin/python tests/smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-reports
+          path: |
+            TOOL_TEST_RESULTS.json
+            tests/*-report.json
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker build -t toolsinreach-check .
+      - name: Verify container boundary
+        run: |
+          docker run -d --name toolsinreach-check -p 127.0.0.1:8080:80 toolsinreach-check
+          trap 'docker rm -f toolsinreach-check' EXIT
+          curl -fsS --retry 15 --retry-connrefused http://127.0.0.1:8080/health.php
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/private/catalog.json)" = 404

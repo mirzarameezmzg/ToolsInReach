@@ -19,3 +19,7 @@ Serve `public/` using PHP 8.2+ on HTTPS; keep `private/` outside the document ro
 Run `python tests/pwa.py` with Playwright and Chromium installed. This checks the manifest, service worker, install UI, offline navigation, mobile layout, and update flow on localhost. Real OS installation and production HTTPS require physical-device and hosted verification; a simulated install event is not proof of OS installation.
 
 The V3.2 local run passed DOM and mocked worker tests (`python tests/pwa-dom.py`, `node tests/pwa-worker.js`); localhost browser navigation was blocked by the development environment. See `tests/pwa-report.json` for exact status. Run the full browser integration test on your development machine or host before declaring production verification complete.
+
+## Release candidate verification
+
+The service worker preloads versioned public assets with credentials omitted. PHP pages, requests with uploads, and tool responses stay outside its cache. The offline tool inventory is generated from the browser catalog. CI exercises representative operations for all 216 browser tools with Playwright offline mode enabled and tests worker updates in a persistent Chromium profile. Physical-device installation, Safari behavior, and public HTTPS remain separate checks.

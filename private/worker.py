@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Process a single allowlisted job. No shell invocation or network access in tool logic."""
-import sys,json,pathlib,os,subprocess,zipfile,base64,math,shutil,re
+import sys,json,pathlib,os,subprocess,zipfile,base64,math,re,signal
 ROOT=pathlib.Path(__file__).resolve().parent
 
 def need(x,msg):
@@ -9,6 +9,24 @@ def integer(x,lo,hi):
     y=float(x); need(math.isfinite(y) and y.is_integer() and lo<=y<=hi,f'Enter integer {lo}–{hi}');return int(y)
 def num(x,lo,hi):
     y=float(x);need(math.isfinite(y) and lo<=y<=hi,f'Enter number {lo}–{hi}');return y
+
+def validate_office(path):
+    with path.open('rb') as stream:
+        magic = stream.read(8)
+    if path.suffix in {'.doc', '.xls', '.ppt'}:
+        need(magic == bytes.fromhex('d0cf11e0a1b11ae1'), 'Incorrect document format')
+        return
+    need(zipfile.is_zipfile(path), 'Incorrect document format')
+    with zipfile.ZipFile(path) as archive:
+        members = archive.infolist()
+        need(len(members) <= 4096, 'Document contains too many entries')
+        need(sum(member.file_size for member in members) <= 128 * 1024**2,
+             'Expanded document exceeds 128 MiB')
+        for member in members:
+            entry = pathlib.PurePosixPath(member.filename)
+            need(not entry.is_absolute() and '..' not in entry.parts and '\\' not in member.filename,
+                 'Invalid document entry')
+
 
 def process(job):
     import tempfile
@@ -22,9 +40,26 @@ def process(job):
             for x in items:z.write(x,x.name)
         return q
     def cmd(args,timeout=120):
-        try:r=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout,check=False,env={**os.environ,'HOME':str(p),'TMPDIR':str(p)})
-        except FileNotFoundError:raise ValueError(f'Missing engine: {args[0]}')
-        need(r.returncode==0,'Processing failed: '+r.stderr.decode(errors='replace')[-600:]);return r.stdout
+        env = {'PATH': os.environ.get('PATH', os.defpath),
+               'HOME': str(p), 'TMPDIR': str(p), 'LANG': 'C.UTF-8'}
+        try:
+            with subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  env=env, start_new_session=True) as child:
+                try:
+                    stdout, _ = child.communicate(timeout=timeout)
+                finally:
+                    if child.returncode is None:
+                        try:
+                            os.killpg(child.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                        child.wait()
+                need(child.returncode == 0, f'{args[0]} could not process this file')
+                return stdout
+        except FileNotFoundError:
+            raise ValueError(f'Missing engine: {args[0]}') from None
+        except subprocess.TimeoutExpired:
+            raise ValueError('Processing exceeded time limit') from None
     if t['category']=='Image':
         from PIL import Image,ImageOps,ImageFilter,ImageEnhance,ImageDraw,ImageFont,ExifTags
         Image.MAX_IMAGE_PIXELS=30_000_000
@@ -67,9 +102,13 @@ def process(job):
         q=target(ext);im.save(q);return q
     if t['category']=='PDF':
         if op in ('word-pdf','excel-pdf','ppt-pdf'):
-            need(len(fs)==1,'Select one office document'); allowed={'word-pdf':{'.doc','.docx','.odt'},'excel-pdf':{'.xls','.xlsx','.ods'},'ppt-pdf':{'.ppt','.pptx','.odp'}};need(fs[0].suffix.lower() in allowed[op],'Incorrect document format');out=p/'office';out.mkdir();cmd(['libreoffice','-env:UserInstallation='+ (p/'lo-profile').as_uri(),'--headless','--convert-to','pdf','--outdir',str(out),str(fs[0])]);q=out/(fs[0].stem+'.pdf');need(q.exists(),'No PDF output');q.rename(target('pdf'));return target('pdf')
-        import fitz
+            need(len(fs)==1,'Select one office document'); allowed={'word-pdf':{'.doc','.docx','.odt'},'excel-pdf':{'.xls','.xlsx','.ods'},'ppt-pdf':{'.ppt','.pptx','.odp'}};need(fs[0].suffix.lower() in allowed[op],'Incorrect document format');validate_office(fs[0]);out=p/'office';out.mkdir();cmd(['libreoffice','-env:UserInstallation='+ (p/'lo-profile').as_uri(),'--headless','--convert-to','pdf','--outdir',str(out),str(fs[0])]);q=out/(fs[0].stem+'.pdf');need(q.exists(),'No PDF output');q.rename(target('pdf'));return target('pdf')
+        import pymupdf as fitz
         def save(doc,**kw):q=target('pdf');doc.save(q,**kw);return q
+        def render_page(page, scale):
+            bounds = (page.rect * scale).irect
+            need(0 < bounds.width * bounds.height <= 30_000_000, 'PDF page is too large to render')
+            return page.get_pixmap(matrix=fitz.Matrix(scale, scale))
         def openpdf(x):
             z=fitz.open(x);need(z.is_pdf,'Select a PDF');need(not z.needs_pass,'PDF requires password');need(0<len(z)<=300,'PDF must contain 1–300 pages');return z
         if op=='text-pdf':
@@ -109,7 +148,7 @@ def process(job):
             if op=='pdf-text':return text('\n\n'.join(pg.get_text() for pg in z))
             need(total<=30,'OCR supports up to 30 pages');res=[]
             for i,pg in enumerate(z):
-                q=p/f'ocr-{i}.png';pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(q);res.append(cmd(['tesseract',str(q),'stdout','-l','eng'],30).decode(errors='replace'))
+                q=p/f'ocr-{i}.png';render_page(pg, 1.5).save(q);res.append(cmd(['tesseract',str(q),'stdout','-l','eng'],30).decode(errors='replace'))
             return text('\n\n'.join(res))
         if op=='pdf-info':return text(json.dumps({'pages':total,'metadata':z.metadata,'page_sizes':[list(pg.rect) for pg in z]},indent=2))
         if op=='pdf-metadata':return text(json.dumps(z.metadata,indent=2))
@@ -140,7 +179,7 @@ def process(job):
             from PIL import Image
             ext={'pdf-jpg':'jpg','pdf-png':'png','pdf-webp':'webp','pdf-thumb':'png'}[op];items=[]
             for i,pg in enumerate(z):
-                q=target(ext) if op=='pdf-thumb' else p/f'page-{i+1:03}.{ext}';pix=pg.get_pixmap(matrix=fitz.Matrix(.5,.5) if op=='pdf-thumb' else fitz.Matrix(1.5,1.5));Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(q);items.append(q)
+                q=target(ext) if op=='pdf-thumb' else p/f'page-{i+1:03}.{ext}';pix=render_page(pg, .5 if op=='pdf-thumb' else 1.5);Image.frombytes('RGB',(pix.width,pix.height),pix.samples).save(q);items.append(q)
                 if op=='pdf-thumb':return q
             return archive(items)
         if op=='pdf-images':
@@ -180,9 +219,9 @@ def process(job):
         else:raise ValueError('Unsupported PDF operation')
         return save(z)
     if t['category']=='Video':
-        f=fs[0];info=json.loads(cmd(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(f)],20));streams=info.get('streams',[]);need(any(x.get('codec_type')=='video' for x in streams),'Select video');audio=any(x.get('codec_type')=='audio' for x in streams);duration=float(info['format'].get('duration',0));need(0<duration<=600,'Video must be up to 10 minutes');
+        f=fs[0];info=json.loads(cmd(['ffprobe','-v','error','-protocol_whitelist','file','-show_format','-show_streams','-of','json',str(f)],20));streams=info.get('streams',[]);need(any(x.get('codec_type')=='video' for x in streams),'Select video');audio=any(x.get('codec_type')=='audio' for x in streams);duration=float(info['format'].get('duration',0));need(0<duration<=600,'Video must be up to 10 minutes');
         if op=='video-info':return text(json.dumps(info,indent=2))
-        args=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-threads','2','-i',str(f)];opts=[];ext='mp4';vf=None;af=None
+        args=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-threads','2','-protocol_whitelist','file','-i',str(f)];opts=[];ext='mp4';vf=None;af=None
         if op=='video-webm':ext='webm';opts=['-c:v','libvpx-vp9','-b:v','0','-crf','32','-c:a','libopus']
         elif op in ('video-mp3','video-wav'):ext=op[6:];opts=['-vn','-c:a','libmp3lame' if ext=='mp3' else 'pcm_s16le'];need(audio,'Video has no audio')
         elif op=='video-gif':ext='gif';opts=['-t','10','-an'];vf='fps=10,scale=480:-1:flags=lanczos'
@@ -204,5 +243,17 @@ def process(job):
 def save_jpg(im,q,quality):im.save(q,quality=quality,optimize=True);return q
 if __name__=='__main__':
     try:
+        import resource
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(124))
+        signal.signal(signal.SIGALRM, lambda *_: sys.exit(124))
+        signal.alarm(155)
+        resource.setrlimit(resource.RLIMIT_FSIZE, (110 * 1024**2, 110 * 1024**2))
+        resource.setrlimit(resource.RLIMIT_AS, (2 * 1024**3, 2 * 1024**3))
         job=json.loads(pathlib.Path(sys.argv[1]).read_text());q=process(job);need(q.exists() and q.stat().st_size<=100*1024*1024,'Output exceeds limit');print(json.dumps({'ok':True,'file':q.name}))
-    except Exception as e:print(json.dumps({'ok':False,'error':str(e)[:800]}));sys.exit(1)
+    except ValueError as e:
+        print(json.dumps({'ok': False, 'error': str(e)[:300]}))
+        sys.exit(1)
+    except Exception as e:
+        print(json.dumps({'ok': False, 'error': 'Could not process this input. Check the file format and tool requirements.'}))
+        print(type(e).__name__, file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,1587 @@
+[
+  {
+    "id": "word-counter",
+    "status": "pass",
+    "sample": "4"
+  },
+  {
+    "id": "character-counter",
+    "status": "pass",
+    "sample": "23"
+  },
+  {
+    "id": "line-counter",
+    "status": "pass",
+    "sample": "2"
+  },
+  {
+    "id": "sentence-counter",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "uppercase",
+    "status": "pass",
+    "sample": "HELLO WORLD\nHELLO WORLD"
+  },
+  {
+    "id": "lowercase",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "title-case",
+    "status": "pass",
+    "sample": "Hello World\nHello World"
+  },
+  {
+    "id": "sentence-case",
+    "status": "pass",
+    "sample": "Hello world\nhello world"
+  },
+  {
+    "id": "camel-case",
+    "status": "pass",
+    "sample": "helloWorldHelloWorld"
+  },
+  {
+    "id": "snake-case",
+    "status": "pass",
+    "sample": "hello_world_hello_world"
+  },
+  {
+    "id": "kebab-case",
+    "status": "pass",
+    "sample": "hello-world-hello-world"
+  },
+  {
+    "id": "duplicate-lines",
+    "status": "pass",
+    "sample": "hello world"
+  },
+  {
+    "id": "remove-spaces",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "reverse-text",
+    "status": "pass",
+    "sample": "dlrow olleh\ndlrow olleh"
+  },
+  {
+    "id": "reverse-words",
+    "status": "pass",
+    "sample": "world hello world hello"
+  },
+  {
+    "id": "sort-lines",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "sort-desc",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "shuffle-lines",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "remove-empty",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "trim-lines",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "slug",
+    "status": "pass",
+    "sample": "hello-world-hello-world"
+  },
+  {
+    "id": "reading-time",
+    "status": "pass",
+    "sample": "0.0181818181818 minutes at 220 words/min"
+  },
+  {
+    "id": "speaking-time",
+    "status": "pass",
+    "sample": "0.0307692307692 minutes at 130 words/min"
+  },
+  {
+    "id": "word-frequency",
+    "status": "pass",
+    "sample": "hello\t2\nworld\t2"
+  },
+  {
+    "id": "paragraph-counter",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "ascii-strip",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "strip-accents",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "find-replace",
+    "status": "pass",
+    "sample": "hi world\nhi world"
+  },
+  {
+    "id": "text-diff",
+    "status": "pass",
+    "sample": "- hello world\n- hello world\n+ different"
+  },
+  {
+    "id": "lorem",
+    "status": "pass",
+    "sample": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, q"
+  },
+  {
+    "id": "meta-analyzer",
+    "status": "pass",
+    "sample": "[\n  {\n    \"name\": \"description\",\n    \"content\": \"Demo\"\n  },\n  {\n    \"name\": \"viewport\",\n    \"content\": \"width=device-width\"\n  },\n  {\n    \"name\": \"og:t"
+  },
+  {
+    "id": "heading-checker",
+    "status": "pass",
+    "sample": "H1: Hi"
+  },
+  {
+    "id": "link-extractor",
+    "status": "pass",
+    "sample": "/page\nhttps://other.example/"
+  },
+  {
+    "id": "image-alt",
+    "status": "pass",
+    "sample": "[\n  {\n    \"src\": \"data:image/png;base64,\",\n    \"alt\": \"Example\",\n    \"missing\": false\n  }\n]"
+  },
+  {
+    "id": "canonical-check",
+    "status": "pass",
+    "sample": "https://example.com/"
+  },
+  {
+    "id": "og-check",
+    "status": "pass",
+    "sample": "[\n  [\n    \"og:title\",\n    \"Example\"\n  ]\n]"
+  },
+  {
+    "id": "twitter-check",
+    "status": "pass",
+    "sample": "[\n  [\n    \"twitter:title\",\n    \"Example\"\n  ]\n]"
+  },
+  {
+    "id": "schema-check",
+    "status": "pass",
+    "sample": "[\n  {\n    \"@type\": \"Article\"\n  }\n]"
+  },
+  {
+    "id": "noindex-check",
+    "status": "pass",
+    "sample": "noindex"
+  },
+  {
+    "id": "hreflang-check",
+    "status": "pass",
+    "sample": "[\n  {\n    \"lang\": \"en\",\n    \"url\": \"https://example.com/\"\n  }\n]"
+  },
+  {
+    "id": "html-lang",
+    "status": "pass",
+    "sample": "en"
+  },
+  {
+    "id": "viewport-check",
+    "status": "pass",
+    "sample": "width=device-width"
+  },
+  {
+    "id": "external-links",
+    "status": "pass",
+    "sample": "https://other.example/"
+  },
+  {
+    "id": "internal-links",
+    "status": "pass",
+    "sample": "/page"
+  },
+  {
+    "id": "nofollow-check",
+    "status": "pass",
+    "sample": "https://other.example/"
+  },
+  {
+    "id": "title-check",
+    "status": "pass",
+    "sample": "Example\n7 characters"
+  },
+  {
+    "id": "description-check",
+    "status": "pass",
+    "sample": "Demo\n4 characters"
+  },
+  {
+    "id": "meta-generator",
+    "status": "pass",
+    "sample": "<title>Page</title>\n<meta name=\"description\" content=\"Description\">"
+  },
+  {
+    "id": "og-generator",
+    "status": "pass",
+    "sample": "<meta property=\"og:title\" content=\"Page\">\n<meta property=\"og:description\" content=\"Description\">\n<meta property=\"og:url\" content=\"https://example.com\""
+  },
+  {
+    "id": "robots-generator",
+    "status": "pass",
+    "sample": "User-agent: *\nDisallow: /private\nSitemap: https://example.com/sitemap.xml"
+  },
+  {
+    "id": "sitemap-generator",
+    "status": "pass",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.com/</loc></url>\n  <ur"
+  },
+  {
+    "id": "serp-preview",
+    "status": "pass",
+    "sample": "example\nhttps://example.com/\nhello world\nhello world\n\nTitle: 7 characters; description: 23 characters (preview only)"
+  },
+  {
+    "id": "keyword-density",
+    "status": "pass",
+    "sample": "2 occurrences\n50 occurrences per 100 words (substring matching)"
+  },
+  {
+    "id": "schema-generator",
+    "status": "pass",
+    "sample": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"example\",\n  \"description\": \"hello world\\nhello world\",\n  \"author\": {\n    \"@"
+  },
+  {
+    "id": "canonical-generator",
+    "status": "pass",
+    "sample": "<link rel=\"canonical\" href=\"https://example.com/\">"
+  },
+  {
+    "id": "redirect-generator",
+    "status": "pass",
+    "sample": "Redirect 301 /old https://example.com/new"
+  },
+  {
+    "id": "utm-builder",
+    "status": "pass",
+    "sample": "https://example.com/?utm_source=test&utm_medium=email&utm_campaign=launch"
+  },
+  {
+    "id": "keyword-combinations",
+    "status": "pass",
+    "sample": "hello world one\nhello world two\nhello world one\nhello world two"
+  },
+  {
+    "id": "json-format",
+    "status": "pass",
+    "sample": "{\n  \"z\": 1,\n  \"a\": 2\n}"
+  },
+  {
+    "id": "json-minify",
+    "status": "pass",
+    "sample": "{\"z\":1,\"a\":2}"
+  },
+  {
+    "id": "json-validate",
+    "status": "pass",
+    "sample": "Valid JSON"
+  },
+  {
+    "id": "json-sort",
+    "status": "pass",
+    "sample": "{\n  \"a\": 2,\n  \"z\": 1\n}"
+  },
+  {
+    "id": "json-keys",
+    "status": "pass",
+    "sample": "[\n  \"z\",\n  \"a\"\n]"
+  },
+  {
+    "id": "json-to-csv",
+    "status": "pass",
+    "sample": "name,id\nAlice,1\nBob,2"
+  },
+  {
+    "id": "csv-to-json",
+    "status": "pass",
+    "sample": "[\n  {\n    \"name\": \"Alice\",\n    \"age\": \"25\"\n  }\n]"
+  },
+  {
+    "id": "csv-to-tsv",
+    "status": "pass",
+    "sample": "a\tb\nc\td"
+  },
+  {
+    "id": "tsv-to-csv",
+    "status": "pass",
+    "sample": "a,b\nc,d"
+  },
+  {
+    "id": "base64-encode",
+    "status": "pass",
+    "sample": "aGVsbG8gd29ybGQKaGVsbG8gd29ybGQ="
+  },
+  {
+    "id": "base64-decode",
+    "status": "pass",
+    "sample": "hello"
+  },
+  {
+    "id": "base64url-encode",
+    "status": "pass",
+    "sample": "aGVsbG8gd29ybGQKaGVsbG8gd29ybGQ"
+  },
+  {
+    "id": "base64url-decode",
+    "status": "pass",
+    "sample": "hello"
+  },
+  {
+    "id": "url-encode",
+    "status": "pass",
+    "sample": "hello%20world%0Ahello%20world"
+  },
+  {
+    "id": "url-decode",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "html-encode",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "html-decode",
+    "status": "pass",
+    "sample": "& <"
+  },
+  {
+    "id": "xml-validate",
+    "status": "pass",
+    "sample": "Valid XML"
+  },
+  {
+    "id": "xml-format",
+    "status": "pass",
+    "sample": "<a>\n  <b>hello</b>\n  <c/>\n</a>"
+  },
+  {
+    "id": "jwt-decode",
+    "status": "pass",
+    "sample": "{\n  \"warning\": \"Signature not verified\",\n  \"header\": {\n    \"alg\": \"none\"\n  },\n  \"payload\": {\n    \"sub\": \"1\"\n  }\n}"
+  },
+  {
+    "id": "sha1",
+    "status": "pass",
+    "sample": "df77452d2307ed23c0e15611ce9d04913fd318f3"
+  },
+  {
+    "id": "sha256",
+    "status": "pass",
+    "sample": "83ceba7ffb6d79c73d6971a124d5c2d8e485eddaf3bc09f3007638d51476a4e5"
+  },
+  {
+    "id": "sha384",
+    "status": "pass",
+    "sample": "1c9eeb8e27324aea6fd95e535953e5cc24c6569be4303dbb1036e0d2216c2546d90d1d87702c1a9a60a145d64732ab67"
+  },
+  {
+    "id": "sha512",
+    "status": "pass",
+    "sample": "bf1f985f0375467db7a18a5fb4c008746286894663e9e9c595a754dbcdc40feeac1e1431e91350a9915d155f0f4dc83dca1d00ef70032c3762b8fe64c2f04e4b"
+  },
+  {
+    "id": "hex-encode",
+    "status": "pass",
+    "sample": "68656c6c6f20776f726c640a68656c6c6f20776f726c64"
+  },
+  {
+    "id": "hex-decode",
+    "status": "pass",
+    "sample": "hi"
+  },
+  {
+    "id": "binary-encode",
+    "status": "pass",
+    "sample": "01101000 01100101 01101100 01101100 01101111 00100000 01110111 01101111 01110010 01101100 01100100 00001010 01101000 01100101 01101100 01101100 011011"
+  },
+  {
+    "id": "binary-decode",
+    "status": "pass",
+    "sample": "hi"
+  },
+  {
+    "id": "unicode-encode",
+    "status": "pass",
+    "sample": "U+68 U+65 U+6C U+6C U+6F U+20 U+77 U+6F U+72 U+6C U+64 U+A U+68 U+65 U+6C U+6C U+6F U+20 U+77 U+6F U+72 U+6C U+64"
+  },
+  {
+    "id": "unicode-decode",
+    "status": "pass",
+    "sample": "Ab"
+  },
+  {
+    "id": "url-parse",
+    "status": "pass",
+    "sample": "{\n  \"protocol\": \"https:\",\n  \"host\": \"example.com\",\n  \"path\": \"/path\",\n  \"query\": [\n    [\n      \"a\",\n      \"1\"\n    ]\n  ],\n  \"hash\": \"\"\n}"
+  },
+  {
+    "id": "query-parse",
+    "status": "pass",
+    "sample": "[\n  [\n    \"a\",\n    \"1\"\n  ],\n  [\n    \"b\",\n    \"2\"\n  ]\n]"
+  },
+  {
+    "id": "css-minify",
+    "status": "pass",
+    "sample": "body { color: red; }"
+  },
+  {
+    "id": "html-text",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "markdown-escape",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "regex-escape",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "json-stringify",
+    "status": "pass",
+    "sample": "\"hello world\\nhello world\""
+  },
+  {
+    "id": "json-unescape",
+    "status": "pass",
+    "sample": "hello"
+  },
+  {
+    "id": "sort-json-array",
+    "status": "pass",
+    "sample": "[\n  \"a\",\n  \"z\"\n]"
+  },
+  {
+    "id": "array-dedupe",
+    "status": "pass",
+    "sample": "[\n  1,\n  2\n]"
+  },
+  {
+    "id": "html-tags",
+    "status": "pass",
+    "sample": "{\n  \"HTML\": 1,\n  \"HEAD\": 1,\n  \"BODY\": 1\n}"
+  },
+  {
+    "id": "mime-lookup",
+    "status": "pass",
+    "sample": "application/pdf"
+  },
+  {
+    "id": "rot13",
+    "status": "pass",
+    "sample": "uryyb jbeyq\nuryyb jbeyq"
+  },
+  {
+    "id": "base32-encode",
+    "status": "pass",
+    "sample": "NBSWY3DPEB3W64TMMQFGQZLMNRXSA53POJWGI==="
+  },
+  {
+    "id": "base32-decode",
+    "status": "pass",
+    "sample": "hello"
+  },
+  {
+    "id": "newline-lf",
+    "status": "pass",
+    "sample": "hello world\nhello world"
+  },
+  {
+    "id": "newline-crlf",
+    "status": "pass",
+    "sample": "hello world\r\nhello world"
+  },
+  {
+    "id": "regex-test",
+    "status": "pass",
+    "sample": "[\n  {\n    \"match\": \"hello\",\n    \"index\": 0,\n    \"groups\": []\n  },\n  {\n    \"match\": \"hello\",\n    \"index\": 12,\n    \"groups\": []\n  }\n]"
+  },
+  {
+    "id": "uuid",
+    "status": "pass",
+    "sample": "9bf8b1ae-ba05-4c4e-b2d2-3a124d7680ce"
+  },
+  {
+    "id": "timestamp",
+    "status": "pass",
+    "sample": "2023-11-14T22:13:20.000Z"
+  },
+  {
+    "id": "number-base",
+    "status": "pass",
+    "sample": "7b"
+  },
+  {
+    "id": "hex-rgb",
+    "status": "pass",
+    "sample": "rgb(51, 102, 153)"
+  },
+  {
+    "id": "rgb-hex",
+    "status": "pass",
+    "sample": "#336699"
+  },
+  {
+    "id": "hmac",
+    "status": "pass",
+    "sample": "60ef4f4c6c4cf490f30eabc737a9b21a5492103070695a877b8608b8fdba765a"
+  },
+  {
+    "id": "percentage",
+    "status": "pass",
+    "sample": "0.01"
+  },
+  {
+    "id": "percent-change",
+    "status": "pass",
+    "sample": "0%"
+  },
+  {
+    "id": "discount",
+    "status": "pass",
+    "sample": "0.99"
+  },
+  {
+    "id": "tax-add",
+    "status": "pass",
+    "sample": "1.01"
+  },
+  {
+    "id": "tax-remove",
+    "status": "pass",
+    "sample": "0.990099009901"
+  },
+  {
+    "id": "bmi",
+    "status": "pass",
+    "sample": "10000"
+  },
+  {
+    "id": "simple-interest",
+    "status": "pass",
+    "sample": "1.01"
+  },
+  {
+    "id": "compound-interest",
+    "status": "pass",
+    "sample": "1.01"
+  },
+  {
+    "id": "loan",
+    "status": "pass",
+    "sample": "1.00083333333"
+  },
+  {
+    "id": "profit-margin",
+    "status": "pass",
+    "sample": "0%"
+  },
+  {
+    "id": "markup",
+    "status": "pass",
+    "sample": "1.01"
+  },
+  {
+    "id": "roi",
+    "status": "pass",
+    "sample": "0%"
+  },
+  {
+    "id": "tip",
+    "status": "pass",
+    "sample": "Tip: 0.01\nTotal: 1.01"
+  },
+  {
+    "id": "split-bill",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "fuel-cost",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "pace",
+    "status": "pass",
+    "sample": "1 min/km"
+  },
+  {
+    "id": "speed",
+    "status": "pass",
+    "sample": "1 km/h"
+  },
+  {
+    "id": "rectangle",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "triangle",
+    "status": "pass",
+    "sample": "0.5"
+  },
+  {
+    "id": "circle",
+    "status": "pass",
+    "sample": "3.14159265359"
+  },
+  {
+    "id": "cylinder",
+    "status": "pass",
+    "sample": "3.14159265359"
+  },
+  {
+    "id": "sphere",
+    "status": "pass",
+    "sample": "4.18879020479"
+  },
+  {
+    "id": "pythagoras",
+    "status": "pass",
+    "sample": "1.41421356237"
+  },
+  {
+    "id": "ratio",
+    "status": "pass",
+    "sample": "1:1"
+  },
+  {
+    "id": "gcd",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "lcm",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "power",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "sqrt",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "celsius",
+    "status": "pass",
+    "sample": "33.8"
+  },
+  {
+    "id": "fahrenheit",
+    "status": "pass",
+    "sample": "-17.2222222222"
+  },
+  {
+    "id": "bmr",
+    "status": "pass",
+    "sample": "16.25"
+  },
+  {
+    "id": "bmr-f",
+    "status": "pass",
+    "sample": "-149.75"
+  },
+  {
+    "id": "gpa",
+    "status": "pass",
+    "sample": "3.7"
+  },
+  {
+    "id": "grade",
+    "status": "pass",
+    "sample": "89%"
+  },
+  {
+    "id": "apa",
+    "status": "pass",
+    "sample": "example (example). example. example."
+  },
+  {
+    "id": "mla",
+    "status": "pass",
+    "sample": "example. example. example, example."
+  },
+  {
+    "id": "chicago",
+    "status": "pass",
+    "sample": "example. example. example, example."
+  },
+  {
+    "id": "quadratic",
+    "status": "pass",
+    "sample": "x₁ = 2\nx₂ = 1"
+  },
+  {
+    "id": "linear",
+    "status": "pass",
+    "sample": "3"
+  },
+  {
+    "id": "study-plan",
+    "status": "pass",
+    "sample": "hello world: 30 minutes\nhello world: 30 minutes"
+  },
+  {
+    "id": "flashcards",
+    "status": "pass",
+    "sample": "1. Q: Question\nA: Answer"
+  },
+  {
+    "id": "multiplication",
+    "status": "pass",
+    "sample": "7 × 1 = 7\n7 × 2 = 14\n7 × 3 = 21\n7 × 4 = 28\n7 × 5 = 35\n7 × 6 = 42\n7 × 7 = 49\n7 × 8 = 56\n7 × 9 = 63\n7 × 10 = 70\n7 × 11 = 77\n7 × 12 = 84"
+  },
+  {
+    "id": "fraction",
+    "status": "pass",
+    "sample": "2/3"
+  },
+  {
+    "id": "break-even",
+    "status": "pass",
+    "sample": "20"
+  },
+  {
+    "id": "runway",
+    "status": "pass",
+    "sample": "1 months"
+  },
+  {
+    "id": "net-profit",
+    "status": "pass",
+    "sample": "0"
+  },
+  {
+    "id": "gross-margin",
+    "status": "pass",
+    "sample": "0%"
+  },
+  {
+    "id": "cac",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "ltv",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "roas",
+    "status": "pass",
+    "sample": "1x"
+  },
+  {
+    "id": "conversion-rate",
+    "status": "pass",
+    "sample": "100%"
+  },
+  {
+    "id": "inventory-turnover",
+    "status": "pass",
+    "sample": "1x"
+  },
+  {
+    "id": "hourly-rate",
+    "status": "pass",
+    "sample": "1"
+  },
+  {
+    "id": "invoice",
+    "status": "pass",
+    "sample": "INVOICE #example\nFrom: example\nTo: example\nDate: 2026-12-17\n\nWidget × 2 @ 3 = 6 USD\n\nTotal: 6 USD"
+  },
+  {
+    "id": "quotation",
+    "status": "pass",
+    "sample": "QUOTATION #example\nFrom: example\nTo: example\nDate: 2026-12-17\n\nWidget × 2 @ 3 = 6 USD\n\nTotal: 6 USD"
+  },
+  {
+    "id": "receipt",
+    "status": "pass",
+    "sample": "RECEIPT #example\nFrom: example\nTo: example\nDate: 2026-12-17\n\nWidget × 2 @ 3 = 6 USD\n\nTotal: 6 USD"
+  },
+  {
+    "id": "about-us",
+    "status": "pass",
+    "sample": "example\n\nWe provide example. Our mission is example."
+  },
+  {
+    "id": "email-signature",
+    "status": "pass",
+    "sample": "example\nexample\nexample\nexample"
+  },
+  {
+    "id": "youtube-thumbnail",
+    "status": "pass",
+    "sample": "https://i.ytimg.com/vi/dQw4w9WgXcQ/default.jpg\nhttps://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg\nhttps://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg\nhttps"
+  },
+  {
+    "id": "youtube-embed",
+    "status": "pass",
+    "sample": "<iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"YouTube video\" allowfullscreen></iframe>"
+  },
+  {
+    "id": "youtube-id",
+    "status": "pass",
+    "sample": "dQw4w9WgXcQ"
+  },
+  {
+    "id": "youtube-short",
+    "status": "pass",
+    "sample": "https://youtu.be/dQw4w9WgXcQ"
+  },
+  {
+    "id": "hashtags",
+    "status": "pass",
+    "sample": "#helloworld"
+  },
+  {
+    "id": "social-count",
+    "status": "pass",
+    "sample": "23 Unicode code points (platform rules may differ)"
+  },
+  {
+    "id": "youtube-title",
+    "status": "pass",
+    "sample": "How to example\nexample: A beginner's guide\n5 things to know about example\nexample: Common mistakes and fixes"
+  },
+  {
+    "id": "youtube-description",
+    "status": "pass",
+    "sample": "example\n\nexample\n\nexample"
+  },
+  {
+    "id": "whatsapp",
+    "status": "pass",
+    "sample": "https://wa.me/923001234567?text=hello"
+  },
+  {
+    "id": "tweet-link",
+    "status": "pass",
+    "sample": "https://twitter.com/intent/tweet?text=hello+world%0Ahello+world&url=https%3A%2F%2Fexample.com"
+  },
+  {
+    "id": "email-share",
+    "status": "pass",
+    "sample": "mailto:?subject=example&body=hello%20world%0Ahello%20world"
+  },
+  {
+    "id": "rpm",
+    "status": "pass",
+    "sample": "2"
+  },
+  {
+    "id": "random-number",
+    "status": "pass",
+    "sample": "9"
+  },
+  {
+    "id": "random-password",
+    "status": "pass",
+    "sample": "Mli&JiGr\nUx9Z6oCu\nK^BP3mQ2\nkXn4rgy8\njMm$ezpK\n9b-ILP=o\nq-EpFBG$\nM_RVe2yQ\nJhK-z3M*\nJYV2Sved\nu4Kv1Fem\nQvkNFJey"
+  },
+  {
+    "id": "random-hex",
+    "status": "pass",
+    "sample": "a73f3dca0d5c7cdd"
+  },
+  {
+    "id": "random-pin",
+    "status": "pass",
+    "sample": "92240884"
+  },
+  {
+    "id": "random-color",
+    "status": "pass",
+    "sample": "#073299\n#f8b79f\n#c2681f\n#3e4731\n#8616b6\n#27c5bb\n#3c4f72\n#67086a"
+  },
+  {
+    "id": "date-diff",
+    "status": "pass",
+    "sample": "3 days"
+  },
+  {
+    "id": "date-add",
+    "status": "pass",
+    "sample": "2025-01-08"
+  },
+  {
+    "id": "age",
+    "status": "pass",
+    "sample": "25"
+  },
+  {
+    "id": "leap",
+    "status": "pass",
+    "sample": "Leap year"
+  },
+  {
+    "id": "weekday",
+    "status": "pass",
+    "sample": "Wednesday"
+  },
+  {
+    "id": "timezone",
+    "status": "pass",
+    "sample": "Wednesday, January 1, 2025 at 5:00:00 PM GMT+5"
+  },
+  {
+    "id": "browser-info",
+    "status": "pass",
+    "sample": "{\n  \"userAgent\": \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\",\n  \"language\": \"en-US"
+  },
+  {
+    "id": "screen-info",
+    "status": "pass",
+    "sample": "{\n  \"width\": 1280,\n  \"height\": 720,\n  \"pixelRatio\": 1\n}"
+  },
+  {
+    "id": "pick-line",
+    "status": "pass",
+    "sample": "hello world"
+  },
+  {
+    "id": "dice",
+    "status": "pass",
+    "sample": "4, 6"
+  },
+  {
+    "id": "coin",
+    "status": "pass",
+    "sample": "Tails"
+  },
+  {
+    "id": "list-number",
+    "status": "pass",
+    "sample": "1. hello world\n2. hello world"
+  },
+  {
+    "id": "list-bullet",
+    "status": "pass",
+    "sample": "• hello world\n• hello world"
+  },
+  {
+    "id": "morse-encode",
+    "status": "pass",
+    "sample": ".... . .-.. .-.. --- / .-- --- .-. .-.. -.. ? .... . .-.. .-.. --- / .-- --- .-. .-.. -.."
+  },
+  {
+    "id": "morse-decode",
+    "status": "pass",
+    "sample": "HI"
+  },
+  {
+    "id": "file-hash",
+    "status": "pass",
+    "sample": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+  },
+  {
+    "id": "file-size",
+    "status": "pass",
+    "sample": "[\n  {\n    \"name\": \"sample.txt\",\n    \"bytes\": 5,\n    \"type\": \"text/plain\"\n  }\n]"
+  },
+  {
+    "id": "data-url",
+    "status": "pass",
+    "sample": "data:text/plain;base64,aGVsbG8="
+  },
+  {
+    "id": "data-url-decode",
+    "status": "pass",
+    "sample": "{'name': 'decoded.bin', 'bytes': 2}"
+  },
+  {
+    "id": "km-mi",
+    "status": "pass",
+    "sample": "0.621371192237"
+  },
+  {
+    "id": "mi-km",
+    "status": "pass",
+    "sample": "1.609344"
+  },
+  {
+    "id": "kg-lb",
+    "status": "pass",
+    "sample": "2.20462262185"
+  },
+  {
+    "id": "lb-kg",
+    "status": "pass",
+    "sample": "0.45359237"
+  },
+  {
+    "id": "cm-inch",
+    "status": "pass",
+    "sample": "0.393700787402"
+  },
+  {
+    "id": "inch-cm",
+    "status": "pass",
+    "sample": "2.54"
+  },
+  {
+    "id": "litre-gallon",
+    "status": "pass",
+    "sample": "0.264172052358"
+  },
+  {
+    "id": "gallon-litre",
+    "status": "pass",
+    "sample": "3.785411784"
+  },
+  {
+    "id": "mb-gb",
+    "status": "pass",
+    "sample": "0.001"
+  },
+  {
+    "id": "mib-gib",
+    "status": "pass",
+    "sample": "0.0009765625"
+  },
+  {
+    "id": "image-to-png",
+    "status": "pass",
+    "sample": ".png 1633 bytes"
+  },
+  {
+    "id": "image-to-jpg",
+    "status": "pass",
+    "sample": ".jpg 2215 bytes"
+  },
+  {
+    "id": "image-to-webp",
+    "status": "pass",
+    "sample": ".webp 572 bytes"
+  },
+  {
+    "id": "image-to-gif",
+    "status": "pass",
+    "sample": ".gif 749 bytes"
+  },
+  {
+    "id": "image-to-bmp",
+    "status": "pass",
+    "sample": ".bmp 230454 bytes"
+  },
+  {
+    "id": "image-to-tiff",
+    "status": "pass",
+    "sample": ".tiff 307354 bytes"
+  },
+  {
+    "id": "image-to-ico",
+    "status": "pass",
+    "sample": ".ico 1907 bytes"
+  },
+  {
+    "id": "image-to-ppm",
+    "status": "pass",
+    "sample": ".ppm 230415 bytes"
+  },
+  {
+    "id": "image-to-pdf",
+    "status": "pass",
+    "sample": ".pdf 3103 bytes"
+  },
+  {
+    "id": "image-to-avif",
+    "status": "pass",
+    "sample": ".avif 728 bytes"
+  },
+  {
+    "id": "grayscale",
+    "status": "pass",
+    "sample": ".png 921 bytes"
+  },
+  {
+    "id": "invert",
+    "status": "pass",
+    "sample": ".png 885 bytes"
+  },
+  {
+    "id": "sepia",
+    "status": "pass",
+    "sample": ".png 1496 bytes"
+  },
+  {
+    "id": "autocontrast",
+    "status": "pass",
+    "sample": ".png 1453 bytes"
+  },
+  {
+    "id": "equalize",
+    "status": "pass",
+    "sample": ".png 1458 bytes"
+  },
+  {
+    "id": "mirror",
+    "status": "pass",
+    "sample": ".png 1640 bytes"
+  },
+  {
+    "id": "flip",
+    "status": "pass",
+    "sample": ".png 1658 bytes"
+  },
+  {
+    "id": "rotate90",
+    "status": "pass",
+    "sample": ".png 1817 bytes"
+  },
+  {
+    "id": "rotate180",
+    "status": "pass",
+    "sample": ".png 1643 bytes"
+  },
+  {
+    "id": "rotate270",
+    "status": "pass",
+    "sample": ".png 1846 bytes"
+  },
+  {
+    "id": "edge",
+    "status": "pass",
+    "sample": ".png 1283 bytes"
+  },
+  {
+    "id": "emboss",
+    "status": "pass",
+    "sample": ".png 1577 bytes"
+  },
+  {
+    "id": "sharpen",
+    "status": "pass",
+    "sample": ".png 1180 bytes"
+  },
+  {
+    "id": "smooth",
+    "status": "pass",
+    "sample": ".png 1906 bytes"
+  },
+  {
+    "id": "contour",
+    "status": "pass",
+    "sample": ".png 931 bytes"
+  },
+  {
+    "id": "detail",
+    "status": "pass",
+    "sample": ".png 1273 bytes"
+  },
+  {
+    "id": "strip-metadata",
+    "status": "pass",
+    "sample": ".png 1633 bytes"
+  },
+  {
+    "id": "thumbnail",
+    "status": "pass",
+    "sample": ".png 1630 bytes"
+  },
+  {
+    "id": "favicon",
+    "status": "pass",
+    "sample": ".ico 525 bytes"
+  },
+  {
+    "id": "image-info",
+    "status": "pass",
+    "sample": ".txt 86 bytes"
+  },
+  {
+    "id": "exif",
+    "status": "pass",
+    "sample": ".txt 2 bytes"
+  },
+  {
+    "id": "palette",
+    "status": "pass",
+    "sample": ".txt 162 bytes"
+  },
+  {
+    "id": "image-ocr",
+    "status": "pass",
+    "sample": ".txt 11 bytes"
+  },
+  {
+    "id": "image-base64",
+    "status": "pass",
+    "sample": ".txt 1944 bytes"
+  },
+  {
+    "id": "image-resize",
+    "status": "pass",
+    "sample": ".png 9872 bytes"
+  },
+  {
+    "id": "image-crop",
+    "status": "pass",
+    "sample": ".png 954 bytes"
+  },
+  {
+    "id": "image-compress",
+    "status": "pass",
+    "sample": ".jpg 1202 bytes"
+  },
+  {
+    "id": "brightness",
+    "status": "pass",
+    "sample": ".png 1549 bytes"
+  },
+  {
+    "id": "contrast",
+    "status": "pass",
+    "sample": ".png 1558 bytes"
+  },
+  {
+    "id": "saturation",
+    "status": "pass",
+    "sample": ".png 1633 bytes"
+  },
+  {
+    "id": "blur",
+    "status": "pass",
+    "sample": ".png 1800 bytes"
+  },
+  {
+    "id": "rotate-custom",
+    "status": "pass",
+    "sample": ".png 4960 bytes"
+  },
+  {
+    "id": "image-watermark",
+    "status": "pass",
+    "sample": ".png 3050 bytes"
+  },
+  {
+    "id": "pdf-merge",
+    "status": "pass",
+    "sample": ".pdf 471161 bytes"
+  },
+  {
+    "id": "pdf-split",
+    "status": "pass",
+    "sample": ".zip 5041 bytes"
+  },
+  {
+    "id": "pdf-extract",
+    "status": "pass",
+    "sample": ".pdf 235723 bytes"
+  },
+  {
+    "id": "pdf-delete",
+    "status": "pass",
+    "sample": ".pdf 235716 bytes"
+  },
+  {
+    "id": "pdf-reorder",
+    "status": "pass",
+    "sample": ".pdf 235723 bytes"
+  },
+  {
+    "id": "pdf-reverse",
+    "status": "pass",
+    "sample": ".pdf 235723 bytes"
+  },
+  {
+    "id": "pdf-rotate90",
+    "status": "pass",
+    "sample": ".pdf 235757 bytes"
+  },
+  {
+    "id": "pdf-rotate180",
+    "status": "pass",
+    "sample": ".pdf 235759 bytes"
+  },
+  {
+    "id": "pdf-rotate270",
+    "status": "pass",
+    "sample": ".pdf 235759 bytes"
+  },
+  {
+    "id": "pdf-watermark",
+    "status": "pass",
+    "sample": ".pdf 236211 bytes"
+  },
+  {
+    "id": "pdf-number",
+    "status": "pass",
+    "sample": ".pdf 236073 bytes"
+  },
+  {
+    "id": "pdf-header",
+    "status": "pass",
+    "sample": ".pdf 236103 bytes"
+  },
+  {
+    "id": "pdf-footer",
+    "status": "pass",
+    "sample": ".pdf 236097 bytes"
+  },
+  {
+    "id": "pdf-text",
+    "status": "pass",
+    "sample": ".txt 43 bytes"
+  },
+  {
+    "id": "pdf-info",
+    "status": "pass",
+    "sample": ".txt 402 bytes"
+  },
+  {
+    "id": "pdf-metadata",
+    "status": "pass",
+    "sample": ".txt 204 bytes"
+  },
+  {
+    "id": "pdf-edit-meta",
+    "status": "pass",
+    "sample": ".pdf 235946 bytes"
+  },
+  {
+    "id": "pdf-clear-meta",
+    "status": "pass",
+    "sample": ".pdf 235755 bytes"
+  },
+  {
+    "id": "pdf-compress",
+    "status": "pass",
+    "sample": ".pdf 4654 bytes"
+  },
+  {
+    "id": "pdf-protect",
+    "status": "pass",
+    "sample": ".pdf 236684 bytes"
+  },
+  {
+    "id": "pdf-unlock",
+    "status": "pass",
+    "sample": ".pdf 235755 bytes"
+  },
+  {
+    "id": "pdf-jpg",
+    "status": "pass",
+    "sample": ".zip 5808 bytes"
+  },
+  {
+    "id": "pdf-png",
+    "status": "pass",
+    "sample": ".zip 8209 bytes"
+  },
+  {
+    "id": "pdf-webp",
+    "status": "pass",
+    "sample": ".zip 3448 bytes"
+  },
+  {
+    "id": "pdf-thumb",
+    "status": "pass",
+    "sample": ".png 2806 bytes"
+  },
+  {
+    "id": "pdf-images",
+    "status": "pass",
+    "sample": ".zip 889 bytes"
+  },
+  {
+    "id": "pdf-links",
+    "status": "pass",
+    "sample": ".txt 2 bytes"
+  },
+  {
+    "id": "pdf-toc",
+    "status": "pass",
+    "sample": ".txt 2 bytes"
+  },
+  {
+    "id": "pdf-word",
+    "status": "pass",
+    "sample": ".docx 36630 bytes"
+  },
+  {
+    "id": "pdf-excel",
+    "status": "pass",
+    "sample": ".xlsx 4858 bytes"
+  },
+  {
+    "id": "pdf-ocr",
+    "status": "pass",
+    "sample": ".txt 48 bytes"
+  },
+  {
+    "id": "pdf-a4",
+    "status": "pass",
+    "sample": ".pdf 235482 bytes"
+  },
+  {
+    "id": "pdf-letter",
+    "status": "pass",
+    "sample": ".pdf 235484 bytes"
+  },
+  {
+    "id": "pdf-even",
+    "status": "pass",
+    "sample": ".pdf 235717 bytes"
+  },
+  {
+    "id": "pdf-odd",
+    "status": "pass",
+    "sample": ".pdf 235716 bytes"
+  },
+  {
+    "id": "pdf-blank",
+    "status": "pass",
+    "sample": ".pdf 235917 bytes"
+  },
+  {
+    "id": "pdf-duplicate",
+    "status": "pass",
+    "sample": ".pdf 235729 bytes"
+  },
+  {
+    "id": "pdf-crop",
+    "status": "pass",
+    "sample": ".pdf 235801 bytes"
+  },
+  {
+    "id": "images-pdf",
+    "status": "pass",
+    "sample": ".pdf 6278 bytes"
+  },
+  {
+    "id": "text-pdf",
+    "status": "pass",
+    "sample": ".pdf 22501 bytes"
+  },
+  {
+    "id": "word-pdf",
+    "status": "blocked",
+    "error": "Missing engine: libreoffice"
+  },
+  {
+    "id": "excel-pdf",
+    "status": "blocked",
+    "error": "Missing engine: libreoffice"
+  },
+  {
+    "id": "ppt-pdf",
+    "status": "blocked",
+    "error": "Missing engine: libreoffice"
+  },
+  {
+    "id": "video-mp4",
+    "status": "pass",
+    "sample": ".mp4 21406 bytes"
+  },
+  {
+    "id": "video-webm",
+    "status": "pass",
+    "sample": ".webm 20412 bytes"
+  },
+  {
+    "id": "video-mp3",
+    "status": "pass",
+    "sample": ".mp3 16838 bytes"
+  },
+  {
+    "id": "video-wav",
+    "status": "pass",
+    "sample": ".wav 178254 bytes"
+  },
+  {
+    "id": "video-gif",
+    "status": "pass",
+    "sample": ".gif 3104 bytes"
+  },
+  {
+    "id": "video-compress",
+    "status": "pass",
+    "sample": ".mp4 21382 bytes"
+  },
+  {
+    "id": "video-trim",
+    "status": "pass",
+    "sample": ".mp4 11905 bytes"
+  },
+  {
+    "id": "video-resize",
+    "status": "pass",
+    "sample": ".mp4 21371 bytes"
+  },
+  {
+    "id": "video-crop",
+    "status": "pass",
+    "sample": ".mp4 21371 bytes"
+  },
+  {
+    "id": "video-rotate",
+    "status": "pass",
+    "sample": ".mp4 21405 bytes"
+  },
+  {
+    "id": "video-mute",
+    "status": "pass",
+    "sample": ".mp4 2273 bytes"
+  },
+  {
+    "id": "video-thumbnail",
+    "status": "pass",
+    "sample": ".jpg 674 bytes"
+  },
+  {
+    "id": "video-info",
+    "status": "pass",
+    "sample": ".txt 3563 bytes"
+  },
+  {
+    "id": "video-flip",
+    "status": "pass",
+    "sample": ".mp4 21406 bytes"
+  },
+  {
+    "id": "video-speed",
+    "status": "pass",
+    "sample": ".mp4 12495 bytes"
+  }
+]

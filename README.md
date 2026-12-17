@@ -84,3 +84,7 @@ Selected logo is integrated in the common navigation, homepage, offline director
 ## Installable web app (V3.2)
 
 See [PWA.md](PWA.md) for Android, iOS, desktop installation and update behavior. No separate app store distribution is necessary. Serve the website over HTTPS for production installation.
+
+## V4.0 release candidate
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for VPS, cPanel, and container setup and [TEST_REPORT.md](TEST_REPORT.md) for the release verification status. Run `python tests/smoke.py` with the documented dependencies to produce `TOOL_TEST_RESULTS.json`. The command exits unsuccessfully if any operation fails or is blocked. The GitHub verification workflow runs the tool, PWA, HTTP, accessibility and container checks.

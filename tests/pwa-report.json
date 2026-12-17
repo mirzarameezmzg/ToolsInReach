@@ -1,6 +1,16 @@
 {
-  "status": "partial-pass",
-  "passed": ["PHP and JS syntax", "Manifest and icon dimensions", "317 tools retained", "Desktop and 390px mobile DOM layout", "Install instructions, simulated prompt and installed-state hiding", "Theme control", "Mock service worker: precache, offline fallback, network-first navigation, private request exclusion, cache cleanup and update activation"],
-  "blocked": ["Chromium localhost navigation: ERR_BLOCKED_BY_ADMINISTRATOR", "Native OS installation, real service-worker integration and production HTTPS not verified"],
-  "reproduction": ["python tests/pwa-dom.py", "node tests/pwa-worker.js", "python tests/pwa.py (requires localhost browser navigation)"]
+  "status": "pass",
+  "checks": [
+    "Manifest, all app icons and service worker; 317 homepage entries",
+    "Chromium installability: zero reported errors",
+    "Install prompt handler and installed-state hiding (synthetic event)",
+    "216 offline entries; disconnected word count and percentage; offline fallback notice",
+    "Update available, confirmed activation and old cache cleanup",
+    "iPhone instructions and 390px layout; dark mode preserved (Chromium emulation)"
+  ],
+  "limitations": [
+    "Native OS install not performed",
+    "iOS instructions tested in Chromium emulation, not Safari",
+    "Production HTTPS not tested"
+  ]
 }

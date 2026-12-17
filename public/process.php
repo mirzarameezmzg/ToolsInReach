@@ -1,15 +1,187 @@
 <?php
-require __DIR__.'/../private/common.php';headers();startSession();
-function fail(string $msg,int $code=400):never{http_response_code($code);header('Content-Type: application/json; charset=utf-8');echo json_encode(['error'=>$msg]);exit;}
-if($_SERVER['REQUEST_METHOD']!=='POST')fail('Use POST',405);
-if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf']))fail('Invalid request token',403);
-$cfg=settings();if(!$cfg['server_enabled'])fail('Server processing is disabled',503);if(!function_exists('proc_open'))fail('Host does not allow process execution',503);
-$id=$_POST['id']??'';$tool=null;foreach(catalog() as $t)if($t['id']===$id&&$t['engine']==='server'&&!in_array($id,$cfg['disabled'],true))$tool=$t;if(!$tool)fail('Unknown or disabled tool',404);
-$now=time();$history=array_values(array_filter($_SESSION['jobs']??[],fn($x)=>$x>$now-60));if(count($history)>=6)fail('Too many jobs; retry later',429);$history[]=$now;$_SESSION['jobs']=$history;session_write_close();
-// One-host worker concurrency cap, in addition to per-session throttling.
-$slot=null;for($i=0;$i<2;$i++){$candidate=fopen(PRIVATE_DIR.'/data/worker-'.$i.'.lock','c');if($candidate&&flock($candidate,LOCK_EX|LOCK_NB)){$slot=$candidate;break;}if($candidate)fclose($candidate);}if(!$slot)fail('Server busy; retry shortly',429);register_shutdown_function(function()use($slot){flock($slot,LOCK_UN);fclose($slot);});
-$dir=sys_get_temp_dir().'/toolshub-'.bin2hex(random_bytes(16));if(!mkdir($dir,0700))fail('Unable to create job directory',500);
-function cleanDir(string $dir):void{if(!is_dir($dir))return;foreach(new FilesystemIterator($dir,FilesystemIterator::SKIP_DOTS) as $f){if($f->isDir()&&!$f->isLink())cleanDir($f->getPathname());else @unlink($f->getPathname());}@rmdir($dir);}
-register_shutdown_function(fn()=>cleanDir($dir));
-$values=[];$names=[];$sum=0;foreach($tool['fields'] as $field){$key=$field['name'];if($field['type']!=='file'){$value=$_POST[$key]??'';if(!is_string($value)||strlen($value)>200000)fail('Invalid input');$values[$key]=$value;continue;}$up=$_FILES[$key]??null;if(!$up||!is_array($up['name']))fail('Select a file');$n=count($up['name']);if($n<1||$n>20||(!$field['multiple']&&$n!==1))fail('Invalid number of files');for($i=0;$i<$n;$i++){if($up['error'][$i]!==UPLOAD_ERR_OK)fail('Upload failed or exceeded host limits');$size=$up['size'][$i];$sum+=$size;if($size>25*1024*1024||$sum>50*1024*1024)fail('File size limit exceeded',413);$ext=strtolower(pathinfo($up['name'][$i],PATHINFO_EXTENSION));$ext=preg_match('/^[a-z0-9]{1,8}$/',$ext)?$ext:'bin';$name='input-'.$i.'.'.$ext;if(!move_uploaded_file($up['tmp_name'][$i],$dir.'/'.$name))fail('Upload failed');$names[]=$name;}}
-$job=$dir.'/job.json';file_put_contents($job,json_encode(['id'=>$id,'dir'=>$dir,'files'=>$names,'values'=>$values],JSON_THROW_ON_ERROR));$python=getenv('TOOLSHUB_PYTHON')?:'python3';$out=$dir.'/stdout';$err=$dir.'/stderr';$p=proc_open([$python,PRIVATE_DIR.'/worker.py',$job],[0=>['pipe','r'],1=>['file',$out,'w'],2=>['file',$err,'w']],$pipes,$dir);if(!is_resource($p))fail('Processing engine unavailable',503);fclose($pipes[0]);$start=microtime(true);do{$st=proc_get_status($p);if(!$st['running'])break;if(microtime(true)-$start>170){proc_terminate($p,9);proc_close($p);fail('Job exceeded time limit',504);}usleep(100000);}while(true);proc_close($p);$reply=json_decode(file_get_contents($out)?:'',true);if(!($reply['ok']??false))fail(is_array($reply)?(string)($reply['error']??'Processing failed'):'Processing engine failed; check installed dependencies',422);$name=$reply['file']??'';if(!is_string($name)||!preg_match('/^result\.[a-z0-9]{1,8}$/',$name)||(!is_file($dir.'/'.$name)||is_link($dir.'/'.$name)))fail('Invalid output',500);$path=$dir.'/'.$name;$ext=pathinfo($name,PATHINFO_EXTENSION);$types=['txt'=>'text/plain; charset=utf-8','pdf'=>'application/pdf','png'=>'image/png','jpg'=>'image/jpeg','webp'=>'image/webp','gif'=>'image/gif','zip'=>'application/zip','mp4'=>'video/mp4','webm'=>'video/webm','mp3'=>'audio/mpeg','wav'=>'audio/wav','docx'=>'application/vnd.openxmlformats-officedocument.wordprocessingml.document','xlsx'=>'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'];header('Content-Type: '.($types[$ext]??'application/octet-stream'));header('Cache-Control: no-store');header('Content-Disposition: attachment; filename="'.$name.'"');header('X-Result-Name: '.$name);header('Content-Length: '.filesize($path));readfile($path);
+declare(strict_types=1);
+
+require __DIR__.'/../private/common.php';
+headers();
+header('Cache-Control: no-store');
+
+function fail(string $message, int $status = 400): never {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['error' => $message]);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Allow: POST');
+    fail('Use POST', 405);
+}
+if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 55 * 1024 * 1024) {
+    fail('Request size limit exceeded', 413);
+}
+startSession();
+header("Cache-Control: no-store");
+if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
+    fail('Invalid request token', 403);
+}
+
+$config = settings();
+if (!$config['server_enabled']) fail('Server processing is disabled', 503);
+if (!function_exists('proc_open')) fail('Host does not allow process execution', 503);
+
+$id = $_POST['id'] ?? '';
+$tool = null;
+foreach (catalog() as $candidate) {
+    if ($candidate['id'] === $id && $candidate['engine'] === 'server') {
+        $tool = $candidate;
+        break;
+    }
+}
+if (!$tool || in_array($id, $config['disabled'], true)) fail('Unknown or disabled tool', 404);
+
+$now = time();
+$history = array_values(array_filter($_SESSION['jobs'] ?? [], fn ($time) => $time > $now - 60));
+if (count($history) >= 6) {
+    header('Retry-After: 60');
+    fail('Too many jobs; retry later', 429);
+}
+$history[] = $now;
+$_SESSION['jobs'] = $history;
+session_write_close();
+
+$slot = null;
+for ($i = 0; $i < 2; $i++) {
+    $lock = @fopen(PRIVATE_DIR.'/data/worker-'.$i.'.lock', 'c');
+    if ($lock && flock($lock, LOCK_EX | LOCK_NB)) {
+        $slot = $lock;
+        break;
+    }
+    if ($lock) fclose($lock);
+}
+if (!$slot) {
+    header('Retry-After: 5');
+    fail('Server busy; retry shortly', 429);
+}
+register_shutdown_function(static function () use ($slot): void {
+    flock($slot, LOCK_UN);
+    fclose($slot);
+});
+
+function cleanDir(string $directory): void {
+    foreach (new FilesystemIterator($directory, FilesystemIterator::SKIP_DOTS) as $entry) {
+        if ($entry->isDir() && !$entry->isLink()) cleanDir($entry->getPathname());
+        else @unlink($entry->getPathname());
+    }
+    @rmdir($directory);
+}
+
+$directory = sys_get_temp_dir().'/toolshub-'.bin2hex(random_bytes(16));
+if (!@mkdir($directory, 0700)) fail('Unable to create job directory', 500);
+register_shutdown_function(static fn () => cleanDir($directory));
+
+$values = [];
+$names = [];
+$total = 0;
+foreach ($tool['fields'] as $field) {
+    $key = $field['name'];
+    if ($field['type'] !== 'file') {
+        $value = $_POST[$key] ?? '';
+        if (!is_string($value) || strlen($value) > 200000) fail('Invalid input');
+        $values[$key] = $value;
+        continue;
+    }
+
+    $upload = $_FILES[$key] ?? null;
+    if (!is_array($upload) || !is_array($upload['name'] ?? null)) fail('Select a file');
+    $count = count($upload['name']);
+    if ($count < 1 || count($names) + $count > 20 || (!$field['multiple'] && $count !== 1)) {
+        fail('Invalid number of files');
+    }
+    for ($i = 0; $i < $count; $i++) {
+        $name = $upload['name'][$i] ?? null;
+        $size = $upload['size'][$i] ?? null;
+        $path = $upload['tmp_name'][$i] ?? null;
+        $error = $upload['error'][$i] ?? null;
+        if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE) {
+            fail('File size limit exceeded', 413);
+        }
+        if ($error !== UPLOAD_ERR_OK || !is_string($name) || !is_string($path) || !is_int($size)) {
+            fail('Upload did not complete');
+        }
+        $total += $size;
+        if ($size <= 0) fail('Empty upload');
+        if ($size > 25 * 1024 * 1024 || $total > 50 * 1024 * 1024) fail('File size limit exceeded', 413);
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        $ext = preg_match('/^[a-z0-9]{1,8}$/D', $ext) ? $ext : 'bin';
+        $name = 'input-'.count($names).'.'.$ext;
+        if (!move_uploaded_file($path, $directory.'/'.$name)) fail('Upload failed');
+        $names[] = $name;
+    }
+}
+
+$job = $directory.'/job.json';
+$payload = json_encode(['id' => $id, 'dir' => $directory, 'files' => $names, 'values' => $values]);
+if ($payload === false) fail('Input must be valid UTF-8');
+if (@file_put_contents($job, $payload) !== strlen($payload)) fail('Could not create job', 500);
+
+$python = getenv('TOOLSHUB_PYTHON') ?: 'python3';
+$stdout = $directory.'/stdout';
+$process = @proc_open(
+    [$python, PRIVATE_DIR.'/worker.py', $job],
+    [0 => ['pipe', 'r'], 1 => ['file', $stdout, 'w'], 2 => ['file', $directory.'/stderr', 'w']],
+    $pipes,
+    $directory,
+    [
+        'PATH' => getenv('PATH') ?: '/usr/bin:/bin',
+        'HOME' => $directory,
+        'TMPDIR' => $directory,
+        'LANG' => 'C.UTF-8',
+        'PYTHONNOUSERSITE' => '1',
+    ]
+);
+if (!is_resource($process)) fail('Processing engine unavailable', 503);
+fclose($pipes[0]);
+$started = microtime(true);
+do {
+    $status = proc_get_status($process);
+    if (!$status['running']) break;
+    if (microtime(true) - $started > 170) {
+        proc_terminate($process, 9);
+        proc_close($process);
+        fail('Job exceeded time limit', 504);
+    }
+    usleep(100000);
+} while (true);
+proc_close($process);
+
+if ($status['exitcode'] === 124) fail('Job exceeded time limit', 504);
+$reply = json_decode(@file_get_contents($stdout, false, null, 0, 8192) ?: '', true);
+if (!($reply['ok'] ?? false)) {
+    $error = $reply['error'] ?? 'Processing engine failed; check installed dependencies';
+    fail($error, str_starts_with($error, 'Missing engine:') ? 503 : 422);
+}
+$name = $reply['file'] ?? '';
+if (!is_string($name) || !preg_match('/^result\.[a-z0-9]{1,8}$/D', $name)) fail('Invalid output', 500);
+$path = $directory.'/'.$name;
+if (is_link($path) || !is_file($path) || filesize($path) > 100 * 1024 * 1024) fail('Invalid output', 500);
+
+$types = [
+    'txt' => 'text/plain; charset=utf-8',
+    'pdf' => 'application/pdf',
+    'png' => 'image/png',
+    'jpg' => 'image/jpeg',
+    'webp' => 'image/webp',
+    'gif' => 'image/gif',
+    'zip' => 'application/zip',
+    'mp4' => 'video/mp4',
+    'webm' => 'video/webm',
+    'mp3' => 'audio/mpeg',
+    'wav' => 'audio/wav',
+    'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+];
+header('Content-Type: '.($types[pathinfo($name, PATHINFO_EXTENSION)] ?? 'application/octet-stream'));
+header('Content-Disposition: attachment; filename="'.$name.'"');
+header('X-Result-Name: '.$name);
+header('Content-Length: '.filesize($path));
+readfile($path);

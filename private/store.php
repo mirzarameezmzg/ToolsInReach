@@ -12,6 +12,12 @@ function transaction(callable $fn,bool $write=true):mixed{
  $lock=fopen($dir.'/state.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Storage unavailable');
  try{$p=$dir.'/state.json';$s=is_file($p)?array_replace(initialState(),json_decode(file_get_contents($p),true,512,JSON_THROW_ON_ERROR)):initialState();$out=$fn($s);if($write)safeWrite($p,$s);return $out;}finally{flock($lock,LOCK_UN);fclose($lock);}
 }
+function adminAuthenticated(): bool {
+    $hash = getenv('TOOLSHUB_ADMIN_HASH');
+    $fingerprint = $_SESSION['admin'] ?? null;
+    return is_string($hash) && $hash !== '' && is_string($fingerprint)
+        && hash_equals(hash('sha256', $hash), $fingerprint);
+}
 function value(string $key,int $max=1000):string{$v=$_POST[$key]??'';if(!is_string($v)||strlen($v)>$max)throw new InvalidArgumentException('Invalid '.$key);return trim($v);}
 function currentUser():?array{$id=$_SESSION['uid']??'';if(!$id)return null;return transaction(fn($s)=>!empty($s['users'][$id]['blocked'])?null:($s['users'][$id]??null),false);}
 function requireUser():array{$u=currentUser();if(!$u)throw new RuntimeException('Sign in first.');return $u;}

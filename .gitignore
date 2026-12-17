@@ -11,3 +11,5 @@ node_modules/
 mobile/toolsinreach-app/
 *.log
 .DS_Store
+
+.venv/

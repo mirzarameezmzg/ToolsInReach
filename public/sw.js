@@ -1,11 +1,11 @@
 'use strict';
 // Bump version whenever a precached asset changes. Scope isolates installations.
 const PREFIX = 'toolsinreach-pwa-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'v3.2.0';
+const CACHE = PREFIX + 'v3.2.3';
 const assets = ['offline.html','manifest.webmanifest','assets/offline-catalog.js','assets/offline.js','assets/style.css','assets/engine.js','assets/app.js','assets/pwa.js','assets/brand-logo.webp','assets/brand-logo-dark.webp','assets/icon-32.png','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png'];
 const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href));
 const offline = new URL('offline.html',self.registration.scope).href;
-self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'}))))));
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload',credentials:'omit',redirect:'error'}))))));
 self.addEventListener('activate', event => event.waitUntil((async()=>{
   for (const key of await caches.keys()) if ((key.startsWith(PREFIX) && key !== CACHE) || key === 'tools-hub-static-v3-darkfix') await caches.delete(key);
   await self.clients.claim();
