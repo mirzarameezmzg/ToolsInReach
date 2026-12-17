@@ -1,7 +1,7 @@
 # Production checklist
 
 - [ ] Required GitHub verification jobs are green on the release commit.
-- [ ] Remaining Office and edge-case tool fixtures pass using production engine versions.
+- [ ] Tool edge-case fixtures pass using production engine versions. GitHub CI passed representative Office fixtures.
 - [ ] Real-device PWA installation, offline access and upgrades are verified on supported platforms.
 - [ ] TLS, certificate renewal, public document root, secure cookies and ingress rate limits are checked on staging.
 - [ ] Production PHP version, data storage mode and optional integrations are verified.

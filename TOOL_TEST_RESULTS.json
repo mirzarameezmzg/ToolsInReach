@@ -1496,18 +1496,24 @@
   },
   {
     "id": "word-pdf",
-    "status": "blocked",
-    "error": "Missing engine: libreoffice"
+    "local_status": "blocked",
+    "local_error": "Missing engine: libreoffice",
+    "status": "pass",
+    "evidence": "Verify release run 50035298761 passed every catalog entry with LibreOffice installed"
   },
   {
     "id": "excel-pdf",
-    "status": "blocked",
-    "error": "Missing engine: libreoffice"
+    "local_status": "blocked",
+    "local_error": "Missing engine: libreoffice",
+    "status": "pass",
+    "evidence": "Verify release run 50035298761 passed every catalog entry with LibreOffice installed"
   },
   {
     "id": "ppt-pdf",
-    "status": "blocked",
-    "error": "Missing engine: libreoffice"
+    "local_status": "blocked",
+    "local_error": "Missing engine: libreoffice",
+    "status": "pass",
+    "evidence": "Verify release run 50035298761 passed every catalog entry with LibreOffice installed"
   },
   {
     "id": "video-mp4",

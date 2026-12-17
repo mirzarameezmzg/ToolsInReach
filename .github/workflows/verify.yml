@@ -59,15 +59,25 @@ jobs:
             TOOL_TEST_RESULTS.json
             tests/*-report.json
   container:
+    strategy:
+      fail-fast: false
+      matrix:
+        with-server-tools: [0, 1]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: docker compose config --quiet
-      - run: docker build -t toolsinreach-check .
+      - run: docker build --build-arg WITH_SERVER_TOOLS=${{ matrix.with-server-tools }} -t toolsinreach-check .
       - name: Verify container boundary
         run: |
           docker run -d --name toolsinreach-check -p 127.0.0.1:8080:80 toolsinreach-check
           trap 'docker rm -f toolsinreach-check' EXIT
           curl -fsS --retry 15 --retry-connrefused http://127.0.0.1:8080/health.php
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/private/catalog.json)" = 404
+          if [ "${{ matrix.with-server-tools }}" = 1 ]; then
+            docker exec toolsinreach-check libreoffice --version
+            docker exec toolsinreach-check ffprobe -version
+            docker exec toolsinreach-check tesseract --version
+            docker exec toolsinreach-check /opt/toolsinreach/bin/python -c 'import PIL, pymupdf, docx, openpyxl, reportlab'
+          fi
