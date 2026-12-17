@@ -6,10 +6,28 @@ function transaction(callable $fn,bool $write=true):mixed{
  if($dsn){
   if(!str_starts_with($dsn,'mysql:'))throw new RuntimeException('MySQL DSN required');
   $db=new PDO($dsn,getenv('TOOLSHUB_DB_USER')?:'',getenv('TOOLSHUB_DB_PASSWORD')?:'',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false]);
-  $db->beginTransaction();try{$r=$db->query('SELECT payload FROM app_state WHERE id=1 FOR UPDATE')->fetchColumn();if($r===false)throw new RuntimeException('Import schema.sql first');$s=array_replace(initialState(),json_decode($r,true,512,JSON_THROW_ON_ERROR));$out=$fn($s);if($write){$q=$db->prepare('UPDATE app_state SET payload=? WHERE id=1');$q->execute([json_encode($s,JSON_THROW_ON_ERROR)]);}$db->commit();return $out;}catch(Throwable $e){$db->rollBack();throw $e;}
+  if (!$write) {
+   $payload = $db->query('SELECT payload FROM app_state WHERE id=1')->fetchColumn();
+   if ($payload === false) throw new RuntimeException('Import schema.sql first');
+   return $fn(array_replace(initialState(), json_decode($payload, true, 512, JSON_THROW_ON_ERROR)));
+  }
+  $db->beginTransaction();
+  try {
+   $payload = $db->query('SELECT payload FROM app_state WHERE id=1 FOR UPDATE')->fetchColumn();
+   if ($payload === false) throw new RuntimeException('Import schema.sql first');
+   $state = array_replace(initialState(), json_decode($payload, true, 512, JSON_THROW_ON_ERROR));
+   $result = $fn($state);
+   $update = $db->prepare('UPDATE app_state SET payload=? WHERE id=1');
+   $update->execute([json_encode($state, JSON_THROW_ON_ERROR)]);
+   $db->commit();
+   return $result;
+  } catch (Throwable $error) {
+   if ($db->inTransaction()) $db->rollBack();
+   throw $error;
+  }
  }
  $dir=PRIVATE_DIR.'/data';if(!is_dir($dir)&&!mkdir($dir,0700,true))throw new RuntimeException('Storage unavailable');
- $lock=fopen($dir.'/state.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Storage unavailable');
+ $lock=fopen($dir.'/state.lock','c');if(!$lock||!flock($lock,$write ? LOCK_EX : LOCK_SH))throw new RuntimeException('Storage unavailable');
  try{$p=$dir.'/state.json';$s=is_file($p)?array_replace(initialState(),json_decode(file_get_contents($p),true,512,JSON_THROW_ON_ERROR)):initialState();$out=$fn($s);if($write)safeWrite($p,$s);return $out;}finally{flock($lock,LOCK_UN);fclose($lock);}
 }
 function adminAuthenticated(): bool {

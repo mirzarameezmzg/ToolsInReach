@@ -22,6 +22,7 @@ COPY private/ ./private/
 RUN chmod -R a+rX public private \
  && chown www-data:www-data private/data \
  && chmod 0700 private/data
+RUN install -d -o www-data -g www-data -m 0700 /run/toolshub
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s CMD php -r 'exit(@file_get_contents("http://127.0.0.1/health.php") === "{\"status\":\"ok\"}" ? 0 : 1);'
 CMD ["apache2ctl", "-D", "FOREGROUND"]

@@ -4,7 +4,7 @@ from PIL import Image
 ROOT=pathlib.Path(__file__).resolve().parents[1];p=ROOT/'private/data/settings.json';old=p.read_bytes() if p.exists() else None
 assert not old, 'Run on clean development copy, never a live site'
 hash_=subprocess.check_output(['php','-r','echo password_hash("test-only-password", PASSWORD_DEFAULT);'],text=True)
-server=subprocess.Popen(['php','-d','upload_max_filesize=25M','-d','post_max_size=55M','-S','127.0.0.1:8096','-t',str(ROOT/'public')],env={**os.environ,'TOOLSHUB_ADMIN_HASH':hash_},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+server=subprocess.Popen(['php','-d','upload_max_filesize=25M','-d','post_max_size=55M','-S','127.0.0.1:8096','-t',str(ROOT/'public')],env={**os.environ,'TOOLSHUB_ADMIN_HASH':hash_,'TOOLSHUB_ALLOW_LOCAL_WORKER':'1'},stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 base='http://127.0.0.1:8096/';s=requests.Session();s.trust_env=False
 try:
  for i in range(40):

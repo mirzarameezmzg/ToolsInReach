@@ -23,3 +23,7 @@ The V3.2 local run passed DOM and mocked worker tests (`python tests/pwa-dom.py`
 ## Release candidate verification
 
 The service worker preloads versioned public assets with credentials omitted. PHP pages, requests with uploads, and tool responses stay outside its cache. The offline tool inventory is generated from the browser catalog. CI exercises representative operations for all 216 browser tools with Playwright offline mode enabled and tests worker updates in a persistent Chromium profile. Physical-device installation, Safari behavior, and public HTTPS remain separate checks.
+
+For physical installations, record platform and device results using [DEVICE_VERIFICATION.md](DEVICE_VERIFICATION.md).
+
+The pre-production Linux run verified the disconnected catalog, word counter and Regex Tester in Firefox and WebKit. The dedicated Chromium check additionally covers install eligibility and cache update activation. [Cross-engine verification](https://github.com/mirzarameezmzg/ToolsInReach/actions/runs/50040365516)
