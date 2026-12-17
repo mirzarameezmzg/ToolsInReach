@@ -1,12 +1,13 @@
 """Exercise offline navigation on each installed Playwright browser engine."""
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
 import time
 import urllib.request
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'http://127.0.0.1:8093/'
@@ -35,13 +36,13 @@ try:
                 page.goto(BASE+'?tool=word-counter')
                 page.fill('#f-text', 'two words')
                 page.click('button[type=submit]')
-                page.wait_for_function('document.querySelector("#result").value === "2"')
+                expect(page.locator('#result')).to_have_value('2')
                 page.goto(BASE+'?tool=regex-test')
                 page.fill('#f-text', 'a a')
                 page.fill('#f-a', 'a')
                 page.fill('#f-b', 'g')
                 page.click('button[type=submit]')
-                page.wait_for_function('document.querySelector("#result").value.includes("index")')
+                expect(page.locator('#result')).to_have_value(re.compile(r'"index"'))
                 results.append({'engine': name, 'offline_directory': 216, 'offline_tools': ['word-counter', 'regex-test']})
                 context.close()
     print(json.dumps(results, indent=2))
