@@ -27,7 +27,10 @@ if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST
 
 $config = settings();
 if (!$config['server_enabled']) fail('Server processing is disabled', 503);
-if (!function_exists('proc_open')) fail('Host does not allow process execution', 503);
+$socket = getenv('TOOLSHUB_WORKER_SOCKET');
+if (!$socket && (getenv('TOOLSHUB_ALLOW_LOCAL_WORKER') !== '1' || !function_exists('proc_open'))) {
+    fail('An isolated worker is required for server processing', 503);
+}
 
 $id = $_POST['id'] ?? '';
 $tool = null;
@@ -48,6 +51,18 @@ if (count($history) >= 6) {
 $history[] = $now;
 $_SESSION['jobs'] = $history;
 session_write_close();
+
+require PRIVATE_DIR.'/store.php';
+try {
+    $allowed = transaction(fn (&$state) => throttle($state, 'processing:'.ipKey(), 18, 60));
+} catch (Throwable $error) {
+    fail('Processing limits are unavailable', 503);
+}
+if (!$allowed) {
+    header('Retry-After: 60');
+    fail('Too many jobs; retry later', 429);
+}
+
 
 $slot = null;
 for ($i = 0; $i < 2; $i++) {
@@ -86,7 +101,7 @@ foreach ($tool['fields'] as $field) {
     $key = $field['name'];
     if ($field['type'] !== 'file') {
         $value = $_POST[$key] ?? '';
-        if (!is_string($value) || strlen($value) > 200000) fail('Invalid input');
+        if (!is_string($value) || strlen($value) > 200000 || preg_match('//u', $value) !== 1) fail('Invalid input');
         $values[$key] = $value;
         continue;
     }
@@ -119,43 +134,54 @@ foreach ($tool['fields'] as $field) {
     }
 }
 
-$job = $directory.'/job.json';
-$payload = json_encode(['id' => $id, 'dir' => $directory, 'files' => $names, 'values' => $values]);
-if ($payload === false) fail('Input must be valid UTF-8');
-if (@file_put_contents($job, $payload) !== strlen($payload)) fail('Could not create job', 500);
-
-$python = getenv('TOOLSHUB_PYTHON') ?: 'python3';
-$stdout = $directory.'/stdout';
-$process = @proc_open(
-    [$python, PRIVATE_DIR.'/worker.py', $job],
-    [0 => ['pipe', 'r'], 1 => ['file', $stdout, 'w'], 2 => ['file', $directory.'/stderr', 'w']],
-    $pipes,
-    $directory,
-    [
-        'PATH' => getenv('PATH') ?: '/usr/bin:/bin',
-        'HOME' => $directory,
-        'TMPDIR' => $directory,
-        'LANG' => 'C.UTF-8',
-        'PYTHONNOUSERSITE' => '1',
-    ]
-);
-if (!is_resource($process)) fail('Processing engine unavailable', 503);
-fclose($pipes[0]);
-$started = microtime(true);
-do {
-    $status = proc_get_status($process);
-    if (!$status['running']) break;
-    if (microtime(true) - $started > 170) {
-        proc_terminate($process, 9);
-        proc_close($process);
-        fail('Job exceeded time limit', 504);
+if ($socket) {
+    require PRIVATE_DIR.'/worker_transport.php';
+    $reply = sendWorkerJob($socket, $directory, $id, $values, $names);
+    if (!empty($reply['busy'])) {
+        header('Retry-After: 5');
+        fail('Server busy; retry shortly', 429);
     }
-    usleep(100000);
-} while (true);
-proc_close($process);
+    if (!empty($reply['unavailable'])) fail('Processing engine unavailable', 503);
+    if (!empty($reply['timeout'])) fail('Job exceeded time limit', 504);
+} else {
+    $job = $directory.'/job.json';
+    $payload = json_encode(['id' => $id, 'dir' => $directory, 'files' => $names, 'values' => $values]);
+    if ($payload === false) fail('Input must be valid UTF-8');
+    if (@file_put_contents($job, $payload) !== strlen($payload)) fail('Could not create job', 500);
 
-if ($status['exitcode'] === 124) fail('Job exceeded time limit', 504);
-$reply = json_decode(@file_get_contents($stdout, false, null, 0, 8192) ?: '', true);
+    $python = getenv('TOOLSHUB_PYTHON') ?: 'python3';
+    $stdout = $directory.'/stdout';
+    $process = @proc_open(
+        [$python, PRIVATE_DIR.'/worker.py', $job],
+        [0 => ['pipe', 'r'], 1 => ['file', $stdout, 'w'], 2 => ['file', $directory.'/stderr', 'w']],
+        $pipes,
+        $directory,
+        [
+            'PATH' => getenv('PATH') ?: '/usr/bin:/bin',
+            'HOME' => $directory,
+            'TMPDIR' => $directory,
+            'LANG' => 'C.UTF-8',
+            'PYTHONNOUSERSITE' => '1',
+        ]
+    );
+    if (!is_resource($process)) fail('Processing engine unavailable', 503);
+    fclose($pipes[0]);
+    $started = microtime(true);
+    do {
+        $status = proc_get_status($process);
+        if (!$status['running']) break;
+        if (microtime(true) - $started > 170) {
+            proc_terminate($process, 9);
+            proc_close($process);
+            fail('Job exceeded time limit', 504);
+        }
+        usleep(100000);
+    } while (true);
+    proc_close($process);
+
+    if ($status['exitcode'] === 124) fail('Job exceeded time limit', 504);
+    $reply = json_decode(@file_get_contents($stdout, false, null, 0, 8192) ?: '', true);
+}
 if (!($reply['ok'] ?? false)) {
     $error = $reply['error'] ?? 'Processing engine failed; check installed dependencies';
     fail($error, str_starts_with($error, 'Missing engine:') ? 503 : 422);

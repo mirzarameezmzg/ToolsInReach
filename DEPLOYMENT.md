@@ -44,3 +44,11 @@ Hosting, storage, backups and the domain can have recurring costs. No external A
 | Playwright, requests and python-pptx | Test dependencies. Playwright and requests use Apache 2.0, and python-pptx uses MIT. Chromium contains third-party components with their own notices. |
 
 Confirm license terms against the exact packages in the release image. This repository has no top-level license file declaring distribution terms for its own source.
+
+## Isolated worker profile
+
+Run `docker compose -f compose.yaml -f compose.worker.yaml up -d --build` to provision a separate worker with networking disabled, a read-only root filesystem, all Linux capabilities dropped, and bounded CPU, processes, memory, and temporary storage. The web service shares only a read-only mount of the worker socket directory. Each job streams into a fresh temporary directory in the worker, and only its result is streamed back. The worker has no application state volume, database credentials or TLS keys. Keep a single worker per socket directory. Restart a failed worker before enabling new jobs.
+
+The default web container refuses uploads when the worker socket is unconfigured. A native operator using an independently managed sandbox can explicitly set `TOOLSHUB_ALLOW_LOCAL_WORKER=1` after checking that all parser subprocesses run inside that sandbox. Set ingress limits and use a dedicated worker host for workloads that require isolation across mutually untrusted jobs.
+
+The GitHub staging job uses a throwaway MySQL database and a locally trusted TLS certificate to test database setup, schema reapplication, backup restoration, rollback, secure cookies, quotas and HTTPS upload handling. It exercises test infrastructure only.

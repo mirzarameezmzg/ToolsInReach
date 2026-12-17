@@ -1,4 +1,4 @@
-import json,os,sys,subprocess,time,tempfile,pathlib,concurrent.futures,traceback,urllib.request,hashlib
+import json,os,sys,subprocess,time,tempfile,pathlib,concurrent.futures,urllib.request,shutil
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'private'));from worker import process
 T=json.loads((ROOT/'private/catalog.json').read_text());
 # Known valid inputs, supplemented with field-specific defaults.
@@ -59,7 +59,7 @@ def offline_browser_tests():
     time.sleep(.1)
   with sync_playwright() as pw:
    browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--no-proxy-server'])
-   context = browser.new_context()
+   context = browser.new_context(viewport={"width":390,"height":844}, screen={"width":430,"height":932}, device_scale_factor=2)
    page = context.new_page()
    page.goto(base+'offline.html')
    page.wait_for_function('!!navigator.serviceWorker.controller',timeout=12000)
@@ -71,14 +71,55 @@ def offline_browser_tests():
     try:
      result = page.evaluate("""async ({t,v}) => {
        const input = new File(['hello'], 'sample.txt', {type:'text/plain'});
-       const result = await runTool(t, v, [input]);
-       if (typeof result === 'string') return result;
-       if (!(result?.blob instanceof Blob) || !result.blob.size || !result.name) {
-         throw Error('Missing downloadable output');
+       function checkResult(result) {
+         if (typeof result === 'string') return result;
+         if (!(result?.blob instanceof Blob) || typeof result.name !== 'string' || !result.name) {
+           throw Error('Missing downloadable output');
+         }
+         return {name:result.name, bytes:result.blob.size};
        }
-       return {name:result.name, bytes:result.blob.size};
+       async function reject(values, files, expected) {
+         let message;
+         try { await runTool(t, values, files); }
+         catch (error) { message = error.message; }
+         if (message !== expected) throw Error('Expected '+expected+', got '+message);
+       }
+       const sample = checkResult(await runTool(t,v,[input]));
+       const fields = t.fields.filter(f => f.type !== 'file');
+       const edges = [];
+       if (fields.length) {
+         const key = fields[0].name;
+         await reject({...v,[key]:'x'.repeat(200001)}, [input], 'Input too long');
+         await reject({...v,[key]:[]}, [input], 'Invalid input');
+         edges.push('oversized-input', 'malformed-input-type');
+         const numeric = fields.find(f => f.type === 'number');
+         if (numeric) {
+           for (const value of ['', '1e999', 'x']) {
+             await reject({...v,[numeric.name]:value}, [input], 'Enter a finite number');
+           }
+           edges.push('blank-and-nonfinite-number');
+         }
+       }
+       if (t.fields.some(f => f.type === 'file')) {
+         await reject(v, [], 'Select a file');
+         await reject(v, [new File([], 'empty.txt')], 'Select a file');
+         edges.push('missing-and-empty-file');
+       }
+       if (t.id === 'browser-info') {
+         if (JSON.parse(sample).online !== false) throw Error('Expected disconnected browser');
+         edges.push('offline-browser-info');
+       }
+       if (t.id === 'screen-info') {
+         const screen = JSON.parse(sample);
+         if (screen.width !== 430 || screen.height !== 932 || screen.pixelRatio !== 2) {
+           throw Error('Incorrect scaled screen information');
+         }
+         edges.push('scaled-mobile-screen');
+       }
+       if (!edges.length) throw Error('Edge coverage missing');
+       return {sample,edges};
      }""", {'t':t,'v':values(t)})
-     rows.append({'id':t['id'],'status':'pass','sample':str(result)[:150]})
+     rows.append({'id':t['id'],'status':'pass','sample':str(result['sample'])[:150],'edge_cases':result['edges']})
     except Exception as error:
      rows.append({'id':t['id'],'status':'fail','error':str(error)[:400]})
    browser.close()
@@ -107,11 +148,32 @@ def server_tests():
     p=pathlib.Path(dd);op=t['id'];src=img if t['category']=='Image' or op=='images-pdf' else vid if t['category']=='Video' else encrypted if op=='pdf-unlock' else base/'sample.docx' if op=='word-pdf' else base/'sample.xlsx' if op=='excel-pdf' else base/'sample.pptx' if op=='ppt-pdf' else pdf
     fs=[]
     if any(f['type']=='file' for f in t['fields']):
-     import shutil
      for i in range(2 if op in ['pdf-merge','images-pdf'] else 1):
       x=p/f'input-{i}{src.suffix}';shutil.copy(src,x);fs.append(x.name)
+    job = {'id':op,'dir':str(p),'files':fs,'values':values(t)}
+    edges = []
     try:
-     q=process({'id':op,'dir':str(p),'files':fs,'values':values(t)});assert q.is_file();assert q.stat().st_size>0 or q.suffix=='.txt';
+     def rejected(changes, expected):
+      try:
+       process({**job, **changes})
+      except ValueError as error:
+       assert str(error) == expected, (expected, str(error))
+      else:
+       raise AssertionError(f'Expected rejection: {expected}')
+     field = next((f['name'] for f in t['fields'] if f['type'] != 'file'), None)
+     if field:
+      rejected({'values':{**job['values'], field: 'x'*200001}}, 'Invalid input')
+      rejected({'values':{**job['values'], field: []}}, 'Invalid input')
+      edges += ['oversized-input', 'malformed-input-type']
+     if fs:
+      rejected({'files':[]}, 'Invalid file count')
+      rejected({'files':['invalid-upload']}, 'Invalid upload name')
+      empty = p/'input-99.bin'
+      empty.touch()
+      rejected({'files':[empty.name]}, 'Invalid upload size')
+      edges += ['missing-file','invalid-upload-name','empty-file']
+     assert edges
+     q=process(job);assert q.is_file();assert q.stat().st_size>0 or q.suffix=='.txt';
      if q.suffix=='.pdf':
       with fitz.open(q) as z:assert len(z)>0
      elif q.suffix in ['.png','.jpg','.webp','.gif','.ico','.avif','.bmp','.ppm','.tiff']:
@@ -119,8 +181,8 @@ def server_tests():
      elif q.suffix in ['.zip','.docx','.xlsx']:
       import zipfile
       with zipfile.ZipFile(q) as z:assert z.testzip() is None
-     return {'id':op,'status':'pass','sample':q.suffix+' '+str(q.stat().st_size)+' bytes'}
-    except Exception as e:return {'id':op,'status':'blocked' if str(e).startswith('Missing engine: ') else 'fail','error':str(e)[:400]}
+     return {'id':op,'status':'pass','sample':q.suffix+' '+str(q.stat().st_size)+' bytes','edge_cases':edges}
+    except Exception as e:return {'id':op,'status':'blocked' if str(e).startswith('Missing engine: ') else 'fail','error':str(e)[:400],'edge_cases':edges}
   with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:return list(pool.map(one,[t for t in T if t['engine']=='server']))
 if __name__=='__main__':
  import argparse

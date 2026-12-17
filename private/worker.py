@@ -29,8 +29,32 @@ def validate_office(path):
 
 
 def process(job):
-    import tempfile
-    p=pathlib.Path(job['dir']).resolve(); catalog={x['id']:x for x in json.loads((ROOT/'catalog.json').read_text())}; t=catalog[job['id']];need(t['engine']=='server','Invalid operation');op=t['op'];v=job.get('values',{});a=v.get('a','');b=v.get('b','');c=v.get('c','');d=v.get('d','');s=v.get('text','');fs=[p/pathlib.Path(x).name for x in job['files']];
+    p = pathlib.Path(job['dir']).resolve()
+    catalog = {tool['id']: tool for tool in json.loads((ROOT / 'catalog.json').read_text())}
+    t = catalog.get(job['id'])
+    need(t and t['engine'] == 'server', 'Invalid operation')
+    op = t['op']
+    v, files = job['values'], job['files']
+    need(isinstance(v, dict) and isinstance(files, list), 'Invalid job inputs')
+    for value in v.values():
+        need(isinstance(value, str) and len(value.encode()) <= 200000, 'Invalid input')
+    a, b, c, d, s = (v.get(name, '') for name in ('a', 'b', 'c', 'd', 'text'))
+    file_field = next((field for field in t['fields'] if field['type'] == 'file'), None)
+    if file_field:
+        need(1 <= len(files) <= (20 if file_field['multiple'] else 1), 'Invalid file count')
+    else:
+        need(not files, 'Unexpected upload')
+    fs = []
+    total = 0
+    for name in files:
+        need(isinstance(name, str) and re.fullmatch(r'input-\d+\.[a-z0-9]{1,8}', name), 'Invalid upload name')
+        path = p / name
+        need(not path.is_symlink() and path.is_file(), 'Invalid upload')
+        size = path.stat().st_size
+        need(0 < size <= 25 * 1024**2, 'Invalid upload size')
+        total += size
+        fs.append(path)
+    need(total <= 50 * 1024**2, 'Uploads exceed 50 MiB')
     def target(ext):return p/('result.'+ext)
     def text(x):
         q=target('txt');q.write_text(str(x),encoding='utf-8');return q
@@ -134,10 +158,12 @@ def process(job):
         if op=='pdf-merge':
             z=fitz.open()
             for f in fs:
-                with openpdf(f) as doc:z.insert_pdf(doc)
-            need(len(z)<=500,'Merged PDF exceeds 500 pages');return save(z)
+                with openpdf(f) as doc:
+                    need(len(z)+len(doc)<=500,'Merged PDF exceeds 500 pages')
+                    z.insert_pdf(doc)
+            return save(z)
         if op=='pdf-unlock':
-            z=fitz.open(fs[0]);need(z.is_pdf,'Select a PDF');need(not z.needs_pass or z.authenticate(a),'Incorrect password');return save(z,encryption=fitz.PDF_ENCRYPT_NONE)
+            z=fitz.open(fs[0]);need(z.is_pdf,'Select a PDF');need(not z.needs_pass or z.authenticate(a),'Incorrect password');need(0<len(z)<=300,'PDF must contain 1–300 pages');return save(z,encryption=fitz.PDF_ENCRYPT_NONE)
         z=openpdf(fs[0]);total=len(z)
         def select(s):
             result=[]
@@ -219,9 +245,13 @@ def process(job):
         else:raise ValueError('Unsupported PDF operation')
         return save(z)
     if t['category']=='Video':
-        f=fs[0];info=json.loads(cmd(['ffprobe','-v','error','-protocol_whitelist','file','-show_format','-show_streams','-of','json',str(f)],20));streams=info.get('streams',[]);need(any(x.get('codec_type')=='video' for x in streams),'Select video');audio=any(x.get('codec_type')=='audio' for x in streams);duration=float(info['format'].get('duration',0));need(0<duration<=600,'Video must be up to 10 minutes');
-        if op=='video-info':return text(json.dumps(info,indent=2))
-        args=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-threads','2','-protocol_whitelist','file','-i',str(f)];opts=[];ext='mp4';vf=None;af=None
+        formats = 'mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,avi,mpeg,mpegts,flv,asf,ogg,rm,dv,mxf'
+        f=fs[0];info=json.loads(cmd(['ffprobe','-v','error','-protocol_whitelist','file','-format_whitelist',formats,'-show_format','-show_streams','-of','json',str(f)],20));streams=info.get('streams',[]);need(any(x.get('codec_type')=='video' for x in streams),'Select video');audio=any(x.get('codec_type')=='audio' for x in streams);duration=float(info['format'].get('duration',0));need(0<duration<=600,'Video must be up to 10 minutes');
+        need(all(0 < x.get('width', 0) * x.get('height', 0) <= 16_777_216 for x in streams if x.get('codec_type') == 'video'), 'Video dimensions out of range')
+        if op=='video-info':
+            info['format'].pop('filename', None)
+            return text(json.dumps(info,indent=2))
+        args=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-threads','2','-protocol_whitelist','file','-format_whitelist',formats,'-i',str(f)];opts=[];ext='mp4';vf=None;af=None
         if op=='video-webm':ext='webm';opts=['-c:v','libvpx-vp9','-b:v','0','-crf','32','-c:a','libopus']
         elif op in ('video-mp3','video-wav'):ext=op[6:];opts=['-vn','-c:a','libmp3lame' if ext=='mp3' else 'pcm_s16le'];need(audio,'Video has no audio')
         elif op=='video-gif':ext='gif';opts=['-t','10','-an'];vf='fps=10,scale=480:-1:flags=lanczos'
@@ -238,7 +268,7 @@ def process(job):
         if ext=='mp4':opts+=['-c:v','libx264','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart'];vf=vf or 'pad=ceil(iw/2)*2:ceil(ih/2)*2'
         if vf:opts+=['-vf',vf]
         if af:opts+=['-af',af]
-        q=target(ext);cmd(args+opts+['-threads','2','-fs','104857600',str(q)],150);need(q.exists() and q.stat().st_size>0,'No output produced');return q
+        q=target(ext);cmd(args+opts+['-threads','2','-fs','104857601',str(q)],150);need(q.exists() and q.stat().st_size>0,'No output produced');return q
     raise ValueError('Unknown category')
 def save_jpg(im,q,quality):im.save(q,quality=quality,optimize=True);return q
 if __name__=='__main__':
