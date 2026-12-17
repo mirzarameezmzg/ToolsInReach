@@ -10,3 +10,6 @@ body.dark{--bg:#0b172c;--surface:#12243b;--ink:#eef7ff;--muted:#b5c8dd;--accent:
 
 /* Theme-specific logo: no white plate, identical layout in both themes. */
 .brand-logo-dark{display:none}body.dark .brand-logo-light{display:none}body.dark .brand-logo-dark{display:block}
+
+/* PWA installation and update controls */
+.pwa-install{background:#087c82;color:#fff;white-space:nowrap;min-height:44px}.pwa-dialog{color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;width:min(440px,calc(100% - 32px));box-shadow:0 16px 64px #0004}.pwa-dialog::backdrop{background:#08172899}.pwa-dialog p{margin:12px 0}.pwa-dialog button{width:100%;margin-top:8px}.pwa-offline-status{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 16px;box-shadow:var(--shadow);font-size:13px;white-space:nowrap;pointer-events:none}@media(display-mode:standalone){body{padding-bottom:env(safe-area-inset-bottom)}}

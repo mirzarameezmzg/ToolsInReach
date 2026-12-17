@@ -1,5 +1,5 @@
 {
-  "name": "ToolsInReach",
+  "name": "ToolsInReach — Every Tool Within Reach",
   "short_name": "ToolsInReach",
   "start_url": "./",
   "scope": "./",
@@ -18,6 +18,41 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "description": "317 online utilities for documents, images, developers and everyday work.",
+  "lang": "en",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "All tools",
+      "url": "./#directory",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Offline tools",
+      "url": "offline.html",
+      "icons": [
+        {
+          "src": "assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

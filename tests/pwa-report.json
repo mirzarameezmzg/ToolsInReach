@@ -1,0 +1,6 @@
+{
+  "status": "partial-pass",
+  "passed": ["PHP and JS syntax", "Manifest and icon dimensions", "317 tools retained", "Desktop and 390px mobile DOM layout", "Install instructions, simulated prompt and installed-state hiding", "Theme control", "Mock service worker: precache, offline fallback, network-first navigation, private request exclusion, cache cleanup and update activation"],
+  "blocked": ["Chromium localhost navigation: ERR_BLOCKED_BY_ADMINISTRATOR", "Native OS installation, real service-worker integration and production HTTPS not verified"],
+  "reproduction": ["python tests/pwa-dom.py", "node tests/pwa-worker.js", "python tests/pwa.py (requires localhost browser navigation)"]
+}

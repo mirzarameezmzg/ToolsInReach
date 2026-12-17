@@ -80,3 +80,7 @@ See RELEASE.md for the updated v2 feature status, activation requirements and un
 
 ## ToolsInReach branding
 Selected logo is integrated in the common navigation, homepage, offline directory, favicon and installable app icons. Intended domain: `toolsinreach.online`; configure the actual HTTPS base URL after ownership and hosting are confirmed. Existing runtime integration requirements and release limitations remain unchanged.
+
+## Installable web app (V3.2)
+
+See [PWA.md](PWA.md) for Android, iOS, desktop installation and update behavior. No separate app store distribution is necessary. Serve the website over HTTPS for production installation.

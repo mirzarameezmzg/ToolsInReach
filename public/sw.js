@@ -1,1 +1,22 @@
-const CACHE='tools-hub-static-v3-darkfix';const assets=['offline.html','assets/offline-catalog.js','assets/offline.js','assets/style.css','assets/engine.js','assets/app.js','assets/brand-logo.webp','assets/brand-logo-dark.webp','assets/icon-32.png','assets/icon-192.png','assets/icon-512.png'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('tools-hub-static-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(async()=>{const c=await caches.open(CACHE);return await c.match('offline.html')||new Response('Offline tools not installed yet.',{status:503,headers:{'Content-Type':'text/plain'}})}));return}if(assets.some(x=>u.href===new URL(x,self.registration.scope).href)){e.respondWith(caches.open(CACHE).then(async c=>await c.match(e.request)||fetch(e.request)))}});
+'use strict';
+// Bump version whenever a precached asset changes. Scope isolates installations.
+const PREFIX = 'toolsinreach-pwa-' + self.registration.scope + '-';
+const CACHE = PREFIX + 'v3.2.0';
+const assets = ['offline.html','manifest.webmanifest','assets/offline-catalog.js','assets/offline.js','assets/style.css','assets/engine.js','assets/app.js','assets/pwa.js','assets/brand-logo.webp','assets/brand-logo-dark.webp','assets/icon-32.png','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png'];
+const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href));
+const offline = new URL('offline.html',self.registration.scope).href;
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'}))))));
+self.addEventListener('activate', event => event.waitUntil((async()=>{
+  for (const key of await caches.keys()) if ((key.startsWith(PREFIX) && key !== CACHE) || key === 'tools-hub-static-v3-darkfix') await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener('message', event => { if(event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting()); });
+self.addEventListener('fetch', event => {
+  const request=event.request, url=new URL(request.url);
+  if(request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope)) return;
+  // Never cache authenticated pages, form submissions, uploads or tool results.
+  if(request.mode==='navigate') {
+    event.respondWith((async()=>{try{return await fetch(request);}catch{const cache=await caches.open(CACHE);return await cache.match(offline)||new Response('Offline resources are not ready. Connect to the internet and try again.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}});}})());return;
+  }
+  if(urls.has(url.href)) event.respondWith((async()=>{const cache=await caches.open(CACHE);return await cache.match(request)||fetch(request);})());
+});
