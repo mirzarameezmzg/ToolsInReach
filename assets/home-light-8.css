@@ -1,0 +1,47 @@
+/* Homepage-only presentation. Tool routes, navigation and existing theme are unchanged. */
+.directory-shell:has(.directory-hero){padding-top:0}
+.directory-hero{
+  padding:clamp(31px,4vw,52px) 0 clamp(24px,3.4vw,40px);
+  margin:0;border:0;border-radius:0;
+  background:radial-gradient(ellipse 55% 95% at 50% 0%,#daf4ec 0%,transparent 93%);
+}
+.dark .directory-hero{background:radial-gradient(ellipse 55% 95% at 50% 0%,#25473e 0%,transparent 95%)}
+.directory-hero h1{
+  color:var(--ink);font-size:clamp(2.1rem,4.8vw,4.05rem);
+  letter-spacing:-.065em;line-height:1.04;margin:0;text-wrap:balance
+}
+.directory-hero>p{margin:10px auto 19px;line-height:1.45;font-size:clamp(.94rem,1.4vw,1.08rem);text-wrap:pretty}
+.directory-hero .directory-search{
+  max-width:690px;min-height:57px;padding:5px 5px 5px 14px;gap:8px;
+  text-align:left;border-color:#88b5a6;box-shadow:0 6px 18px #163a4210
+}
+.directory-hero .directory-search input{flex:1;min-width:0;padding:7px 0}
+.directory-hero .directory-search .directory-find{
+  flex:none;background:#0b6058;color:#fff;border:1px solid transparent;
+  font-weight:700;border-radius:8px;min-height:44px;padding-inline:14px;white-space:nowrap
+}
+.dark .directory-hero .directory-search .directory-find{background:#a7e4c3;color:#17382d}
+#quick-access{margin-top:0}
+#quick-access .popular-title{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 12px}
+#quick-access .popular-title h2{font-size:clamp(1.5rem,3.3vw,2.05rem);margin:0;line-height:1.08}
+#quick-access .popular-title p{margin:4px 0 0;font-size:.87rem}
+#quick-access .popular-title a{display:inline-flex;align-items:center;min-height:40px;flex:none;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#quick-access .directory-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#quick-access .directory-shortcuts a{min-height:86px;gap:10px;padding:12px;border-radius:13px}
+#quick-access .directory-shortcuts a:hover{background:var(--soft)}
+#quick-access .directory-shortcuts svg{color:currentColor}
+#quick-access .directory-shortcuts strong{display:block;font-size:1rem;line-height:1.15}
+#quick-access .directory-shortcuts small{display:block;color:var(--muted);font-weight:400;font-size:.81rem;line-height:1.28;margin-top:4px}
+@media(max-width:650px){
+  .directory-hero{padding:22px 0 21px}
+  .directory-hero h1{font-size:clamp(2rem,8.5vw,2.7rem)}
+  .directory-hero>p{max-width:34ch;margin-bottom:14px}
+  .directory-hero .directory-search{min-height:52px;padding-left:8px;gap:5px}
+  .directory-hero .directory-search .directory-find{padding-inline:7px;min-height:40px;font-size:.78rem}
+  .directory-hero .directory-search .search-icon svg{width:17px;height:17px}
+  #quick-access .popular-title a{font-size:.79rem}
+  #quick-access .directory-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #quick-access .directory-shortcuts a{min-height:60px;gap:7px;padding:7px}
+  #quick-access .directory-shortcuts strong{font-size:.88rem}
+  #quick-access .directory-shortcuts small{display:none}
+}
