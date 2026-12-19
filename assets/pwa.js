@@ -2,7 +2,7 @@
 (() => {
   const nav = document.querySelector('.nav nav');
   if (!nav) return;
-  let promptEvent = null, registration = null, reloading = false, requestedUpdate = false;
+  let promptEvent = null, registration = null, reloading = false;
   const standalone = window.matchMedia('(display-mode: standalone)');
   let installed = standalone.matches || navigator.standalone === true;
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -19,7 +19,7 @@
   make('h2', 'Install ToolsInReach', dialog, {id:'pwa-heading'});
   make('p', 'Open your tools from your home screen or desktop, in a standalone app window.', dialog);
   const instructions = make('p', '', dialog, {id:'pwa-instructions', role:'status'});
-  make('p', '216 local browser tools are available offline after the app has downloaded its offline resources. Server tools, accounts and live services are not available in this static preview.', dialog);
+  make('p', 'Browser tools are available offline after ToolsInReach has downloaded its offline files.', dialog);
   const close = make('button','Close',dialog,{type:'button',class:'secondary'});
   close.addEventListener('click', () => dialog.close());
   const status = make('span','',nav,{class:'sr-only',role:'status',id:'pwa-status'});
@@ -48,20 +48,95 @@
   });
   window.addEventListener('online',syncNetwork); window.addEventListener('offline',syncNetwork); sync(); syncNetwork();
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
-  function waiting() { update.hidden = !registration?.waiting; }
-  update.addEventListener('click', () => {
-    if (!registration?.waiting) return;
-    // Do not silently interrupt an active tool or an unsaved form.
-    if (!window.confirm('Reload ToolsInReach to install the update? Unsaved inputs may be lost.')) return;
-    requestedUpdate = true; registration.waiting.postMessage({type:'SKIP_WAITING'}); update.disabled = true;
+  let busy = false;
+  function updateStatus(label, message = label) {
+    update.textContent = label;
+    update.title = message;
+    status.textContent = message;
+  }
+  function freshReload() {
+    if (reloading) return;
+    reloading = true;
+    const url = new URL(location.href);
+    url.searchParams.set('app-update', Date.now().toString(36));
+    location.replace(url.href);
+  }
+  function timeout(promise, ms) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Update timed out')), ms);
+      Promise.resolve(promise).then(value => { clearTimeout(timer); resolve(value); },
+        error => { clearTimeout(timer); reject(error); });
+    });
+  }
+  function waitForInstall(worker) {
+    return new Promise((resolve, reject) => {
+      function check() {
+        if (!['installed', 'activating', 'activated', 'redundant'].includes(worker.state)) return;
+        worker.removeEventListener('statechange', check);
+        if (worker.state === 'redundant') reject(new Error('Download failed'));
+        else resolve();
+      }
+      worker.addEventListener('statechange', check);
+      check();
+    });
+  }
+  function register() {
+    return navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg => {
+      registration = reg;
+      return reg;
+    });
+  }
+  update.hidden = false;
+  update.addEventListener('click', async () => {
+    if (busy) return;
+    if (!navigator.onLine) {
+      updateStatus('Update App (offline)', 'Connect to the internet, then try Update App again.');
+      return;
+    }
+    busy = true;
+    update.disabled = true;
+    updateStatus('Checking…','Checking for a ToolsInReach update.');
+    const controller = new AbortController();
+    try {
+      const reg = registration || await timeout(register(), 15000);
+      if (!reg.waiting) await timeout(reg.update(), 15000);
+      if (reg.installing) await timeout(waitForInstall(reg.installing), 20000);
+      const worker = reg.waiting;
+      if (!worker) {
+        updateStatus('Up to date', 'ToolsInReach is up to date. You can check again at any time.');
+        return;
+      }
+      if (!window.confirm('Reload ToolsInReach to install the update? Unsaved inputs may be lost.')) {
+        updateStatus('Update App', 'Update available. Your current work hasn’t changed.');
+        return;
+      }
+      updateStatus('Updating…');
+      const changed = new Promise(resolve => {
+        function onChange() {
+          if (navigator.serviceWorker.controller === worker) {
+            navigator.serviceWorker.removeEventListener('controllerchange', onChange);
+            resolve();
+          }
+        }
+        navigator.serviceWorker.addEventListener('controllerchange', onChange, {signal: controller.signal});
+        onChange();
+      });
+      worker.postMessage({type:'SKIP_WAITING'});
+      await timeout(changed, 15000);
+      freshReload();
+    } catch {
+      updateStatus('Retry Update', 'Couldn’t update ToolsInReach. Check your connection and try again.');
+    } finally {
+      controller.abort();
+      if (!reloading) { busy = false; update.disabled = false; }
+    }
   });
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (requestedUpdate && !reloading) { reloading = true; location.reload(); }
+  register().catch(() => { status.textContent='Offline resources could not be installed. Try again when online.'; });
+  window.addEventListener('online', () => {
+    if (!busy) updateStatus('Update App');
+    registration?.update().catch(()=>{});
   });
-  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg => {
-    registration = reg; waiting();
-    reg.addEventListener('updatefound', () => { const worker = reg.installing; worker?.addEventListener('statechange', () => { if (worker.state === 'installed') waiting(); }); });
-    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible' && navigator.onLine) reg.update().catch(()=>{}); });
-    window.addEventListener('online', () => reg.update().catch(()=>{}));
-  }).catch(() => { status.textContent='Offline resources could not be installed. Try again when online.'; });
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible' && navigator.onLine) registration?.update().catch(()=>{});
+  });
 })();
