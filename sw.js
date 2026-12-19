@@ -1,8 +1,8 @@
 'use strict';
 // Bump version whenever a precached asset changes. Scope isolates installations.
 const PREFIX = 'toolsinreach-pwa-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'pages-light-home-8';
-const assets = ['index.html','offline.html','manifest.webmanifest','assets/offline-catalog.js','assets/offline.js','assets/directory-v2.js','assets/directory-light-8.js','assets/home-light-8.css','assets/header-v1.js','assets/header-v1.css','assets/directory-v2.css','assets/style.css','assets/engine.js', 'assets/regex-worker.js','assets/app.js','assets/pwa.js','assets/brand-logo.webp','assets/brand-logo-dark.webp','assets/icon-32.png','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png'];
+const CACHE = PREFIX + 'pages-file-tools-9';
+const assets = ['index.html','offline.html','manifest.webmanifest','assets/offline-catalog.js','assets/offline.js','assets/directory-v2.js','assets/directory-light-8.js','assets/directory-live-9.js','merge-pdf.html','resize-image.html','assets/local-file-tools.css','assets/pdf-lib-1.17.1.min.js','assets/pdf-merge.js','assets/resize-image.js','assets/home-light-8.css','assets/header-v1.js','assets/header-v1.css','assets/directory-v2.css','assets/style.css','assets/engine.js', 'assets/regex-worker.js','assets/app.js','assets/pwa.js','assets/brand-logo.webp','assets/brand-logo-dark.webp','assets/icon-32.png','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png'];
 const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href));
 const offline = new URL('offline.html',self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload',credentials:'omit',redirect:'error'}))))));
@@ -16,7 +16,7 @@ self.addEventListener('fetch', event => {
   if(request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope)) return;
   // Never cache authenticated pages, form submissions, uploads or tool results.
   if(request.mode==='navigate') {
-    event.respondWith((async()=>{try{return await fetch(request);}catch{const cache=await caches.open(CACHE);return await cache.match(offline)||new Response('Offline resources are not ready. Connect to the internet and try again.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}});}})());return;
+    event.respondWith((async()=>{try{return await fetch(request);}catch{const cache=await caches.open(CACHE);const localTool=["merge-pdf.html","resize-image.html"].map(p=>new URL(p,self.registration.scope)).find(u=>u.pathname===url.pathname);return (localTool&&await cache.match(localTool.href))||await cache.match(offline)||new Response('Offline resources are not ready. Connect to the internet and try again.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}});}})());return;
   }
   if(urls.has(url.href)) event.respondWith((async()=>{const cache=await caches.open(CACHE);return await cache.match(request)||fetch(request);})());
 });
