@@ -1,8 +1,8 @@
 'use strict';
 // Versioned static app shell. Never cache submissions, uploads or results.
 const PREFIX='toolsinreach-pwa-'+self.registration.scope+'-';
-const CACHE=PREFIX+'pages-admin-config-16';
-const assets=['index.html','offline.html','merge-pdf.html','resize-image.html','manifest.webmanifest','assets/app-shell-v16.css','assets/app-shell-v16.js','assets/file-shell-v16.css','assets/file-shell-v16.js','assets/engine.js','assets/regex-worker.js','assets/pdf-lib-1.17.1.min.js','assets/pdf-merge.js','assets/resize-image.js','assets/pull-tab-logo-light.png','assets/pull-tab-logo-dark.png','assets/pull-tab-icon-32.png','assets/pull-tab-icon-192.png','assets/pull-tab-icon-512.png','assets/pull-tab-icon-maskable-512.png'];
+const CACHE=PREFIX+'pages-tool-fixes-17';
+const assets=['index.html','offline.html','merge-pdf.html','resize-image.html','manifest.webmanifest','assets/app-shell-v17.css','assets/app-shell-v17.js','assets/file-shell-v17.css','assets/file-shell-v17.js','assets/engine-v17.js','assets/regex-worker.js','assets/pdf-lib-1.17.1.min.js','assets/pdf-merge.js','assets/resize-image.js','assets/pull-tab-logo-light.png','assets/pull-tab-logo-dark.png','assets/pull-tab-icon-32.png','assets/pull-tab-icon-192.png','assets/pull-tab-icon-512.png','assets/pull-tab-icon-maskable-512.png'];
 const root=new URL(self.registration.scope);
 const urlFor=p=>new URL(p,root).href;
 const urls=new Set(assets.map(urlFor));
