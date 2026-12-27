@@ -133,3 +133,7 @@ body.dark .directory-icon[data-category=Calculators]{background:#49391f;color:#f
 
 .home-announcement{max-width:690px;margin:8px auto 13px!important;padding:9px 12px;background:var(--soft);color:var(--ink);border:1px solid var(--border);border-radius:10px;font-size:13px!important;font-weight:650}
 .home-announcement[hidden]{display:none!important}
+
+/* Helpful browser-tool instructions and crawlable landing page content. */
+.seo-guide{margin:32px auto 0;max-width:1060px;padding:22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.seo-guide p{line-height:1.7;max-width:76ch}.seo-guide h3{margin-top:18px}.seo-guide a{font-weight:750;text-decoration:underline}.tool-workspace-root+.seo-guide{margin-top:30px}

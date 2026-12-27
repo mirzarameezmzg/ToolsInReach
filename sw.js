@@ -1,12 +1,12 @@
 'use strict';
 // Versioned static app shell. Never cache submissions, uploads or results.
 const PREFIX='toolsinreach-pwa-'+self.registration.scope+'-';
-const CACHE=PREFIX+'pages-downloader-design-24';
-const assets=['index.html','offline.html','merge-pdf.html','resize-image.html','file-download.html','manifest.webmanifest','assets/app-shell-v23.css','assets/app-shell-v23.js','assets/file-shell-v23.css','assets/file-shell-v23.js','assets/engine-v17.js','assets/regex-worker.js','assets/pdf-lib-1.17.1.min.js','assets/pdf-merge.js','assets/resize-image.js','assets/file-download-v24.css','assets/file-download-v24.js','assets/social-export.js','assets/pull-tab-logo-light.png','assets/pull-tab-logo-dark.png','assets/pull-tab-icon-32.png','assets/pull-tab-icon-192.png','assets/pull-tab-icon-512.png','assets/pull-tab-icon-maskable-512.png'];
+const CACHE=PREFIX+'pages-seo-25';
+const assets=['index.html','offline.html','merge-pdf.html','resize-image.html','file-download.html','about.html','privacy.html','terms.html','word-counter.html','character-counter.html','slug.html','json-format.html','json-validate.html','percentage.html','random-password.html','base64-encode.html','base64-decode.html','utm-builder.html','date-diff.html','manifest.webmanifest','assets/app-shell-v25.css','assets/app-shell-v25.js','assets/file-shell-v25.css','assets/file-shell-v25.js','assets/engine-v17.js','assets/regex-worker.js','assets/pdf-lib-1.17.1.min.js','assets/pdf-merge.js','assets/resize-image.js','assets/info-v25.css','assets/file-download-v24.css','assets/file-download-v24.js','assets/social-export.js','assets/pull-tab-logo-light.png','assets/pull-tab-logo-dark.png','assets/pull-tab-icon-32.png','assets/pull-tab-icon-192.png','assets/pull-tab-icon-512.png','assets/pull-tab-icon-maskable-512.png'];
 const root=new URL(self.registration.scope);
 const urlFor=p=>new URL(p,root).href;
 const urls=new Set(assets.map(urlFor));
-const pages=new Map(['index.html','offline.html','merge-pdf.html','resize-image.html','file-download.html'].map(p=>[new URL(p,root).pathname,urlFor(p)]));
+const pages=new Map(['index.html','offline.html','merge-pdf.html','resize-image.html','file-download.html','about.html','privacy.html','terms.html','word-counter.html','character-counter.html','slug.html','json-format.html','json-validate.html','percentage.html','random-password.html','base64-encode.html','base64-decode.html','utm-builder.html','date-diff.html'].map(p=>[new URL(p,root).pathname,urlFor(p)]));
 pages.set(root.pathname,urlFor('index.html'));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
