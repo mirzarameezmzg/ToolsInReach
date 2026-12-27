@@ -130,3 +130,6 @@ body.dark .directory-icon[data-category=Calculators]{background:#49391f;color:#f
  .tool-workspace-root .workspace{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:350px){#quick-access .directory-shortcuts small{font-size:.68rem}.home-trust{gap:0 9px}}
+
+.home-announcement{max-width:690px;margin:8px auto 13px!important;padding:9px 12px;background:var(--soft);color:var(--ink);border:1px solid var(--border);border-radius:10px;font-size:13px!important;font-weight:650}
+.home-announcement[hidden]{display:none!important}

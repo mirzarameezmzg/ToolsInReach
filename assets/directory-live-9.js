@@ -1,6 +1,7 @@
 'use strict';
 (function directoryApp(doc,loc,catalog,store){
   const root=doc.getElementById("offline-root");
+  const enabled=id=>window.TIRConfig?.enabled(id)!==false;
   const id=new URLSearchParams(loc.search).get("tool");
   const tool=catalog.find(t=>t.id===id);
   catalog=[{id:"pdf-merge",name:"Merge PDFs",category:"PDF",description:"Combine PDF files in the order you choose.",page:"merge-pdf.html",aliases:"join merge combine pdf jorna jor jorain milana ek file"},{id:"image-resize",name:"Resize Image",category:"Image",description:"Change the width and height of a JPG, PNG or WebP image.",page:"resize-image.html",aliases:"resize photo picture jpg jpeg png webp dimensions size width height tasveer image" },...catalog];
@@ -19,8 +20,9 @@
   if(tool){remember(tool);root.dataset.toolDescription=description(tool);return false;}
   const hero=el("section",null,root,{class:"directory-hero",id:"search-tools","aria-labelledby":"home-title"});
   el("span","YOUR EVERYDAY DIGITAL TOOLKIT",hero,{class:"home-kicker"});
-  el("h1","What do you need to do?",hero,{id:"home-title"});
-  el("p",`${catalog.length} free browser tools. Find the right tool in seconds.`,hero);
+  const homeTitle=el("h1","What do you need to do?",hero,{id:"home-title"});
+  const homeDescription=el("p",`${catalog.length} free browser tools. Find the right tool in seconds.`,hero,{id:"home-description"});
+  const announcement=el("p","",hero,{id:"site-announcement",class:"home-announcement",hidden:"",role:"status"});
   const searchWrap=el("form",null,hero,{class:"directory-search",role:"search"});
   const searchIcon=el("span",null,searchWrap,{class:"search-icon"});icon(searchIcon,"SEO");
   el("label","Search tools",searchWrap,{for:"directory-search",class:"sr-only"});
@@ -38,12 +40,12 @@
   const popularTitle=el("div",null,featured,{class:"popular-title"});const popularCopy=el("div",null,popularTitle);el("h2","Popular tools",popularCopy,{id:"featured-heading"});el("p","Start with a common task.",popularCopy);el("a","Browse all tools",popularTitle,{href:"#directory"});
   const shortcuts=el("div",null,featured,{class:"directory-shortcuts"});
   const quickDescriptions={"pdf-merge":"Combine files into one PDF.","image-resize":"Change image dimensions.","word-counter":"Count words in any text.","percentage":"Find a percentage.","json-format":"Make JSON easier to read.","random-password":"Create strong passwords."};
-  for(const key of ["pdf-merge","image-resize","word-counter","percentage","json-format","random-password"]){const t=catalog.find(x=>x.id===key);if(!t)continue;const a=el("a",null,shortcuts,{href:href(t)});const i=el("span",null,a,{class:"directory-icon","data-category":t.category});icon(i,t.category,key==="random-password"?"lock":null);const copy=el("div",null,a);el("strong",t.name,copy);el("small",quickDescriptions[key]||description(t),copy);}
+  for(const key of ["pdf-merge","image-resize","word-counter","percentage","json-format","random-password"]){const t=catalog.find(x=>x.id===key);if(!t)continue;const a=el("a",null,shortcuts,{href:href(t),"data-tir-tool-id":t.id});const i=el("span",null,a,{class:"directory-icon","data-category":t.category});icon(i,t.category,key==="random-password"?"lock":null);const copy=el("div",null,a);el("strong",t.name,copy);el("small",quickDescriptions[key]||description(t),copy);}
   const recentSection=el("section",null,root,{class:"directory-section","aria-labelledby":"recent-heading",id:"recent-tools"});
   const recentHeader=el("div",null,recentSection,{class:"directory-title"});el("h2","Recently opened",recentHeader,{id:"recent-heading"});
   const clearRecent=el("button","Clear history",recentHeader,{class:"ghost",type:"button"});
   const recentList=el("div",null,recentSection,{class:"directory-shortcuts"});
-  for(const key of recent()){const t=catalog.find(x=>x.id===key);if(t){const a=el("a",null,recentList,{href:href(t)});icon(a,t.category);el("span",t.name,a)}}
+  for(const key of recent()){const t=catalog.find(x=>x.id===key);if(t){const a=el("a",null,recentList,{href:href(t),"data-tir-tool-id":t.id});icon(a,t.category);el("span",t.name,a)}}
   recentSection.hidden=!recentList.children.length;
   clearRecent.addEventListener("click",()=>{try{store.removeItem("tir-recent-v1")}catch{}recentList.replaceChildren();recentSection.hidden=true});
   const cats=el("section",null,root,{class:"directory-section","aria-labelledby":"category-heading",id:"categories"});
@@ -60,7 +62,7 @@
   let active=categories.includes(requestedCategory)?requestedCategory:"All";
   const buttons=[];
   function choose(category,scroll){active=category;render();if(scroll)results.scrollIntoView({block:"start",behavior:"auto"})}
-  for(const category of categories){const b=el("button",null,categoryList,{type:"button",class:"directory-category","aria-pressed":"false"});const i=el("span",null,b,{class:"directory-icon","data-category":category});icon(i,category);const content=el("span",null,b,{class:"category-content"});el("strong",category,content);el("small",`${catalog.filter(t=>t.category===category).length} ${["PDF","Image"].includes(category)?"tool":"tools"}`,content);el("small",categoryDescriptions[category]||"",content,{class:"category-description"});buttons.push([b,category]);b.addEventListener("click",()=>choose(category,true))}
+  for(const category of categories){const b=el("button",null,categoryList,{type:"button",class:"directory-category","aria-pressed":"false","data-tir-category":category});const i=el("span",null,b,{class:"directory-icon","data-category":category});icon(i,category);const content=el("span",null,b,{class:"category-content"});el("strong",category,content);el("small",`${catalog.filter(t=>t.category===category).length} ${["PDF","Image"].includes(category)?"tool":"tools"}`,content);el("small",categoryDescriptions[category]||"",content,{class:"category-description"});buttons.push([b,category]);b.addEventListener("click",()=>choose(category,true))}
   for(const category of ["All",...categories]){const b=el("button",category,filters,{class:"directory-filter",type:"button","aria-pressed":String(category===active)});buttons.push([b,category]);b.addEventListener("click",()=>choose(category,false))}
   const cards=catalog.map(t=>{const a=el("a",null,list,{class:"directory-card tool-card",href:href(t),"data-search":`${t.name} ${t.category} ${t.id} ${t.aliases||""} ${description(t)}`.toLowerCase()});const top=el("div",null,a,{class:"directory-card-top"});const i=el("span",null,top,{class:"directory-icon","data-category":t.category});icon(i,t.category);el("span",t.category,top,{class:"directory-tag"});el("h3",t.name,a);el("p",description(t),a);el("span","Open tool →",a,{class:"open"});return [t,a]});
   function near(a,b){
@@ -72,10 +74,10 @@
     return false;
   }
   function render(){const q=search.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
-    const eligible=cards.filter(([t,a])=>active==="All"||active===t.category);
+    const eligible=cards.filter(([t,a])=>enabled(t.id)&&(active==="All"||active===t.category));
     const exact=eligible.filter(([t,a])=>words.every(word=>a.dataset.search.includes(word)));
     const matches=new Set((exact.length||!words.length?exact:eligible.filter(([t,a])=>words.every(word=>a.dataset.search.includes(word)||a.dataset.search.split(/[^a-z0-9]+/).some(token=>near(word,token))))).map(([t,a])=>a));
-    let n=0;for(const [t,a] of cards){a.hidden=!matches.has(a);if(!a.hidden)n++}for(const [b,c]of buttons)b.setAttribute("aria-pressed",String(c===active));title.textContent=active==="All"?"All tools":active+" tools";count.textContent=`${n} ${n===1?"tool":"tools"}`;empty.hidden=n!==0;clear.hidden=!search.value;featured.hidden=!!q;cats.hidden=!!q;recentSection.hidden=!!q||!recentList.children.length
+    let n=0;for(const [t,a] of cards){a.hidden=!matches.has(a);if(!a.hidden)n++}for(const [b,c]of buttons)b.setAttribute("aria-pressed",String(c===active));title.textContent=active==="All"?"All tools":active+" tools";count.textContent=`${n} ${n===1?"tool":"tools"}`;empty.hidden=n!==0;clear.hidden=!search.value;featured.hidden=!!q||!Array.from(shortcuts.children).some(a=>!a.hidden);cats.hidden=!!q;recentSection.hidden=!!q||!Array.from(recentList.children).some(a=>!a.hidden)
     matchesPreview.replaceChildren();matchesPreview.hidden=!q;
     if(q){
       const previewHead=el("div",null,matchesPreview,{class:"home-results-heading"});
@@ -90,7 +92,25 @@
   title.tabIndex=-1;searchWrap.addEventListener("submit",e=>{e.preventDefault();render();title.focus()});
   search.addEventListener("input",()=>{if(search.value.trim())active="All";render()});clear.addEventListener("click",()=>{search.value="";render();search.focus()});reset.addEventListener("click",()=>{search.value="";choose("All",false);search.focus()});
   const more=el("aside",null,root,{class:"directory-more"});el("strong","More tools, coming with full hosting",more);el("p","This edition includes the browser tools. Other document and media tools and accounts are not included in this edition.",more);
-  render();
+  function refreshPublicConfig(){
+    const config=window.TIRConfig?.get();if(!config){render();return;}
+    homeTitle.textContent=config.headline;
+    const visibleCount=catalog.filter(t=>enabled(t.id)).length;
+    homeDescription.textContent=config.description==="218 free browser tools. Find the right tool in seconds."?`${visibleCount} free browser tools. Find the right tool in seconds.`:config.description;
+    announcement.textContent=config.announcement;announcement.hidden=!config.announcement.trim();
+    search.placeholder=`Search ${visibleCount} tools…`;
+    for(const a of root.querySelectorAll("[data-tir-tool-id]"))a.hidden=!enabled(a.dataset.tirToolId);
+    for(const b of categoryList.querySelectorAll("[data-tir-category]")){
+      const n=catalog.filter(t=>t.category===b.dataset.tirCategory&&enabled(t.id)).length;
+      const label=b.querySelector(".category-content small");if(label)label.textContent=`${n} ${n===1?"tool":"tools"}`;
+    }
+    for(const a of doc.querySelectorAll(".header-category-grid a")){
+      try{const cat=new URL(a.href).searchParams.get("category"),n=catalog.filter(t=>t.category===cat&&enabled(t.id)).length;const label=a.querySelector("small");if(label&&cat)label.textContent=`${n} ${n===1?"tool":"tools"}`}catch{}
+    }
+    render();
+  }
+  window.addEventListener("tir-config-change",refreshPublicConfig);
+  refreshPublicConfig();
   if(["#directory","#categories","#quick-access"].includes(loc.hash))requestAnimationFrame(()=>doc.getElementById(loc.hash.slice(1))?.scrollIntoView({block:"start",behavior:"auto"}));
   return true;
 })(document,location,offlineCatalog,(()=>{try{return localStorage}catch{return null}})());
