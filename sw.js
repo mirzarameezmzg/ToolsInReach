@@ -1,8 +1,8 @@
 'use strict';
 // Bump version whenever a precached asset changes. Scope isolates installations.
 const PREFIX = 'toolsinreach-pwa-' + self.registration.scope + '-';
-const CACHE = PREFIX + 'pages-app-update-10';
-const assets = ['index.html','offline.html','manifest.webmanifest','assets/offline-catalog.js','assets/offline.js','assets/directory-v2.js','assets/directory-light-8.js','assets/directory-live-9.js','merge-pdf.html','resize-image.html','assets/local-file-tools.css','assets/pdf-lib-1.17.1.min.js','assets/pdf-merge.js','assets/resize-image.js','assets/home-light-8.css','assets/header-v1.js','assets/header-v1.css','assets/directory-v2.css','assets/style.css','assets/engine.js', 'assets/regex-worker.js','assets/app.js','assets/pwa.js','assets/pwa.js?v=10','assets/brand-logo.webp','assets/brand-logo-dark.webp','assets/icon-32.png','assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png'];
+const CACHE = PREFIX + 'pages-pull-tab-11';
+const assets = ['index.html','offline.html','manifest.webmanifest','assets/offline-catalog.js','assets/offline.js','assets/directory-v2.js','assets/directory-light-8.js','assets/directory-live-9.js','assets/directory-live-9.js?v=11','merge-pdf.html','resize-image.html','assets/local-file-tools.css','assets/pdf-lib-1.17.1.min.js','assets/pdf-merge.js','assets/resize-image.js','assets/home-light-8.css','assets/header-v1.js','assets/header-v1.css','assets/header-v1.css?v=11','assets/directory-v2.css','assets/style.css','assets/engine.js', 'assets/regex-worker.js','assets/app.js','assets/pwa.js','assets/pwa.js?v=11','assets/pull-tab-logo-light.png','assets/pull-tab-logo-dark.png','assets/pull-tab-icon-32.png','assets/pull-tab-icon-192.png','assets/pull-tab-icon-512.png','assets/pull-tab-icon-maskable-512.png'];
 const urls = new Set(assets.map(path => new URL(path,self.registration.scope).href));
 const offline = new URL('offline.html',self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload',credentials:'omit',redirect:'error'}))))));

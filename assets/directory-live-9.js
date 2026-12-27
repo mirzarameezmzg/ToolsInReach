@@ -3,7 +3,7 @@
   const root=doc.getElementById("offline-root");
   const id=new URLSearchParams(loc.search).get("tool");
   const tool=catalog.find(t=>t.id===id);
-  catalog=[{id:"pdf-merge",name:"Merge PDFs",category:"PDF",description:"Combine PDF files in the order you choose.",page:"merge-pdf.html",aliases:"join merge combine pdf"},{id:"image-resize",name:"Resize Image",category:"Image",description:"Change the width and height of a JPG, PNG or WebP image.",page:"resize-image.html",aliases:"resize photo picture jpg jpeg png webp" },...catalog];
+  catalog=[{id:"pdf-merge",name:"Merge PDFs",category:"PDF",description:"Combine PDF files in the order you choose.",page:"merge-pdf.html",aliases:"join merge combine pdf jorna jor jorain milana ek file"},{id:"image-resize",name:"Resize Image",category:"Image",description:"Change the width and height of a JPG, PNG or WebP image.",page:"resize-image.html",aliases:"resize photo picture jpg jpeg png webp dimensions size width height tasveer image" },...catalog];
   const categories=[...new Set(catalog.map(t=>t.category))];
   const icons={"PDF":"pdf","Image":"image","Text":"type","SEO":"search","Developer":"code","Calculators":"calc","Student":"book","Business":"chart","Social Media":"share","Utility":"grid"};
   const shapes={pdf:"M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h5",image:"M3 5h18v14H3zM5 16l5-5 3 3 3-4 3 4M8 8h.01",type:"M4 6h16M12 6v14M8 20h8M4 6v3M20 6v3",search:"M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",code:"M8 6l-6 6 6 6m8-12 6 6-6 6m-3-16-2 20",calc:"M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4h10M8 12h2m4 0h2M8 16h2m4 0h2",book:"M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v14",chart:"M4 20h16M6 16v-5m6 5V5m6 11V8",share:"M8 12l8-5m-8 5 8 5M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0m14-5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m0 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0",grid:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"};
@@ -52,7 +52,19 @@
   for(const category of categories){const b=el("button",null,categoryList,{type:"button",class:"directory-category","aria-pressed":"false"});const i=el("span",null,b,{class:"directory-icon","data-category":category});icon(i,category);const content=el("span",null,b,{class:"category-content"});el("strong",category,content);el("small",`${catalog.filter(t=>t.category===category).length} ${["PDF","Image"].includes(category)?"tool":"tools"}`,content);el("small",categoryDescriptions[category]||"",content,{class:"category-description"});buttons.push([b,category]);b.addEventListener("click",()=>choose(category,true))}
   for(const category of ["All",...categories]){const b=el("button",category,filters,{class:"directory-filter",type:"button","aria-pressed":String(category===active)});buttons.push([b,category]);b.addEventListener("click",()=>choose(category,false))}
   const cards=catalog.map(t=>{const a=el("a",null,list,{class:"directory-card tool-card",href:href(t),"data-search":`${t.name} ${t.category} ${t.id} ${t.aliases||""} ${description(t)}`.toLowerCase()});const top=el("div",null,a,{class:"directory-card-top"});const i=el("span",null,top,{class:"directory-icon","data-category":t.category});icon(i,t.category);el("span",t.category,top,{class:"directory-tag"});el("h3",t.name,a);el("p",description(t),a);el("span","Open tool →",a,{class:"open"});return [t,a]});
-  function render(){const q=search.value.trim().toLowerCase();let n=0;for(const [t,a] of cards){a.hidden=!(active==="All"||active===t.category)||!q.split(/\s+/).every(word=>a.dataset.search.includes(word));if(!a.hidden)n++}for(const [b,c]of buttons)b.setAttribute("aria-pressed",String(c===active));title.textContent=active==="All"?"All tools":active+" tools";count.textContent=`${n} ${n===1?"tool":"tools"}`;empty.hidden=n!==0;clear.hidden=!search.value;featured.hidden=!!q;cats.hidden=!!q;recentSection.hidden=!!q||!recentList.children.length}
+  function near(a,b){
+    if(a.length<4||b.length<3||Math.abs(a.length-b.length)>1)return false;
+    if(a===b)return true;
+    if(a.length===b.length){const diff=[...a].map((c,i)=>c!==b[i]?i:-1).filter(i=>i>=0);return diff.length===1||(diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]]);}
+    if(a.length<b.length)[a,b]=[b,a];
+    for(let i=0;i<a.length;i++)if(a.slice(0,i)+a.slice(i+1)===b)return true;
+    return false;
+  }
+  function render(){const q=search.value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+    const eligible=cards.filter(([t,a])=>active==="All"||active===t.category);
+    const exact=eligible.filter(([t,a])=>words.every(word=>a.dataset.search.includes(word)));
+    const matches=new Set((exact.length||!words.length?exact:eligible.filter(([t,a])=>words.every(word=>a.dataset.search.includes(word)||a.dataset.search.split(/[^a-z0-9]+/).some(token=>near(word,token))))).map(([t,a])=>a));
+    let n=0;for(const [t,a] of cards){a.hidden=!matches.has(a);if(!a.hidden)n++}for(const [b,c]of buttons)b.setAttribute("aria-pressed",String(c===active));title.textContent=active==="All"?"All tools":active+" tools";count.textContent=`${n} ${n===1?"tool":"tools"}`;empty.hidden=n!==0;clear.hidden=!search.value;featured.hidden=!!q;cats.hidden=!!q;recentSection.hidden=!!q||!recentList.children.length}
   title.tabIndex=-1;searchWrap.addEventListener("submit",e=>{e.preventDefault();render();title.focus()});
   search.addEventListener("input",render);clear.addEventListener("click",()=>{search.value="";render();search.focus()});reset.addEventListener("click",()=>{search.value="";choose("All",false);search.focus()});
   const more=el("aside",null,root,{class:"directory-more"});el("strong","More tools, coming with full hosting",more);el("p","This edition includes the browser tools. Other document and media tools and accounts are not included in this edition.",more);
