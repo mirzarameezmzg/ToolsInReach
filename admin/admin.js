@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const PROJECT='https://qdvahkadlbiqqpobfhzw.supabase.co',KEY='sb_publishable_q0SLsAlU1tgumkNtx1hOMw_DYZ7Ik8j',REDIRECT='https://toolsinreach.online/admin/';
- const catalog=[{id:'pdf-merge',name:'Merge PDFs',category:'PDF'},{id:'image-resize',name:'Resize Image',category:'Image'},...offlineCatalog].map(({id,name,category})=>({id,name,category}));
+ const catalog=[{id:'pdf-merge',name:'Merge PDFs',category:'PDF'},{id:'image-resize',name:'Resize Image',category:'Image'},{id:'file-download',name:'Universal File Downloader',category:'Utility'},...offlineCatalog].map(({id,name,category})=>({id,name,category}));
  const ids=new Set(catalog.map(t=>t.id)),$=id=>document.getElementById(id),client=window.supabase.createClient(PROJECT,KEY,{auth:{storage:window.sessionStorage,persistSession:true,detectSessionInUrl:true,autoRefreshToken:true,flowType:'implicit',storageKey:'tir-admin-auth-v1'}});
  let session=null,baseline=null,selected=new Set(),busy=false,authorized=false,sequence=0,signOutMessage='';
  function text(id,value){$(id).textContent=value??''}
@@ -16,8 +16,8 @@
  function update(){
    const d=draft();text('preview-headline',d.headline);text('preview-description',d.description);text('preview-announcement',d.announcement);$('preview-announcement').hidden=!d.announcement;
    text('public-count',catalog.length-selected.size);text('hidden-count',selected.size);text('revision',baseline?.revision??'—');
-   const changed=!!dirty(),valid=!!d.headline&&d.headline.length<=100&&!!d.description&&d.description.length<=180&&d.announcement.length<=240;
-   text('draft-status',changed?'Unpublished changes':'No unpublished changes');$('publish').disabled=!authorized||busy||!changed||!valid;$('discard').disabled=busy||!changed;$('reload-settings').disabled=busy||!authorized;
+   const changed=!!dirty(),valid=!!d.headline&&d.headline.length<=100&&!!d.description&&d.description.length<=180&&d.announcement.length<=240&&selected.size<=218;
+   text('draft-status',selected.size>218?'Keep at least one tool publicly listed':changed?'Unpublished changes':'No unpublished changes');$('publish').disabled=!authorized||busy||!changed||!valid;$('discard').disabled=busy||!changed;$('reload-settings').disabled=busy||!authorized;
  }
  function filtered(){let q=$('tool-search').value.trim().toLowerCase(),c=$('category-filter').value;return catalog.filter(t=>(!c||t.category===c)&&(!q||[t.name,t.category,t.id].join(' ').toLowerCase().includes(q)))}
  function renderTools(){
@@ -53,7 +53,7 @@
  $('discard').addEventListener('click',()=>{if(baseline){loadDraft(baseline);msg('publish-status','Draft discarded.')}});
  $('reload-settings').addEventListener('click',async()=>{if(dirty()&&!confirm('Discard unpublished changes and reload published settings?'))return;busy=true;update();try{await loadSettings();msg('publish-status','Published settings reloaded.')}catch{msg('publish-status','Unable to reload settings.',true)}finally{busy=false;update()}});
  $('publish').addEventListener('click',async()=>{
-   if(!authorized||!baseline||busy||!dirty())return;const d=draft();if(!d.headline||!d.description||d.headline.length>100||d.description.length>180||d.announcement.length>240)return;
+   if(!authorized||!baseline||busy||!dirty())return;const d=draft();if(!d.headline||!d.description||d.headline.length>100||d.description.length>180||d.announcement.length>240||selected.size>218)return;
    if(!confirm('Publish these changes to the live ToolsInReach directory?'))return;busy=true;update();msg('publish-status','Publishing…');
    try{
     const {data,error}=await client.from('tir_site_config').update(d).eq('id',1).eq('revision',baseline.revision).select('id,headline,description,announcement,hidden_tools,revision,updated_at').maybeSingle();

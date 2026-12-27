@@ -3,7 +3,7 @@
 (()=>{
  const URL='https://qdvahkadlbiqqpobfhzw.supabase.co', KEY='sb_publishable_q0SLsAlU1tgumkNtx1hOMw_DYZ7Ik8j';
  const cacheKey='tir-public-config-v1',ttl=60000;
- const defaults={id:1,headline:'What do you need to do?',description:'218 free browser tools. Find the right tool in seconds.',announcement:'',hidden_tools:[],revision:1,updated_at:null};
+ const defaults={id:1,headline:'What do you need to do?',description:'219 free browser tools. Find the right tool in seconds.',announcement:'',hidden_tools:[],revision:1,updated_at:null};
  const validate=v=>{
    if(!v||v.id!==1||typeof v.headline!=='string'||!v.headline.trim()||v.headline.length>100||typeof v.description!=='string'||!v.description.trim()||v.description.length>180||typeof v.announcement!=='string'||v.announcement.length>240||!Array.isArray(v.hidden_tools)||v.hidden_tools.length>218||!Number.isInteger(v.revision)||v.revision<1)return null;
    return {...defaults,headline:v.headline,description:v.description,announcement:v.announcement,hidden_tools:[...new Set(v.hidden_tools.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,100}$/.test(x)))],revision:v.revision,updated_at:typeof v.updated_at==='string'?v.updated_at:null};

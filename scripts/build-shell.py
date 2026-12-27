@@ -4,7 +4,7 @@ Run from any directory: python scripts/build-shell.py
 Bump V and matching HTML/SW references when publishing another bundle version.
 """
 from pathlib import Path
-V=17
+V=19
 assets=Path(__file__).resolve().parents[1]/'assets'
 bundles={
  f'app-shell-v{V}.css':['style.css','directory-v2.css','header-v1.css','home-light-8.css'],

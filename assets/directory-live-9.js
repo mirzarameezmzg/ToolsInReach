@@ -4,7 +4,7 @@
   const enabled=id=>window.TIRConfig?.enabled(id)!==false;
   const id=new URLSearchParams(loc.search).get("tool");
   const tool=catalog.find(t=>t.id===id);
-  catalog=[{id:"pdf-merge",name:"Merge PDFs",category:"PDF",description:"Combine PDF files in the order you choose.",page:"merge-pdf.html",aliases:"join merge combine pdf jorna jor jorain milana ek file"},{id:"image-resize",name:"Resize Image",category:"Image",description:"Change the width and height of a JPG, PNG or WebP image.",page:"resize-image.html",aliases:"resize photo picture jpg jpeg png webp dimensions size width height tasveer image" },...catalog];
+  catalog=[{id:"pdf-merge",name:"Merge PDFs",category:"PDF",description:"Combine PDF files in the order you choose.",page:"merge-pdf.html",aliases:"join merge combine pdf jorna jor jorain milana ek file"},{id:"image-resize",name:"Resize Image",category:"Image",description:"Change the width and height of a JPG, PNG or WebP image.",page:"resize-image.html",aliases:"resize photo picture jpg jpeg png webp dimensions size width height tasveer image" },{id:"file-download",name:"Universal File Downloader",category:"Utility",description:"Download authorized public file links or find file links on a webpage.",page:"file-download.html",aliases:"direct url download file website page links pdf word excel zip image video audio documents save link"},...catalog];
   const categories=[...new Set(catalog.map(t=>t.category))];
   const icons={"PDF":"pdf","Image":"image","Text":"type","SEO":"search","Developer":"code","Calculators":"calc","Student":"book","Business":"chart","Social Media":"share","Utility":"grid"};
   const shapes={pdf:"M6 3h8l4 4v14H6zM14 3v5h4M9 13h6m-6 4h5",image:"M3 5h18v14H3zM5 16l5-5 3 3 3-4 3 4M8 8h.01",type:"M4 6h16M12 6v14M8 20h8M4 6v3M20 6v3",search:"M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",code:"M8 6l-6 6 6 6m8-12 6 6-6 6m-3-16-2 20",calc:"M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1 4h10M8 12h2m4 0h2M8 16h2m4 0h2",book:"M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v14",chart:"M4 20h16M6 16v-5m6 5V5m6 11V8",share:"M8 12l8-5m-8 5 8 5M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0m14-5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m0 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0",grid:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"};
@@ -26,12 +26,12 @@
   const searchWrap=el("form",null,hero,{class:"directory-search",role:"search"});
   const searchIcon=el("span",null,searchWrap,{class:"search-icon"});icon(searchIcon,"SEO");
   el("label","Search tools",searchWrap,{for:"directory-search",class:"sr-only"});
-  const search=el("input",null,searchWrap,{id:"directory-search",type:"search",placeholder:"Search 218 tools…",autocomplete:"off"});
+  const search=el("input",null,searchWrap,{id:"directory-search",type:"search",placeholder:`Search ${catalog.length} tools…`,autocomplete:"off"});
   const clear=el("button","Clear",searchWrap,{type:"button",class:"ghost",hidden:"","aria-label":"Clear search"});
   el("button","Find tools",searchWrap,{type:"submit",class:"directory-find"});
   const suggestions=el("div",null,hero,{class:"home-task-chips","aria-label":"Suggested searches"});
   el("span","Try:",suggestions);
-  for(const [label,q] of [["Merge PDF","merge PDF"],["Resize image","resize photo"],["Word count","word counter"],["Percent","percentage"]]){
+  for(const [label,q] of [["Merge PDF","merge PDF"],["Resize image","resize photo"],["Word count","word counter"],["Percent","percentage"],["Download file","file downloader"]]){
     const b=el("button",label,suggestions,{type:"button"});b.addEventListener("click",()=>{search.value=q;active="All";render();search.focus({preventScroll:true})});
   }
   const trust=el("div",null,hero,{class:"home-trust"});el("span","Private • On-device processing",trust);el("span","Offline-ready after setup",trust);
@@ -96,7 +96,7 @@
     const config=window.TIRConfig?.get();if(!config){render();return;}
     homeTitle.textContent=config.headline;
     const visibleCount=catalog.filter(t=>enabled(t.id)).length;
-    homeDescription.textContent=config.description==="218 free browser tools. Find the right tool in seconds."?`${visibleCount} free browser tools. Find the right tool in seconds.`:config.description;
+    homeDescription.textContent=/^21[89] free browser tools\. Find the right tool in seconds\.$/.test(config.description)?`${visibleCount} free browser tools. Find the right tool in seconds.`:config.description;
     announcement.textContent=config.announcement;announcement.hidden=!config.announcement.trim();
     search.placeholder=`Search ${visibleCount} tools…`;
     for(const a of root.querySelectorAll("[data-tir-tool-id]"))a.hidden=!enabled(a.dataset.tirToolId);
