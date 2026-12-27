@@ -79,11 +79,7 @@
   const close=document.createElement('button');close.type='button';close.className='ghost';close.textContent='Close';
   sheet.append(heading,sub,popular,recent,controls,close);
   document.body.append(bar,sheet);header.classList.add('app-nav-ready');document.body.classList.add('app-nav-ready');
-  const update=document.getElementById('pwa-update');
-  function responsive(){
-    if(media.matches){if(update)controls.append(update);}
-    else {if(update)desktopNav.append(update);if(sheet.open)sheet.close();}
-  }
+  function responsive(){if(!media.matches&&sheet.open)sheet.close();}
   function activate(){
     const hash=location.hash;
     const onHome=!!document.getElementById('directory-search');

@@ -37,7 +37,6 @@
   .mobile-app-sheet h2{margin:0}
   .mobile-app-sheet p{margin:5px 0 14px}
   .mobile-app-sheet>a,.mobile-app-sheet button{width:100%;display:flex;align-items:center;justify-content:flex-start;min-height:48px;margin:6px 0;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-weight:650;background:var(--bg);color:var(--ink)}
-  .mobile-app-sheet #pwa-update{background:var(--soft);color:var(--accent)}
   .pwa-offline-status{bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px);white-space:nowrap}
   .mobile-app-sheet [hidden]{display:none!important}
 }
