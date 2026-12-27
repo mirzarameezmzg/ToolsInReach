@@ -53,9 +53,11 @@
     const dark=document.body.classList.contains('dark');
     const label=dark?'Switch to light theme':'Switch to dark theme';
     theme.replaceChildren(icon(dark?'sun':'moon'));theme.setAttribute('aria-label',label);theme.title=label;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#101c19':'#f5f7f5');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(document.body).getPropertyValue('--bg').trim());
   }
   theme.addEventListener('click',syncTheme);syncTheme();
+  const localFileTool=location.pathname.endsWith('/merge-pdf.html')?'pdf-merge':location.pathname.endsWith('/resize-image.html')?'image-resize':null;
+  if(localFileTool){try{const history=JSON.parse(localStorage.getItem('tir-recent-v1')||'[]');localStorage.setItem('tir-recent-v1',JSON.stringify([localFileTool,...history.filter(id=>id!==localFileTool)].slice(0,6)))}catch{}}
   const media=matchMedia('(max-width: 760px)');
   const bar=document.createElement('nav');bar.className='mobile-app-bar';bar.setAttribute('aria-label','App navigation');
   const entries=[

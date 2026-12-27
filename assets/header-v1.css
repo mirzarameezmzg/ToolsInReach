@@ -43,3 +43,6 @@
 }
 @media(min-width:761px){.mobile-app-sheet{display:none!important}}
 @media(max-width:760px){body.app-keyboard-open .mobile-app-bar{display:none}}
+/* Input controls on both themes, including file-picker buttons. */
+input::file-selector-button{background:var(--surface);color:var(--accent);border:1px solid var(--border);border-radius:7px;padding:6px 10px;margin-inline-end:9px;font:inherit;font-weight:650;cursor:pointer}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
