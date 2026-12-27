@@ -16,20 +16,27 @@
   function recent(){try{const a=JSON.parse(store.getItem("tir-recent-v1")||"[]");return Array.isArray(a)?a.filter(x=>typeof x==="string"&&catalog.some(t=>t.id===x)).slice(0,6):[]}catch{return []}}
   function remember(t){try{store.setItem("tir-recent-v1",JSON.stringify([t.id,...recent().filter(x=>x!==t.id)].slice(0,6)))}catch{}}
   if(tool){remember(tool);return false;}
-  const hero=el("section",null,root,{class:"directory-hero","aria-labelledby":"home-title"});
-  el("h1","Everyday tools, within reach.",hero,{id:"home-title"});
-  el("p",`${catalog.length} browser tools for PDFs, images, text and everyday tasks.`,hero);
+  const hero=el("section",null,root,{class:"directory-hero",id:"search-tools","aria-labelledby":"home-title"});
+  el("span","YOUR EVERYDAY DIGITAL TOOLKIT",hero,{class:"home-kicker"});
+  el("h1","What do you need to do?",hero,{id:"home-title"});
+  el("p",`${catalog.length} free browser tools. Find the right tool in seconds.`,hero);
   const searchWrap=el("form",null,hero,{class:"directory-search",role:"search"});
   const searchIcon=el("span",null,searchWrap,{class:"search-icon"});icon(searchIcon,"SEO");
   el("label","Search tools",searchWrap,{for:"directory-search",class:"sr-only"});
-  const search=el("input",null,searchWrap,{id:"directory-search",type:"search",placeholder:"Try “merge PDF” or “resize image”",autocomplete:"off"});
+  const search=el("input",null,searchWrap,{id:"directory-search",type:"search",placeholder:"Search 218 tools…",autocomplete:"off"});
   const clear=el("button","Clear",searchWrap,{type:"button",class:"ghost",hidden:"","aria-label":"Clear search"});
   el("button","Find tools",searchWrap,{type:"submit",class:"directory-find"});
+  const suggestions=el("div",null,hero,{class:"home-task-chips","aria-label":"Suggested searches"});
+  el("span","Try:",suggestions);
+  for(const [label,q] of [["Merge PDF","merge PDF"],["Resize image","resize photo"],["Word count","word counter"],["Percent","percentage"]]){
+    const b=el("button",label,suggestions,{type:"button"});b.addEventListener("click",()=>{search.value=q;active="All";render();search.focus({preventScroll:true})});
+  }
+  const matchesPreview=el("div",null,hero,{class:"home-search-results",hidden:"","aria-live":"polite"});
   const featured=el("section",null,root,{class:"directory-section","aria-labelledby":"featured-heading",id:"quick-access"});
   const popularTitle=el("div",null,featured,{class:"popular-title"});const popularCopy=el("div",null,popularTitle);el("h2","Popular tools",popularCopy,{id:"featured-heading"});el("p","Start with a common task.",popularCopy);el("a","Browse all tools",popularTitle,{href:"#directory"});
   const shortcuts=el("div",null,featured,{class:"directory-shortcuts"});
   for(const key of ["pdf-merge","image-resize","word-counter","percentage","json-format","random-password"]){const t=catalog.find(x=>x.id===key);if(!t)continue;const a=el("a",null,shortcuts,{href:href(t)});const i=el("span",null,a,{class:"directory-icon","data-category":t.category});icon(i,t.category);const copy=el("div",null,a);el("strong",t.name,copy);el("small",description(t),copy);}
-  const recentSection=el("section",null,root,{class:"directory-section","aria-labelledby":"recent-heading"});
+  const recentSection=el("section",null,root,{class:"directory-section","aria-labelledby":"recent-heading",id:"recent-tools"});
   const recentHeader=el("div",null,recentSection,{class:"directory-title"});el("h2","Recently opened",recentHeader,{id:"recent-heading"});
   const clearRecent=el("button","Clear history",recentHeader,{class:"ghost",type:"button"});
   const recentList=el("div",null,recentSection,{class:"directory-shortcuts"});
@@ -64,9 +71,20 @@
     const eligible=cards.filter(([t,a])=>active==="All"||active===t.category);
     const exact=eligible.filter(([t,a])=>words.every(word=>a.dataset.search.includes(word)));
     const matches=new Set((exact.length||!words.length?exact:eligible.filter(([t,a])=>words.every(word=>a.dataset.search.includes(word)||a.dataset.search.split(/[^a-z0-9]+/).some(token=>near(word,token))))).map(([t,a])=>a));
-    let n=0;for(const [t,a] of cards){a.hidden=!matches.has(a);if(!a.hidden)n++}for(const [b,c]of buttons)b.setAttribute("aria-pressed",String(c===active));title.textContent=active==="All"?"All tools":active+" tools";count.textContent=`${n} ${n===1?"tool":"tools"}`;empty.hidden=n!==0;clear.hidden=!search.value;featured.hidden=!!q;cats.hidden=!!q;recentSection.hidden=!!q||!recentList.children.length}
+    let n=0;for(const [t,a] of cards){a.hidden=!matches.has(a);if(!a.hidden)n++}for(const [b,c]of buttons)b.setAttribute("aria-pressed",String(c===active));title.textContent=active==="All"?"All tools":active+" tools";count.textContent=`${n} ${n===1?"tool":"tools"}`;empty.hidden=n!==0;clear.hidden=!search.value;featured.hidden=!!q;cats.hidden=!!q;recentSection.hidden=!!q||!recentList.children.length
+    matchesPreview.replaceChildren();matchesPreview.hidden=!q;
+    if(q){
+      const previewHead=el("div",null,matchesPreview,{class:"home-results-heading"});
+      el("strong",n?`${n} matching ${n===1?"tool":"tools"}`:"No matching tools",previewHead);
+      if(n){const all=el("button","See all results",previewHead,{type:"button"});all.addEventListener("click",()=>{results.scrollIntoView({block:"start",behavior:"auto"});title.focus({preventScroll:true})});}
+      else el("p","Try a different search, or browse the categories below.",matchesPreview);
+      for(const [t,a] of cards.filter(([t,a])=>matches.has(a)).slice(0,5)){
+        const row=el("a",null,matchesPreview,{href:href(t)});icon(row,t.category);const text=el("span",null,row);el("strong",t.name,text);el("small",description(t),text);el("span","→",row,{"aria-hidden":"true",class:"home-result-arrow"});
+      }
+    }
+  }
   title.tabIndex=-1;searchWrap.addEventListener("submit",e=>{e.preventDefault();render();title.focus()});
-  search.addEventListener("input",render);clear.addEventListener("click",()=>{search.value="";render();search.focus()});reset.addEventListener("click",()=>{search.value="";choose("All",false);search.focus()});
+  search.addEventListener("input",()=>{if(search.value.trim())active="All";render()});clear.addEventListener("click",()=>{search.value="";render();search.focus()});reset.addEventListener("click",()=>{search.value="";choose("All",false);search.focus()});
   const more=el("aside",null,root,{class:"directory-more"});el("strong","More tools, coming with full hosting",more);el("p","This edition includes the browser tools. Other document and media tools and accounts are not included in this edition.",more);
   render();
   if(["#directory","#categories","#quick-access"].includes(loc.hash))requestAnimationFrame(()=>doc.getElementById(loc.hash.slice(1))?.scrollIntoView({block:"start",behavior:"auto"}));
