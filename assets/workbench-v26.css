@@ -1,0 +1,198 @@
+/* ToolsInReach Workbench – isolated visual review, exact existing branding & tools. */
+@font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#f8f7f3;--surface:#fffefa;--ink:#10243b;--muted:#506176;--accent:#07696a;--soft:#dcefe9;--border:#d7dedb;--shadow:0 4px 18px #173b3508}
+body{font-family:Manrope,system-ui,sans-serif;line-height:1.6}
+body.dark{--bg:#101b23;--surface:#172832;--ink:#f3f6ef;--muted:#b8c8cd;--accent:#82dfcf;--soft:#254b4c;--border:#38545b}
+button{background:#07696a;color:white}
+.directory-header{background:var(--surface);border-bottom:1px solid var(--border)}
+.directory-header .nav{max-width:1400px;padding:13px 28px}
+.directory-header .brand-logo{width:242px}
+.directory-header .header-link,.header-categories>summary{font-weight:750;font-size:14px}
+.directory-header .header-link[href="./"]{background:var(--soft);color:var(--accent)}
+.directory-header .pwa-install{border-radius:10px;background:#07696a}
+.directory-shell{max-width:1400px;padding:26px 28px 60px}
+.directory-hero,.dark .directory-hero{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:28px;text-align:left;background:none;padding:36px 0 32px;margin:0;overflow:visible}
+.workbench-lead{min-width:0}
+.directory-hero .home-kicker{font-size:11px;letter-spacing:.15em;margin-bottom:12px;color:var(--accent)}
+.directory-hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.7rem,4.4vw,4.25rem);font-weight:700;letter-spacing:-.062em;line-height:1.05;margin:0;text-wrap:balance}
+.directory-hero .workbench-lead>p{margin:12px 0 24px;max-width:60ch;font-size:17px;color:var(--muted)}
+.directory-hero .directory-search{max-width:100%;margin:0;min-height:61px;padding:6px 6px 6px 16px;border:1px solid #729d99;border-radius:13px;box-shadow:0 4px 14px #07696a0c}
+.directory-hero .directory-search .directory-find{min-height:46px;background:#07696a;padding-inline:19px;border-radius:8px}
+.dark .directory-hero .directory-search .directory-find{background:var(--accent);color:#10243b}
+.home-task-chips{justify-content:flex-start;margin:16px 0 0;gap:8px}
+.home-task-chips button{min-height:36px;border-radius:7px;font-weight:750;padding:5px 10px;background:var(--surface)}
+.home-trust{justify-content:flex-start;margin:14px 0 0;gap:12px;font-size:12px}
+.home-search-results{max-width:none;margin-inline:0}
+.workbench-art{display:grid;place-items:center;min-width:0;background:var(--soft);border-radius:24px;padding:10px 10px 5px;position:relative;overflow:hidden}
+.workbench-art img{display:block;width:100%;height:auto;max-width:475px}
+.dark .workbench-art{background:#29474a}
+#quick-access .popular-title h2,#categories h2,#directory-title,#recent-heading{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.7rem,2.8vw,2.5rem);font-weight:700;letter-spacing:-.047em;margin:0}
+#quick-access .popular-title p,.category-section-heading p{font-size:14px;color:var(--muted);margin:4px 0 0}
+#quick-access .popular-title a{color:var(--accent);text-decoration:none;font-size:14px}
+#quick-access .popular-title a:after{content:" ↗";padding-left:8px}
+#quick-access .directory-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#quick-access .directory-shortcuts a{min-height:88px;border-radius:13px;padding:13px 15px;align-items:center;gap:12px;background:var(--surface);box-shadow:none}
+#quick-access .directory-shortcuts a:hover{background:var(--soft);transform:translateY(-2px);transition:transform .22s}
+#quick-access .directory-shortcuts a>div{flex:1;min-width:0}
+#quick-access .directory-shortcuts strong{font-size:1rem;font-weight:800;line-height:1.2}
+#quick-access .directory-shortcuts small{font-size:.78rem;line-height:1.4}
+#quick-access .directory-icon{height:46px;width:46px;border-radius:10px}
+.workbench-arrow{font-size:20px;color:var(--accent)}
+#categories{margin-top:34px}
+#categories .directory-categories{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+#categories .directory-category{min-height:98px;align-items:flex-start;box-shadow:none;border-radius:11px;padding:14px;gap:9px}
+#categories .category-content strong{font-size:15px;font-weight:800}
+#categories .category-content small{font-size:12px}
+#categories .category-description{display:block}
+.directory-section{margin-block:32px}
+.directory-cards{gap:11px}
+.directory-card.tool-card{border-radius:12px;box-shadow:none}
+.directory-filter{border-radius:8px}
+.tool-workspace-root .panel{box-shadow:none;border-radius:15px}
+.tool-intro h1{font-family:Georgia,'Times New Roman',serif;font-weight:700}
+.mobile-app-bar{background:var(--surface);box-shadow:0 -8px 24px #10243b0d}
+@media(max-width:1000px){.directory-header .nav{padding:10px 18px}.directory-header .brand-logo{width:214px}.directory-hero{gap:18px;grid-template-columns:1.35fr 1fr}.directory-hero h1{font-size:clamp(2.6rem,5.2vw,3.4rem)}#categories .directory-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+.directory-header .nav{padding:8px 13px}.directory-header .brand-logo{width:min(190px,100%)}
+.directory-shell,.directory-shell:has(.directory-hero){padding-inline:14px}
+.directory-hero,.dark .directory-hero{display:block;padding:18px 0 20px;position:relative}
+.directory-hero .workbench-lead{position:relative;z-index:1}
+.directory-hero .home-kicker{font-size:10px;letter-spacing:.1em;margin-bottom:8px}
+.directory-hero h1{font-size:clamp(2.05rem,8.2vw,3rem);letter-spacing:-.045em;max-width:78%;text-wrap:balance}
+.directory-hero .workbench-lead>p{font-size:.87rem;line-height:1.45;margin:8px 0 17px;max-width:67%}
+.workbench-art{position:absolute;top:34px;right:0;width:34%;padding:2px;background:transparent;border-radius:0;z-index:0;transform:rotate(3deg)}
+.dark .workbench-art{background:none}
+.directory-hero .directory-search{min-height:55px;padding:5px 5px 5px 10px;gap:6px}
+.directory-hero .directory-search .directory-find{min-height:43px;padding-inline:10px;font-size:12px}
+.home-task-chips{gap:5px;margin:10px 0 0}
+.home-task-chips button{font-size:11px;min-height:35px;padding:5px 8px}
+.home-trust{gap:4px 10px;font-size:10px;margin-top:10px}
+#quick-access .popular-title h2,#categories h2,#directory-title{font-size:1.7rem}
+#quick-access .popular-title p,.category-section-heading p{font-size:12px}
+#quick-access .popular-title a{font-size:11px}
+#quick-access .popular-title a:after{padding-left:4px}
+#quick-access .directory-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#quick-access .directory-shortcuts a{min-height:78px;padding:10px 8px;gap:8px;align-items:flex-start}
+#quick-access .directory-icon{width:34px;height:34px;border-radius:8px}
+#quick-access .directory-shortcuts strong{font-size:13px;line-height:1.2}
+#quick-access .directory-shortcuts small{font-size:11px;line-height:1.3}
+.workbench-arrow{display:none}
+#categories{margin-top:24px}
+#categories .directory-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#categories .directory-category{min-height:80px;padding:10px;align-items:flex-start}
+#categories .category-content strong{font-size:13px}
+#categories .category-content small{font-size:11px}
+#categories .category-description{font-size:11px;line-height:1.25}
+}
+@media(max-width:350px){.workbench-art{top:47px;width:31%}.directory-hero h1{font-size:1.95rem}.directory-hero .workbench-lead>p{max-width:74%}#quick-access .directory-shortcuts a{padding:8px 5px;gap:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* SVG-free geometric arrows remain crisp on machines without the arrow glyph. */
+.workbench-arrow{display:inline-block;width:14px;height:14px;font-size:0;position:relative;flex:none}
+.workbench-arrow::before{content:"";position:absolute;width:10px;height:2px;top:6px;left:0;background:currentColor}
+.workbench-arrow::after{content:"";position:absolute;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;right:0;top:3px;transform:rotate(45deg)}
+#quick-access .popular-title a:after{content:"";width:6px;height:6px;display:inline-block;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:8px;padding:0}
+@media(max-width:760px){.workbench-arrow{display:none}#quick-access .directory-shortcuts a{min-height:69px;padding-block:9px}.home-task-chips button{min-height:32px}.directory-hero{padding-bottom:14px}#categories{margin-top:18px}.directory-section{margin-block:22px}}
+/* Refined Workbench hero + tool dashboard; other home sections retain approved appearance. */
+.directory-hero,.dark .directory-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:26px;padding:28px 24px;margin:24px 0 32px;border:1px solid var(--border);border-radius:26px;background:var(--surface);overflow:visible;position:relative}
+.directory-hero .home-kicker{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.11em;margin-bottom:12px}
+.directory-hero .home-kicker:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#0d8f80;box-shadow:0 0 0 4px #79cbb633}
+.directory-hero h1{font-size:clamp(2.7rem,4.3vw,4.3rem);letter-spacing:-.06em;line-height:1.02;max-width:13ch;text-wrap:balance}
+.directory-hero .workbench-lead>p{font-size:16px;max-width:56ch;margin:13px 0 20px}
+.workbench-art{background:#dcefe9;border:1px solid #c2ded5;border-radius:20px;padding:4px;position:relative;isolation:isolate;overflow:hidden;align-self:stretch;display:grid;place-items:center}
+.workbench-art::before{content:"";width:78%;aspect-ratio:1;position:absolute;border:1px solid #8bb8ab72;transform:rotate(-12deg);border-radius:50%;inset:8% auto auto 11%;z-index:-1}
+.workbench-art img{width:100%;max-width:none;max-height:350px;object-fit:contain;height:auto;display:block}
+.dark .workbench-art{background:#29474a;border-color:#52736e}
+.dark .directory-hero{background:var(--surface);border-color:var(--border)}
+.directory-hero .directory-search{border-color:#7ba99f;box-shadow:0 6px 20px #07696a11}
+.directory-hero .home-task-chips button{border-radius:8px}
+.directory-hero .home-trust{font-size:12px}
+.directory-hero .home-search-results{position:relative;z-index:2}
+#directory{padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:none}
+#directory .directory-title{margin-bottom:16px}
+#directory .directory-title #count{border:1px solid var(--border);background:var(--soft);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:13px;font-weight:750}
+.directory-filters{padding:4px 3px 13px;border-bottom:1px solid var(--border);margin-bottom:15px}
+.directory-filter{border-radius:8px;min-height:40px}
+.directory-card.tool-card{background:var(--bg);border-radius:13px;min-height:151px;box-shadow:none}
+.directory-card.tool-card:hover{border-color:var(--accent);background:var(--soft)}
+.directory-card .open{font-weight:800}
+.tool-workspace-root{max-width:1180px}
+.tool-workspace-root .tool-breadcrumb{margin-bottom:18px}
+.tool-workspace-root .tool-intro{padding:20px 24px 21px;border-radius:16px;background:var(--soft);border:1px solid var(--border);margin-bottom:17px}
+.tool-workspace-root .tool-intro h1{font-size:clamp(2rem,3.75vw,3.3rem);letter-spacing:-.055em}
+.tool-workspace-root .tool-intro p{max-width:75ch}
+.tool-workspace-root .tool-eyebrow{font-size:11px;letter-spacing:.10em;color:var(--accent)}
+.tool-workspace-root .tool-local-badge{background:var(--surface);border-radius:7px;padding:4px 9px}
+.tool-workspace-root .workspace{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.tool-workspace-root .panel{position:relative;padding:19px 19px 16px;border:1px solid var(--border);border-radius:15px;box-shadow:none;min-width:0;background:var(--surface);display:flex;flex-direction:column}
+.tool-workspace-root .panel h2{font:800 19px/1.3 Manrope,system-ui,sans-serif;display:block;margin:1px 0 2px;padding-left:43px}
+.tool-step{position:absolute;top:18px;left:19px;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:800}
+.tool-panel-hint{font-size:12px;margin:0 0 16px;padding-left:43px;line-height:1.4}
+.tool-workspace-root .tool-input-panel form{display:flex;flex-direction:column;flex:1}
+.tool-workspace-root .tool-input-panel label{font-size:13px;font-weight:750;margin-bottom:7px}
+.tool-workspace-root .panel input,.tool-workspace-root .panel textarea,.tool-workspace-root .panel select{border-radius:10px;background:var(--bg);font-family:Manrope,system-ui,sans-serif}
+.tool-workspace-root .panel textarea{padding:13px;min-height:155px}
+.tool-workspace-root .panel .actions{align-items:center;gap:8px;margin-top:14px}
+.tool-workspace-root .tool-input-panel .actions button[type=submit]{background:#07696a;color:white;flex:1;min-width:100px}
+.tool-workspace-root .tool-output-panel #result{flex:1;min-height:230px;resize:vertical;background:var(--bg);font:14px/1.6 ui-monospace,monospace;border:1px solid var(--border);color:var(--ink)}
+.tool-workspace-root .tool-output-panel .actions button{flex:1}
+.tool-workspace-root .tool-output-panel .actions button:disabled{opacity:.55}
+.tool-workspace-root .panel #status{font-size:13px;color:var(--accent);margin:8px 0 0;min-height:19px}
+.tool-workspace-root .panel #preview:empty{display:none}
+.tool-workspace-root .tool-related{margin-top:23px}
+.tool-workspace-root .tool-related h2{font-weight:800}
+.tool-workspace-root .tool-related .directory-shortcuts a{background:var(--surface);border-radius:10px}
+.tool-workspace-root+.seo-guide{box-shadow:none}
+main.merge{max-width:1180px}
+main.merge h1,main.merge .download-hero h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.04em}
+main.merge .merge-panel,main.merge .drop{border-radius:16px;box-shadow:none}
+main.merge .merge-panel{border-color:var(--border)}
+main.merge .drop{background:var(--soft);border-color:var(--accent)}
+@media(max-width:1000px){.directory-hero,.dark .directory-hero{gap:18px;padding:22px;grid-template-columns:1.25fr 1fr}.directory-hero h1{font-size:clamp(2.6rem,5.5vw,3.7rem)}}
+@media(max-width:760px){
+.directory-hero,.dark .directory-hero{display:block;margin:10px 0 22px;padding:16px 12px 14px;border-radius:18px;position:relative;overflow:visible}
+.directory-hero .home-kicker{font-size:9px;letter-spacing:.04em;margin-bottom:10px;gap:7px}
+.directory-hero h1{font-size:clamp(1.95rem,8vw,2.6rem);line-height:1.06;max-width:62%;text-wrap:balance}
+.directory-hero .workbench-lead{z-index:1;position:relative}
+.directory-hero .workbench-lead>p{font-size:.83rem;line-height:1.4;max-width:60%;margin:8px 0 17px}
+.workbench-art{position:absolute;top:35px;right:5px;width:38%;height:auto;padding:0;background:none;border:0;transform:none;overflow:visible;z-index:0}
+.workbench-art::before{display:none}
+.dark .workbench-art{background:none;border:0}
+.workbench-art img{width:100%;height:auto;max-width:unset;object-fit:contain}
+.directory-hero .directory-search{min-height:54px;padding:5px 5px 5px 9px}
+.directory-hero .directory-search .directory-find{font-size:12px;min-height:42px;padding-inline:10px}
+.directory-hero .home-task-chips{margin-top:11px}
+.directory-hero .home-task-chips button{font-size:11px;min-height:32px;padding:4px 7px}
+.directory-hero .home-trust{font-size:10px;gap:4px 8px}
+#directory{padding:12px;border-radius:14px}
+#directory .directory-title{margin-bottom:9px}
+#directory .directory-card.tool-card{min-height:140px;padding:10px;gap:5px}
+#directory .directory-cards{gap:8px}
+#directory .directory-title #count{font-size:11px;padding:4px 8px}
+.tool-workspace-root .tool-breadcrumb{margin:0 0 10px}
+.tool-workspace-root .tool-intro{padding:13px 14px;margin-bottom:13px}
+.tool-workspace-root .tool-intro h1{font-size:2rem}
+.tool-workspace-root .tool-intro p{font-size:13px;line-height:1.5}
+.tool-workspace-root .workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+.tool-workspace-root .panel{padding:14px 13px}
+.tool-workspace-root .panel h2{font-size:17px;padding-left:40px}
+.tool-workspace-root .tool-panel-hint{padding-left:40px;margin-bottom:10px;font-size:11px}
+.tool-step{top:13px;left:13px;width:31px;height:31px}
+.tool-workspace-root .panel textarea{min-height:105px;height:130px;max-height:50vh}
+.tool-workspace-root .tool-output-panel #result{min-height:125px;height:145px}
+.tool-workspace-root .tool-input-panel .actions button[type=submit]{min-width:90px}
+.tool-workspace-root .panel .actions{margin-top:9px}
+.tool-workspace-root .panel .actions button{font-size:13px;padding-inline:10px}
+}
+@media(max-width:350px){.directory-hero .home-kicker{font-size:8.5px}.directory-hero h1{max-width:67%;font-size:1.85rem}.directory-hero .workbench-lead>p{max-width:65%}.workbench-art{width:34%;top:40px}.directory-hero .directory-search .directory-find{font-size:11px;padding-inline:6px}}
+.tool-workspace-root .tool-output-panel{scroll-margin-top:12px}
+.tool-workspace-root .tool-input-panel #status:not(:empty){font-weight:700}
+main.merge .merge-head{padding:20px 22px;background:var(--soft);border:1px solid var(--border);border-radius:16px;margin-bottom:18px}
+main.merge .merge-head h1{margin-top:6px}
+main.merge .download-hero{background:var(--soft);border-color:var(--border)}
+main.merge .merge-panel .primary-link{border-radius:10px}
+@media(max-width:760px){main.merge .merge-head{padding:13px 14px;margin-bottom:12px}}
+@media(max-width:760px){.tool-workspace-root .tool-output-panel #result{flex:none;height:145px;min-height:125px;max-height:50vh}}
+/* Crawlers and no-JavaScript users retain the accessible static homepage. */
+.directory-hero:not(:has(.workbench-lead)){display:block;text-align:left}
+.directory-hero:not(:has(.workbench-lead)) h1{max-width:none}
+.directory-hero:not(:has(.workbench-lead))>p{margin:10px 0}
